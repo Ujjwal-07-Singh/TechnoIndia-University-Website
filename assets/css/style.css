@@ -136,6 +136,15 @@ a[href*="admissions.html"].bg-amber-400:hover {
   box-shadow: 16px 16px 40px rgba(10, 37, 64, 0.16), -10px -10px 30px rgba(255, 255, 255, 0.9) !important;
 }
 
+/* Phone Helpline Morphism */
+#helpline-badge-btn {
+  box-shadow: 6px 6px 18px rgba(0, 82, 204, 0.35), -4px -4px 14px rgba(255, 255, 255, 0.85) !important;
+}
+
+#helpline-modal {
+  box-shadow: 16px 16px 40px rgba(10, 37, 64, 0.16), -10px -10px 30px rgba(255, 255, 255, 0.9) !important;
+}
+
 /* Marquee Animation */
 @keyframes marquee {
   0% { transform: translateX(0%); }

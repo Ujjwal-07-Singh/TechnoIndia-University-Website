@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initStatsCounters();
   initNotificationTicker();
   initWhatsAppWidget();
+  initCallWidget();
 });
 
 // Mobile Navigation Drawer
@@ -241,5 +242,170 @@ function initWhatsAppWidget() {
 
   closeBtn.addEventListener('click', () => {
     sessionStorage.setItem('tiu_whatsapp_dismissed', 'true');
+  });
+}
+
+// Floating Phone Helpline Calling Widget & Modal
+function initCallWidget() {
+  const container = document.createElement('div');
+  container.id = 'call-widget-container';
+  container.className = 'fixed bottom-6 left-6 z-50 flex flex-col items-start font-sans';
+
+  container.innerHTML = `
+    <!-- Helpline Calling Modal / Dialog -->
+    <div id="helpline-modal" class="hidden mb-4 w-80 sm:w-96 max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden transform transition-all duration-300 ease-out origin-bottom-left scale-95 opacity-0">
+      
+      <!-- Modal Header -->
+      <div class="bg-gradient-to-r from-blue-800 to-[#0A2540] text-white p-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-white text-lg border-2 border-white/40">
+            <i class="fa-solid fa-headset"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm leading-tight">University Helpline Desk</h4>
+            <p class="text-[11px] text-blue-200">Mon - Sat: 9:00 AM - 7:00 PM IST</p>
+          </div>
+        </div>
+        <button id="helpline-modal-close" class="text-white/80 hover:text-white p-1.5 rounded-full hover:bg-white/10 transition-colors" aria-label="Close helpline window">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Helpline Directory List -->
+      <div class="p-4 bg-slate-50 max-h-80 overflow-y-auto space-y-3">
+        
+        <!-- Toll-Free Admissions -->
+        <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between gap-3 hover:border-blue-300 transition-colors">
+          <div>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-blue-100 text-blue-800">Toll Free</span>
+            <h5 class="font-bold text-slate-900 text-xs mt-1">Admissions & Counseling</h5>
+            <p class="text-xs text-blue-700 font-extrabold mt-0.5">1800-102-030</p>
+          </div>
+          <a href="tel:1800102030" class="px-3.5 py-2 rounded-lg text-xs font-bold text-white bg-blue-700 hover:bg-blue-800 shadow flex items-center gap-1.5 shrink-0 transition-transform active:scale-95">
+            <i class="fa-solid fa-phone text-[10px]"></i> Call
+          </a>
+        </div>
+
+        <!-- Campus Admissions Mobile -->
+        <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between gap-3 hover:border-blue-300 transition-colors">
+          <div>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-100 text-emerald-800">Direct Mobile</span>
+            <h5 class="font-bold text-slate-900 text-xs mt-1">Admissions Cell Desk</h5>
+            <p class="text-xs text-slate-700 font-extrabold mt-0.5">+91 98765 43210</p>
+          </div>
+          <a href="tel:+919876543210" class="px-3.5 py-2 rounded-lg text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow flex items-center gap-1.5 shrink-0 transition-transform active:scale-95">
+            <i class="fa-solid fa-phone text-[10px]"></i> Call
+          </a>
+        </div>
+
+        <!-- Registrar & Examination -->
+        <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between gap-3 hover:border-blue-300 transition-colors">
+          <div>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-purple-100 text-purple-800">Campus Office</span>
+            <h5 class="font-bold text-slate-900 text-xs mt-1">Registrar & Examinations</h5>
+            <p class="text-xs text-slate-700 font-extrabold mt-0.5">+91 33 2357 5683</p>
+          </div>
+          <a href="tel:+913323575683" class="px-3.5 py-2 rounded-lg text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 shadow-sm flex items-center gap-1.5 shrink-0 transition-transform active:scale-95">
+            <i class="fa-solid fa-phone text-[10px]"></i> Call
+          </a>
+        </div>
+
+        <!-- Anti-Ragging Emergency -->
+        <div class="bg-rose-50/60 p-3.5 rounded-xl border border-rose-200 shadow-sm flex items-center justify-between gap-3">
+          <div>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-rose-100 text-rose-800">24x7 Emergency</span>
+            <h5 class="font-bold text-slate-900 text-xs mt-1">Anti-Ragging Helpline</h5>
+            <p class="text-xs text-rose-700 font-extrabold mt-0.5">1800-180-5522</p>
+          </div>
+          <a href="tel:18001805522" class="px-3.5 py-2 rounded-lg text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 shadow flex items-center gap-1.5 shrink-0 transition-transform active:scale-95">
+            <i class="fa-solid fa-phone text-[10px]"></i> Call
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Quick Request a Callback Form -->
+      <div class="p-3.5 bg-white border-t border-slate-200">
+        <p class="text-[11px] font-bold text-slate-700 uppercase mb-1.5">Request a Quick Callback</p>
+        <form id="helpline-callback-form" class="flex items-center gap-2">
+          <input type="tel" id="callback-phone" placeholder="Enter 10-digit mobile" class="flex-1 px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 bg-slate-50">
+          <button type="submit" class="px-3 py-2 rounded-lg text-xs font-bold text-white bg-blue-700 hover:bg-blue-800 shrink-0 shadow">
+            Request
+          </button>
+        </form>
+        <p id="callback-msg" class="text-[11px] text-emerald-600 font-semibold mt-1 hidden">
+          ✓ Callback requested! Counselor will call you shortly.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Floating Phone Helpline Badge -->
+    <div class="relative group">
+      <!-- Tooltip -->
+      <span class="absolute left-full ml-3 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-800 bg-white shadow-xl border border-slate-100 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none hidden sm:block">
+        📞 University Helplines
+      </span>
+
+      <!-- Floating Button -->
+      <button id="helpline-badge-btn" class="w-14 h-14 rounded-full bg-blue-700 hover:bg-blue-800 text-white shadow-2xl flex items-center justify-center text-2xl transition-all duration-300 transform hover:scale-110 active:scale-95 focus:outline-none focus:ring-4 focus:ring-blue-300 relative" aria-label="Open University Helpline modal">
+        <i class="fa-solid fa-phone"></i>
+        <!-- Pulsing Ring -->
+        <span class="absolute inset-0 rounded-full bg-blue-500 opacity-25 animate-ping pointer-events-none"></span>
+      </button>
+    </div>
+  `;
+
+  document.body.appendChild(container);
+
+  const modal = document.getElementById('helpline-modal');
+  const badgeBtn = document.getElementById('helpline-badge-btn');
+  const closeBtn = document.getElementById('helpline-modal-close');
+  const callbackForm = document.getElementById('helpline-callback-form');
+  const callbackPhone = document.getElementById('callback-phone');
+  const callbackMsg = document.getElementById('callback-msg');
+
+  function openModal() {
+    modal.classList.remove('hidden');
+    requestAnimationFrame(() => {
+      modal.classList.remove('scale-95', 'opacity-0');
+      modal.classList.add('scale-100', 'opacity-100');
+    });
+  }
+
+  function closeModal() {
+    modal.classList.remove('scale-100', 'opacity-100');
+    modal.classList.add('scale-95', 'opacity-0');
+    setTimeout(() => {
+      modal.classList.add('hidden');
+    }, 200);
+  }
+
+  badgeBtn.addEventListener('click', () => {
+    if (modal.classList.contains('hidden')) {
+      openModal();
+    } else {
+      closeModal();
+    }
+  });
+
+  closeBtn.addEventListener('click', closeModal);
+
+  callbackForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const phone = (callbackPhone.value || '').trim().replace(/[\s-]/g, '');
+    const phoneRegex = /^[6-9]\d{9}$/;
+    if (!phoneRegex.test(phone)) {
+      callbackPhone.classList.add('border-rose-500');
+      alert('Please enter a valid 10-digit mobile number for callback.');
+      return;
+    }
+    callbackPhone.classList.remove('border-rose-500');
+    callbackMsg.classList.remove('hidden');
+    callbackPhone.value = '';
+    setTimeout(() => {
+      callbackMsg.classList.add('hidden');
+      closeModal();
+    }, 2500);
   });
 }
