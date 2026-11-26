@@ -8,39 +8,135 @@
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   }
   body {
-    @apply text-slate-800 bg-slate-50 antialiased;
+    background: #f1f5f9;
+    color: #1e293b;
+    -webkit-font-smoothing: antialiased;
   }
 }
 
-@layer components {
-  .btn-primary {
-    @apply inline-flex items-center justify-center px-6 py-3 rounded-lg font-semibold text-white bg-blue-700 hover:bg-blue-800 transition-all duration-200 shadow-md hover:shadow-lg focus:ring-4 focus:ring-blue-300;
-  }
-  .btn-gold {
-    @apply inline-flex items-center justify-center px-6 py-3 rounded-lg font-semibold text-slate-900 bg-amber-400 hover:bg-amber-500 transition-all duration-200 shadow-md hover:shadow-lg focus:ring-4 focus:ring-amber-200;
-  }
-  .btn-outline {
-    @apply inline-flex items-center justify-center px-6 py-3 rounded-lg font-semibold text-white border-2 border-white/80 hover:bg-white hover:text-slate-900 transition-all duration-200;
-  }
-  .badge-category {
-    @apply px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider;
-  }
+/* ==========================================================================
+   NEUMORPHISM & GLASSMORPHISM DESIGN SYSTEM (MODERN MORPHISM)
+   ========================================================================== */
+
+/* Neumorphic Soft Elevated Cards */
+.neu-card,
+.bg-white.rounded-2xl,
+.bg-white.rounded-3xl,
+.bg-white.rounded-xl {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 8px 8px 22px rgba(163, 177, 198, 0.22), -8px -8px 22px rgba(255, 255, 255, 0.95), inset 0 0 0 1px rgba(255, 255, 255, 0.6) !important;
+  border: 1px solid rgba(226, 232, 240, 0.55) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.glass-nav {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+.neu-card:hover,
+.bg-white.rounded-2xl:hover,
+.bg-white.rounded-3xl:hover {
+  transform: translateY(-4px);
+  box-shadow: 12px 12px 28px rgba(163, 177, 198, 0.32), -12px -12px 28px rgba(255, 255, 255, 1), inset 0 0 0 1px rgba(255, 255, 255, 0.8) !important;
 }
 
-.hero-overlay {
-  background: linear-gradient(135deg, rgba(10, 37, 64, 0.92) 0%, rgba(0, 51, 102, 0.88) 60%, rgba(6, 22, 38, 0.95) 100%);
+/* Neumorphic Inset (Pressed / Sunken Form Inputs & Search Bars) */
+.neu-inset,
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+  background: #f8fafc !important;
+  box-shadow: inset 3px 3px 6px rgba(163, 177, 198, 0.25), inset -3px -3px 6px rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid rgba(203, 213, 225, 0.6) !important;
+  transition: all 0.2s ease;
 }
 
-.accent-gold-text {
-  color: #F59E0B;
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+select:focus,
+textarea:focus {
+  background: #ffffff !important;
+  box-shadow: inset 2px 2px 5px rgba(0, 82, 204, 0.15), 0 0 0 3px rgba(0, 82, 204, 0.2) !important;
+  border-color: #0052cc !important;
 }
 
+/* Neumorphic Filter Buttons & Pills */
+.neu-btn,
+.filter-level-btn,
+.notice-cat-btn {
+  box-shadow: 5px 5px 12px rgba(163, 177, 198, 0.26), -5px -5px 12px rgba(255, 255, 255, 0.95);
+  transition: all 0.2s ease;
+}
+
+.neu-btn:active,
+.filter-level-btn:active,
+.notice-cat-btn:active {
+  box-shadow: inset 3px 3px 6px rgba(163, 177, 198, 0.3), inset -3px -3px 6px rgba(255, 255, 255, 0.9);
+  transform: translateY(1px);
+}
+
+.filter-level-btn.bg-blue-700,
+.notice-cat-btn.bg-blue-700 {
+  background: linear-gradient(135deg, #0052cc 0%, #0a2540 100%) !important;
+  box-shadow: 5px 5px 14px rgba(0, 82, 204, 0.35), -3px -3px 8px rgba(255, 255, 255, 0.6) !important;
+}
+
+/* Glassmorphism Header */
+#main-header {
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 8px 32px 0 rgba(10, 37, 64, 0.06), 0 1px 0 0 rgba(255, 255, 255, 0.8) !important;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.5) !important;
+}
+
+/* Stats Counter Box Neumorphism */
+#stats-section > div {
+  background: rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 12px 12px 30px rgba(163, 177, 198, 0.28), -12px -12px 30px rgba(255, 255, 255, 1), inset 0 0 0 1px rgba(255, 255, 255, 0.7) !important;
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Buttons Morphic Elevation */
+.btn-primary,
+a[href*="admissions.html"].bg-blue-700,
+button[type="submit"].bg-blue-700 {
+  box-shadow: 5px 5px 14px rgba(0, 82, 204, 0.3), -3px -3px 10px rgba(255, 255, 255, 0.7) !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary:hover,
+a[href*="admissions.html"].bg-blue-700:hover,
+button[type="submit"].bg-blue-700:hover {
+  box-shadow: 7px 7px 18px rgba(0, 82, 204, 0.4), -5px -5px 14px rgba(255, 255, 255, 0.9) !important;
+  transform: translateY(-2px);
+}
+
+.btn-gold,
+a[href*="admissions.html"].bg-amber-400 {
+  box-shadow: 5px 5px 14px rgba(245, 158, 11, 0.35), -3px -3px 10px rgba(255, 255, 255, 0.8) !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-gold:hover,
+a[href*="admissions.html"].bg-amber-400:hover {
+  box-shadow: 7px 7px 18px rgba(245, 158, 11, 0.45), -5px -5px 14px rgba(255, 255, 255, 1) !important;
+  transform: translateY(-2px);
+}
+
+/* WhatsApp Morphism */
+#whatsapp-badge-btn {
+  box-shadow: 6px 6px 18px rgba(37, 211, 102, 0.35), -4px -4px 14px rgba(255, 255, 255, 0.85) !important;
+}
+
+#whatsapp-popup {
+  box-shadow: 16px 16px 40px rgba(10, 37, 64, 0.16), -10px -10px 30px rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Marquee Animation */
 @keyframes marquee {
   0% { transform: translateX(0%); }
   100% { transform: translateX(-50%); }
