@@ -1,0 +1,65 @@
+[
+  {
+    "id": "not-01",
+    "title": "Admissions Open for Academic Session 2025-26 (UG, PG & Ph.D.)",
+    "date": "2025-05-15",
+    "category": "Admission",
+    "isUrgent": true,
+    "summary": "Online applications are now invited for B.Tech, BCA, BBA, MBA, MCA, B.Pharm, Law and Doctoral programs for the upcoming academic session. Merit scholarships available.",
+    "link": "admissions.html"
+  },
+  {
+    "id": "not-02",
+    "title": "Even Semester End-Term Examinations Timetable Released",
+    "date": "2025-05-10",
+    "category": "Examination",
+    "isUrgent": true,
+    "summary": "The comprehensive schedule for Even Semester Theory and Practical Examinations has been published by the Controller of Examinations. Students must download their admit cards by May 20.",
+    "link": "#"
+  },
+  {
+    "id": "not-03",
+    "title": "Annual Placement Report 2024-25: Highest Package Reaches ₹32 LPA",
+    "date": "2025-04-28",
+    "category": "General",
+    "isUrgent": false,
+    "summary": "Techno India University records an exceptional 95% placement rate for the graduating batch with 500+ top recruiters participating in campus recruitment drives.",
+    "link": "placements.html"
+  },
+  {
+    "id": "not-04",
+    "title": "National Conference on Artificial Intelligence and Robotics (NCAIR-2025)",
+    "date": "2025-04-18",
+    "category": "Academic",
+    "isUrgent": false,
+    "summary": "Department of Computer Science invites research papers and presentations from researchers, scholars, and industry leaders for NCAIR 2025. Selected papers to be published in Scopus-indexed journals.",
+    "link": "research.html"
+  },
+  {
+    "id": "not-05",
+    "title": "Anakhronos 2025: Grand Annual Cultural Festival Dates Announced",
+    "date": "2025-03-30",
+    "category": "General",
+    "isUrgent": false,
+    "summary": "Eastern India's most anticipated university cultural festival, Anakhronos 2025, will be held across 3 days featuring celebrity performances, battle of the bands, and inter-collegiate contests.",
+    "link": "campus-life.html"
+  },
+  {
+    "id": "not-06",
+    "title": "Notification for Ph.D. Research Eligibility Test (TIU-RET)",
+    "date": "2025-03-15",
+    "category": "Admission",
+    "isUrgent": false,
+    "summary": "Eligible candidates seeking admission to Ph.D. programs in Science, Engineering, Management, and Humanities must register for the upcoming TIU-RET written test and interview.",
+    "link": "research.html"
+  },
+  {
+    "id": "not-07",
+    "title": "Orientation and Commencement Schedule for Monsoon Semester",
+    "date": "2025-02-28",
+    "category": "Academic",
+    "isUrgent": false,
+    "summary": "All newly admitted students are requested to report for the physical induction ceremony and campus walkthrough as per department-wise schedules.",
+    "link": "#"
+  }
+]

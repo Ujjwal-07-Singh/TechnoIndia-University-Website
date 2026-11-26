@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+  body {
+    @apply text-slate-800 bg-slate-50 antialiased;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-lg font-semibold text-white bg-blue-700 hover:bg-blue-800 transition-all duration-200 shadow-md hover:shadow-lg focus:ring-4 focus:ring-blue-300;
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-lg font-semibold text-slate-900 bg-amber-400 hover:bg-amber-500 transition-all duration-200 shadow-md hover:shadow-lg focus:ring-4 focus:ring-amber-200;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-lg font-semibold text-white border-2 border-white/80 hover:bg-white hover:text-slate-900 transition-all duration-200;
+  }
+  .badge-category {
+    @apply px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider;
+  }
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.hero-overlay {
+  background: linear-gradient(135deg, rgba(10, 37, 64, 0.92) 0%, rgba(0, 51, 102, 0.88) 60%, rgba(6, 22, 38, 0.95) 100%);
+}
+
+.accent-gold-text {
+  color: #F59E0B;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: 200%;
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}

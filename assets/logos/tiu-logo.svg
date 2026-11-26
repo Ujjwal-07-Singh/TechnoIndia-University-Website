@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 100" width="100%" height="100%">
+  <!-- University Shield Emblem -->
+  <g transform="translate(10, 8)">
+    <defs>
+      <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#0A2540" />
+        <stop offset="100%" stop-color="#003366" />
+      </linearGradient>
+      <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FBBF24" />
+        <stop offset="100%" stop-color="#D97706" />
+      </linearGradient>
+    </defs>
+    <!-- Shield Border & Body -->
+    <path d="M42,5 L76,15 C76,55 42,75 42,80 C42,75 8,55 8,15 Z" fill="url(#shieldGrad)" stroke="url(#goldGrad)" stroke-width="3"/>
+    <!-- Torch of Learning -->
+    <path d="M42,20 L45,34 L39,34 Z" fill="url(#goldGrad)"/>
+    <circle cx="42" cy="18" r="4" fill="#F59E0B"/>
+    <!-- Open Book -->
+    <path d="M26,45 Q42,42 42,50 Q42,42 58,45 L58,58 Q42,55 42,63 Q42,55 26,58 Z" fill="#FFFFFF" opacity="0.95"/>
+    <line x1="42" y1="46" x2="42" y2="63" stroke="#0A2540" stroke-width="1.5"/>
+  </g>
+  <!-- University Typography -->
+  <text x="100" y="38" font-family="'Plus Jakarta Sans', 'Montserrat', sans-serif" font-size="24" font-weight="800" fill="#0A2540" letter-spacing="1.2">TECHNO INDIA</text>
+  <text x="100" y="62" font-family="'Plus Jakarta Sans', 'Montserrat', sans-serif" font-size="20" font-weight="700" fill="#0052CC" letter-spacing="2">UNIVERSITY</text>
+  <text x="100" y="78" font-family="'Inter', sans-serif" font-size="10" font-weight="600" fill="#D97706" letter-spacing="1.5">KOLKATA • ESTD. 2012</text>
+</svg>

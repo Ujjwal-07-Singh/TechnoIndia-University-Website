@@ -1,0 +1,30 @@
+{
+  "placementStats": {
+    "placementRate": "95%+",
+    "highestPackage": "₹32.0 LPA",
+    "averagePackage": "₹7.2 LPA",
+    "totalOffers": "2,400+",
+    "companiesVisited": "500+"
+  },
+  "topRecruiters": [
+    { "name": "Google", "category": "Tech Giant", "icon": "fa-brands fa-google" },
+    { "name": "Microsoft", "category": "Tech Giant", "icon": "fa-brands fa-microsoft" },
+    { "name": "Amazon", "category": "E-Commerce / Cloud", "icon": "fa-brands fa-amazon" },
+    { "name": "TCS (Tata Consultancy Services)", "category": "IT & Consulting", "icon": "fa-solid fa-laptop-code" },
+    { "name": "Cognizant", "category": "IT & Services", "icon": "fa-solid fa-code" },
+    { "name": "Wipro", "category": "IT Solutions", "icon": "fa-solid fa-network-wired" },
+    { "name": "Capgemini", "category": "Global Consulting", "icon": "fa-solid fa-briefcase" },
+    { "name": "Deloitte", "category": "Consulting & Audit", "icon": "fa-solid fa-chart-line" },
+    { "name": "Infosys", "category": "IT & Enterprise", "icon": "fa-solid fa-microchip" },
+    { "name": "Accenture", "category": "Consulting & Strategy", "icon": "fa-solid fa-compass" },
+    { "name": "IBM", "category": "Cloud & AI", "icon": "fa-solid fa-server" },
+    { "name": "LTI Mindtree", "category": "Enterprise Services", "icon": "fa-solid fa-brain" }
+  ],
+  "sectors": [
+    { "name": "Information Technology & Software", "percentage": "48%" },
+    { "name": "Consulting & Financial Services", "percentage": "22%" },
+    { "name": "Core Engineering & Manufacturing", "percentage": "14%" },
+    { "name": "Healthcare & Pharmaceuticals", "percentage": "9%" },
+    { "name": "E-Commerce & Startups", "percentage": "7%" }
+  ]
+}

@@ -1,0 +1,191 @@
+[
+  {
+    "id": "btech-cse",
+    "slug": "btech-computer-science-engineering",
+    "name": "B.Tech in Computer Science & Engineering",
+    "school": "School of Engineering & Technology",
+    "schoolId": "engineering",
+    "degreeLevel": "UG",
+    "duration": "4 Years",
+    "eligibility": "10+2 with Physics, Mathematics & Chemistry/CS with min 60% aggregate. Valid WBJEE / JEE Main score.",
+    "intake": 240,
+    "annualFee": "₹1,50,000 / year",
+    "specializations": ["Artificial Intelligence & Machine Learning", "Data Science", "Cyber Security", "Cloud Computing"],
+    "highlights": [
+      "AICTE & UGC Accredited",
+      "Industry Co-developed Curriculum with Google & IBM",
+      "High Performance NVIDIA Supercomputing Lab",
+      "Highest placement package of ₹32 LPA"
+    ],
+    "careers": ["AI/ML Engineer", "Full Stack Developer", "Cloud Solutions Architect", "Data Scientist"]
+  },
+  {
+    "id": "btech-aiml",
+    "slug": "btech-artificial-intelligence-machine-learning",
+    "name": "B.Tech in Artificial Intelligence & Machine Learning",
+    "school": "School of Engineering & Technology",
+    "schoolId": "engineering",
+    "degreeLevel": "UG",
+    "duration": "4 Years",
+    "eligibility": "10+2 with Physics, Mathematics & Chemistry with min 60% aggregate. Valid WBJEE / JEE Main score.",
+    "intake": 120,
+    "annualFee": "₹1,55,000 / year",
+    "specializations": ["Deep Learning", "Natural Language Processing", "Robotics & Computer Vision"],
+    "highlights": [
+      "Center of Excellence in Robotics & Deep Learning",
+      "Hands-on project work with global hackathons",
+      "Dedicated GPU computing clusters"
+    ],
+    "careers": ["Machine Learning Engineer", "Robotics Specialist", "Algorithm Developer", "Research Scientist"]
+  },
+  {
+    "id": "bca",
+    "slug": "bachelor-of-computer-applications",
+    "name": "Bachelor of Computer Applications (BCA)",
+    "school": "School of Computer Applications",
+    "schoolId": "computer-applications",
+    "degreeLevel": "UG",
+    "duration": "3 Years",
+    "eligibility": "10+2 with Mathematics / Computer Science / IT / Statistics with min 50% marks.",
+    "intake": 180,
+    "annualFee": "₹1,10,000 / year",
+    "specializations": ["Web & Mobile App Development", "Cloud Technologies", "UI/UX Design"],
+    "highlights": [
+      "100% placement assistance in leading MNCs",
+      "Live software development lab projects",
+      "Industry certifications integrated into semester credits"
+    ],
+    "careers": ["Software Developer", "Front-end Specialist", "QA Automation Tester", "Database Admin"]
+  },
+  {
+    "id": "bba",
+    "slug": "bachelor-of-business-administration",
+    "name": "Bachelor of Business Administration (BBA)",
+    "school": "School of Management",
+    "schoolId": "management",
+    "degreeLevel": "UG",
+    "duration": "3 Years",
+    "eligibility": "10+2 from recognized board in any stream with min 50% aggregate.",
+    "intake": 180,
+    "annualFee": "₹1,20,000 / year",
+    "specializations": ["Digital Marketing", "Fintech & Banking", "Business Analytics", "HR Management"],
+    "highlights": [
+      "Summer internships with Fortune 500 companies",
+      "Harvard Business Publishing case study methodology",
+      "Student incubator cell with seed funding support"
+    ],
+    "careers": ["Business Development Associate", "Marketing Specialist", "Financial Analyst", "Operations Trainee"]
+  },
+  {
+    "id": "mba",
+    "slug": "master-of-business-administration",
+    "name": "Master of Business Administration (MBA Dual Specialization)",
+    "school": "School of Management",
+    "schoolId": "management",
+    "degreeLevel": "PG",
+    "duration": "2 Years",
+    "eligibility": "Graduation in any discipline with min 50% marks + valid CAT / MAT / CMAT / TIU Entrance Test score.",
+    "intake": 120,
+    "annualFee": "₹2,40,000 / year",
+    "specializations": ["Marketing & Digital Strategy", "Finance & Investment Banking", "Business Analytics", "Supply Chain"],
+    "highlights": [
+      "International immersion program options",
+      "Industry mentoring from senior corporate executives",
+      "Average package of ₹8.5 LPA"
+    ],
+    "careers": ["Investment Banker", "Product Manager", "Management Consultant", "Marketing Director"]
+  },
+  {
+    "id": "mtech-cse",
+    "slug": "mtech-computer-science",
+    "name": "M.Tech in Computer Science & Engineering",
+    "school": "School of Engineering & Technology",
+    "schoolId": "engineering",
+    "degreeLevel": "PG",
+    "duration": "2 Years",
+    "eligibility": "B.E. / B.Tech in CSE / IT or MCA with valid GATE or TIU Entrance score.",
+    "intake": 30,
+    "annualFee": "₹1,10,000 / year",
+    "specializations": ["Advanced Cloud Computing", "Quantum Information", "Big Data Analytics"],
+    "highlights": [
+      "Research publication requirements in IEEE/Scopus indexed journals",
+      "Teaching assistantship stipends available for GATE qualifiers"
+    ],
+    "careers": ["Principal Architect", "Senior Research Engineer", "Technical Lead"]
+  },
+  {
+    "id": "mca",
+    "slug": "master-of-computer-applications",
+    "name": "Master of Computer Applications (MCA)",
+    "school": "School of Computer Applications",
+    "schoolId": "computer-applications",
+    "degreeLevel": "PG",
+    "duration": "2 Years",
+    "eligibility": "BCA / B.Sc (CS/IT) or graduation with Mathematics at 10+2 or Graduation level with min 50%. Valid WB-JECA score.",
+    "intake": 120,
+    "annualFee": "₹1,30,000 / year",
+    "specializations": ["Full Stack Cloud Native Apps", "Data Engineering", "Cyber Defense"],
+    "highlights": [
+      "Extensive capstone project in final semester with top software firms",
+      "Top recruiters include Cognizant, TCS Digital, Capgemini, Infosys"
+    ],
+    "careers": ["Software Engineer", "Systems Architect", "DevOps Engineer"]
+  },
+  {
+    "id": "bpharm",
+    "slug": "bachelor-of-pharmacy",
+    "name": "Bachelor of Pharmacy (B.Pharm)",
+    "school": "School of Pharmacy",
+    "schoolId": "pharmacy",
+    "degreeLevel": "UG",
+    "duration": "4 Years",
+    "eligibility": "10+2 with Physics, Chemistry and Biology/Maths with min 50% marks. Approved by Pharmacy Council of India (PCI).",
+    "intake": 100,
+    "annualFee": "₹1,40,000 / year",
+    "specializations": ["Pharmaceutics", "Pharmacology", "Pharmaceutical Chemistry"],
+    "highlights": [
+      "PCI and AICTE approved modern laboratory facilities",
+      "Direct hospital training and clinical research exposure",
+      "Tie-ups with Sun Pharma, Cipla, and Dr. Reddy's"
+    ],
+    "careers": ["Clinical Research Associate", "Quality Control Analyst", "Formulation Scientist", "Hospital Pharmacist"]
+  },
+  {
+    "id": "ballb",
+    "slug": "ba-llb-integrated",
+    "name": "B.A. LL.B. (Hons.) 5-Year Integrated",
+    "school": "School of Law",
+    "schoolId": "law",
+    "degreeLevel": "UG",
+    "duration": "5 Years",
+    "eligibility": "10+2 in any stream with min 45% aggregate (40% for SC/ST). Valid CLAT or TIU Law Entrance Test score. Approved by BCI.",
+    "intake": 120,
+    "annualFee": "₹1,25,000 / year",
+    "specializations": ["Corporate Law", "Cyber & Intellectual Property Law", "Criminal Jurisprudence"],
+    "highlights": [
+      "Bar Council of India (BCI) recognized",
+      "State-of-the-art Moot Court Hall & Legal Aid Clinic",
+      "Internships with High Court Judges and premier law firms"
+    ],
+    "careers": ["Corporate Legal Counsel", "Litigation Advocate", "Judicial Officer", "Legal Advisor"]
+  },
+  {
+    "id": "phd",
+    "slug": "phd-programs",
+    "name": "Doctor of Philosophy (Ph.D.)",
+    "school": "Doctoral Research Studies",
+    "schoolId": "research",
+    "degreeLevel": "PhD",
+    "duration": "3 - 5 Years",
+    "eligibility": "Master's degree in relevant discipline with min 55% aggregate marks. UGC-NET / GATE / TIU-RET qualified.",
+    "intake": 60,
+    "annualFee": "₹75,000 / year",
+    "specializations": ["Computer Science", "Management", "Bio-Technology", "Applied Sciences", "Law"],
+    "highlights": [
+      "University research fellowships and stipend support",
+      "International conference travel grants",
+      "Collaborative research with national laboratories"
+    ],
+    "careers": ["University Professor", "Chief Scientist", "R&D Director", "Policy Advisor"]
+  }
+]

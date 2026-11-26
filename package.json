@@ -1,0 +1,16 @@
+{
+  "name": "techno-india-university-website",
+  "version": "1.0.0",
+  "description": "Official Website for Techno India University, Kolkata",
+  "main": "index.html",
+  "scripts": {
+    "build:css": "tailwindcss -i ./assets/css/input.css -o ./assets/css/style.css --minify",
+    "watch:css": "tailwindcss -i ./assets/css/input.css -o ./assets/css/style.css --watch"
+  },
+  "keywords": ["university", "techno-india", "kolkata", "tailwind", "html5", "javascript"],
+  "author": "Techno India University Web Team",
+  "license": "ISC",
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
