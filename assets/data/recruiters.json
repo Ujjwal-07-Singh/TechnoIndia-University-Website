@@ -6,6 +6,74 @@
     "totalOffers": "2,400+",
     "companiesVisited": "500+"
   },
+  "starAchievers": [
+    {
+      "name": "Debarghya Mukherjee",
+      "program": "B.Tech Computer Science & Engineering",
+      "batch": "Class of 2024",
+      "package": "₹32.00 LPA",
+      "company": "Google",
+      "role": "Software Development Engineer (Cloud Systems)",
+      "companyIcon": "fa-brands fa-google text-slate-800",
+      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80",
+      "quote": "The advanced computing laboratories and competitive coding culture at Techno India University laid the foundation for clearing Google's algorithmic rounds."
+    },
+    {
+      "name": "Sneha Chatterjee",
+      "program": "B.Tech Artificial Intelligence & ML",
+      "batch": "Class of 2024",
+      "package": "₹28.50 LPA",
+      "company": "Microsoft",
+      "role": "AI / ML Solutions Engineer",
+      "companyIcon": "fa-brands fa-microsoft text-blue-600",
+      "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80",
+      "quote": "Hands-on projects with deep neural networks and guidance from our AI research faculty gave me a distinct edge during Microsoft campus evaluations."
+    },
+    {
+      "name": "Anirban Sengupta",
+      "program": "B.Tech Computer Science & Engineering",
+      "batch": "Class of 2023",
+      "package": "₹25.00 LPA",
+      "company": "Amazon",
+      "role": "AWS Cloud Solutions Specialist",
+      "companyIcon": "fa-brands fa-amazon text-amber-500",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80",
+      "quote": "TIU's pre-placement mock interviews and technical bootcamps directly mirrored the real hiring bars of top tech giants."
+    },
+    {
+      "name": "Priyanka Roy",
+      "program": "Master of Computer Applications (MCA)",
+      "batch": "Class of 2024",
+      "package": "₹21.00 LPA",
+      "company": "Adobe",
+      "role": "Member of Technical Staff (Full Stack)",
+      "companyIcon": "fa-solid fa-cube text-red-600",
+      "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80",
+      "quote": "From live industry capstone projects to corporate hackathons, TIU ensured our full-stack proficiency was production-ready."
+    },
+    {
+      "name": "Rohan Banerjee",
+      "program": "MBA (Finance & Business Analytics)",
+      "batch": "Class of 2023",
+      "package": "₹18.50 LPA",
+      "company": "Goldman Sachs",
+      "role": "Quantitative Risk & Financial Analyst",
+      "companyIcon": "fa-solid fa-building-columns text-blue-800",
+      "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80",
+      "quote": "The financial analytics case studies and Bloomberg terminal access at the School of Management shaped my strategic analytical thinking."
+    },
+    {
+      "name": "Sohini Chakraborty",
+      "program": "B.Tech Electronics & Communication",
+      "batch": "Class of 2024",
+      "package": "₹16.80 LPA",
+      "company": "Qualcomm",
+      "role": "Embedded Firmware Engineer",
+      "companyIcon": "fa-solid fa-microchip text-indigo-600",
+      "avatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80",
+      "quote": "Our IoT and VLSI design labs provided immense practical exposure that paved my way into semiconductor engineering."
+    }
+  ],
   "topRecruiters": [
     { "name": "Google", "category": "Tech Giant", "icon": "fa-brands fa-google" },
     { "name": "Microsoft", "category": "Tech Giant", "icon": "fa-brands fa-microsoft" },
