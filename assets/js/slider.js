@@ -1,5 +1,5 @@
 /**
- * Hero & Testimonials Interactive Slider Module
+ * Hero Interactive Slider Module with Pop-up Animation & Lightbox
  * Techno India University
  */
 
@@ -32,12 +32,31 @@ function initHeroSlider() {
 
   function updateSlides() {
     slides.forEach((slide, idx) => {
+      const img = slide.querySelector('img.hero-bg-img');
+      const popupCard = slide.querySelector('.hero-popup-card');
+
       if (idx === currentIndex) {
         slide.classList.remove('opacity-0', 'pointer-events-none');
         slide.classList.add('opacity-100', 'z-10');
+        if (img) {
+          img.classList.add('scale-105');
+          img.classList.remove('scale-100');
+        }
+        if (popupCard) {
+          popupCard.classList.remove('translate-y-6', 'opacity-0', 'scale-90');
+          popupCard.classList.add('translate-y-0', 'opacity-100', 'scale-100');
+        }
       } else {
         slide.classList.add('opacity-0', 'pointer-events-none');
         slide.classList.remove('opacity-100', 'z-10');
+        if (img) {
+          img.classList.remove('scale-105');
+          img.classList.add('scale-100');
+        }
+        if (popupCard) {
+          popupCard.classList.add('translate-y-6', 'opacity-0', 'scale-90');
+          popupCard.classList.remove('translate-y-0', 'opacity-100', 'scale-100');
+        }
       }
     });
 
@@ -80,6 +99,57 @@ function initHeroSlider() {
 
   if (nextBtn) nextBtn.addEventListener('click', () => { nextSlide(); resetAutoPlay(); });
   if (prevBtn) prevBtn.addEventListener('click', () => { prevSlide(); resetAutoPlay(); });
+
+  // Pop-up Lightbox Modal Handlers
+  const modal = document.getElementById('hero-photo-modal');
+  const modalImg = document.getElementById('hero-modal-img');
+  const modalTitle = document.getElementById('hero-modal-title');
+  const modalDesc = document.getElementById('hero-modal-desc');
+  const modalClose = document.getElementById('hero-modal-close');
+
+  document.querySelectorAll('.hero-photo-preview-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const photo = btn.getAttribute('data-photo');
+      const title = btn.getAttribute('data-title');
+      const desc = btn.getAttribute('data-desc');
+
+      if (modal && modalImg) {
+        modalImg.src = photo;
+        if (modalTitle) modalTitle.textContent = title;
+        if (modalDesc) modalDesc.textContent = desc;
+        modal.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          modal.classList.remove('opacity-0');
+          modal.querySelector('.modal-content-box')?.classList.remove('scale-95', 'opacity-0');
+          modal.querySelector('.modal-content-box')?.classList.add('scale-100', 'opacity-100');
+        });
+      }
+    });
+  });
+
+  function closePhotoModal() {
+    if (!modal) return;
+    const box = modal.querySelector('.modal-content-box');
+    if (box) {
+      box.classList.remove('scale-100', 'opacity-100');
+      box.classList.add('scale-95', 'opacity-0');
+    }
+    modal.classList.add('opacity-0');
+    setTimeout(() => modal.classList.add('hidden'), 200);
+  }
+
+  if (modalClose) modalClose.addEventListener('click', closePhotoModal);
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closePhotoModal();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+      closePhotoModal();
+    }
+  });
 
   updateSlides();
   startAutoPlay();

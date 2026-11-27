@@ -150,92 +150,149 @@
     </div>
   </div>
 
-  <!-- Hero Section with Slider -->
-  <section class="relative bg-tiu-navy text-white min-h-[560px] md:min-h-[640px] flex items-center overflow-hidden">
+  <!-- Hero Section with Real Photo Slideshow & Pop-up Effect -->
+  <section class="relative bg-tiu-navy text-white min-h-[580px] md:min-h-[660px] flex items-center overflow-hidden">
     
-    <!-- Slide 1 -->
+    <!-- Slide 1: University Building Structure -->
     <div class="hero-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-100 z-10 flex items-center">
       <div class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-tiu-navy/85 to-transparent z-10"></div>
-      <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1600&q=80" alt="Techno India University Campus" class="absolute inset-0 w-full h-full object-cover">
-      <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+      <img src="assets/images/hero/tiu-campus-building.jpg" alt="Techno India University Main Campus Building" class="hero-bg-img absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-out transform scale-105">
+      <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full flex items-center justify-between gap-10">
         <div class="max-w-2xl">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/40 mb-4">
-            <i class="fa-solid fa-award"></i> Premier Private University in Eastern India
+            <i class="fa-solid fa-building-columns"></i> University Campus Structure • Salt Lake, Sector V
           </div>
           <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
-            Empowering Minds, <br>
-            <span class="text-amber-400">Shaping the Future</span>
+            Iconic Campus Tower, <br>
+            <span class="text-amber-400">Salt Lake City, Kolkata</span>
           </h1>
           <p class="mt-4 text-base sm:text-lg text-slate-200 leading-relaxed">
-            Join Eastern India's top destination for Technology, Business, Science, and Research. World-class infrastructure, global corporate partnerships, and unmatched placements.
+            State-of-the-art multi-acre university structure in Eastern India's IT capital. Modern computing clusters, high-tech research labs, and expansive student hubs.
           </p>
           <div class="mt-8 flex flex-wrap gap-4">
             <a href="admissions.html" class="px-7 py-3.5 rounded-xl font-bold text-slate-900 bg-amber-400 hover:bg-amber-500 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 flex items-center gap-2">
               <span>Apply for 2025-26</span>
               <i class="fa-solid fa-arrow-right text-xs"></i>
             </a>
-            <a href="academics.html" class="px-7 py-3.5 rounded-xl font-bold text-white border-2 border-white/60 hover:bg-white hover:text-slate-900 transition-all">
-              Explore Programs
+            <a href="campus-life.html" class="px-7 py-3.5 rounded-xl font-bold text-white border-2 border-white/60 hover:bg-white hover:text-slate-900 transition-all">
+              Explore Campus Life
             </a>
           </div>
+        </div>
+
+        <!-- Floating Pop-up Card (Slide 1) -->
+        <div class="hidden lg:flex flex-col gap-3 p-5 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl text-white max-w-sm hero-popup-card transform transition-all duration-700 ease-out scale-100 opacity-100">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-400 border border-amber-400/40 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-landmark"></i>
+            </span>
+            <div>
+              <p class="text-xs uppercase font-bold text-amber-300 tracking-wider">Campus Architecture</p>
+              <h4 class="text-sm font-bold">EM-4, Sector V, Salt Lake</h4>
+            </div>
+          </div>
+          <p class="text-xs text-slate-200 leading-relaxed">
+            The landmark multi-story glass-facade complex of Techno India University hosting 10+ accredited schools and research centers.
+          </p>
+          <button class="hero-photo-preview-btn inline-flex items-center gap-2 text-xs font-bold text-amber-400 hover:text-amber-300 pt-1 transition-colors" data-photo="assets/images/hero/tiu-campus-building.jpg" data-title="Techno India University - Sector V Campus Structure" data-desc="The main university building structure in Salt Lake City, Sector V, Kolkata.">
+            <i class="fa-solid fa-expand"></i> <span>Click to View Full Photo</span>
+          </button>
         </div>
       </div>
     </div>
 
-    <!-- Slide 2 -->
+    <!-- Slide 2: Graduation Night & Annual Convocation -->
     <div class="hero-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0 z-0 flex items-center">
       <div class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-tiu-navy/85 to-transparent z-10"></div>
-      <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=80" alt="Students in University Lab" class="absolute inset-0 w-full h-full object-cover">
-      <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+      <img src="assets/images/hero/tiu-graduation-night.jpg" alt="Techno India University Convocation & Graduation Ceremony" class="hero-bg-img absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-out transform scale-100">
+      <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full flex items-center justify-between gap-10">
         <div class="max-w-2xl">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-500/20 text-blue-300 border border-blue-400/40 mb-4">
-            <i class="fa-solid fa-briefcase"></i> Record Placement Season 2024-25
+            <i class="fa-solid fa-graduation-cap"></i> Annual Convocation & Graduation Night
           </div>
           <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
-            Highest Package <br>
-            <span class="text-amber-400">₹32.0 LPA</span> Achieved
+            Grand Graduation Night, <br>
+            <span class="text-amber-400">Celebrating 2,500+ Degrees</span>
           </h2>
           <p class="mt-4 text-base sm:text-lg text-slate-200 leading-relaxed">
-            Over 500+ multinational recruiters including Google, Microsoft, Amazon, TCS, Cognizant, and Deloitte regularly recruit TIU graduates.
+            Moments of pride, flying caps, and academic glory as graduating scholars receive degrees and gold medals in the presence of national dignitaries and industry leaders.
           </p>
           <div class="mt-8 flex flex-wrap gap-4">
             <a href="placements.html" class="px-7 py-3.5 rounded-xl font-bold text-slate-900 bg-amber-400 hover:bg-amber-500 transition-all shadow-lg flex items-center gap-2">
-              <span>View Placement Report</span>
+              <span>View Placement Records</span>
               <i class="fa-solid fa-arrow-right text-xs"></i>
             </a>
             <a href="admissions.html" class="px-7 py-3.5 rounded-xl font-bold text-white border-2 border-white/60 hover:bg-white hover:text-slate-900 transition-all">
-              Apply Now
+              Apply for 2025-26
             </a>
           </div>
+        </div>
+
+        <!-- Floating Pop-up Card (Slide 2) -->
+        <div class="hidden lg:flex flex-col gap-3 p-5 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl text-white max-w-sm hero-popup-card transform transition-all duration-700 ease-out translate-y-6 opacity-0 scale-90">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-300 border border-blue-400/40 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-award"></i>
+            </span>
+            <div>
+              <p class="text-xs uppercase font-bold text-blue-300 tracking-wider">Annual Convocation Gala</p>
+              <h4 class="text-sm font-bold">Graduation Ceremony</h4>
+            </div>
+          </div>
+          <p class="text-xs text-slate-200 leading-relaxed">
+            Over 2,500 graduating scholars conferred degrees and gold medals with prominent guest speakers and dignitaries.
+          </p>
+          <button class="hero-photo-preview-btn inline-flex items-center gap-2 text-xs font-bold text-amber-400 hover:text-amber-300 pt-1 transition-colors" data-photo="assets/images/hero/tiu-graduation-night.jpg" data-title="Techno India University - Annual Convocation Gala" data-desc="Official graduation night ceremony celebration with degrees conferred, dignitaries, and students tossing caps.">
+            <i class="fa-solid fa-expand"></i> <span>Click to View Full Photo</span>
+          </button>
         </div>
       </div>
     </div>
 
-    <!-- Slide 3 -->
+    <!-- Slide 3: Alumni Meet & Global Network -->
     <div class="hero-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0 z-0 flex items-center">
       <div class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-tiu-navy/85 to-transparent z-10"></div>
-      <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1600&q=80" alt="University Library and Research" class="absolute inset-0 w-full h-full object-cover">
-      <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+      <img src="assets/images/hero/tiu-alumni-meet.png" alt="Techno India University Grand Alumni Meet" class="hero-bg-img absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-out transform scale-100">
+      <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full flex items-center justify-between gap-10">
         <div class="max-w-2xl">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 mb-4">
-            <i class="fa-solid fa-flask-vial"></i> Innovation & Research Excellence
+            <i class="fa-solid fa-handshake"></i> Grand Alumni Reunion & Global Chapters
           </div>
           <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
-            Pioneering Research <br>
-            <span class="text-amber-400">& Modern Labs</span>
+            Global Alumni Meet, <br>
+            <span class="text-amber-400">50,000+ Alumni Worldwide</span>
           </h2>
           <p class="mt-4 text-base sm:text-lg text-slate-200 leading-relaxed">
-            Specialized Centers of Excellence in Artificial Intelligence, Robotics, IoT, Drug Discovery, and Quantum Computing.
+            Celebrating the extraordinary global footprint of Techno India alumni. Reconnecting corporate leaders, innovators, and entrepreneurs from Silicon Valley to Singapore.
           </p>
           <div class="mt-8 flex flex-wrap gap-4">
-            <a href="research.html" class="px-7 py-3.5 rounded-xl font-bold text-slate-900 bg-amber-400 hover:bg-amber-500 transition-all shadow-lg flex items-center gap-2">
-              <span>Explore Research</span>
+            <a href="placements.html" class="px-7 py-3.5 rounded-xl font-bold text-slate-900 bg-amber-400 hover:bg-amber-500 transition-all shadow-lg flex items-center gap-2">
+              <span>Explore Alumni Network</span>
               <i class="fa-solid fa-arrow-right text-xs"></i>
             </a>
-            <a href="campus-life.html" class="px-7 py-3.5 rounded-xl font-bold text-white border-2 border-white/60 hover:bg-white hover:text-slate-900 transition-all">
-              Campus Facilities
+            <a href="about.html" class="px-7 py-3.5 rounded-xl font-bold text-white border-2 border-white/60 hover:bg-white hover:text-slate-900 transition-all">
+              About University
             </a>
           </div>
+        </div>
+
+        <!-- Floating Pop-up Card (Slide 3) -->
+        <div class="hidden lg:flex flex-col gap-3 p-5 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl text-white max-w-sm hero-popup-card transform transition-all duration-700 ease-out translate-y-6 opacity-0 scale-90">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-users"></i>
+            </span>
+            <div>
+              <p class="text-xs uppercase font-bold text-emerald-300 tracking-wider">Global Alumni Gathering</p>
+              <h4 class="text-sm font-bold">Leadership Reunion</h4>
+            </div>
+          </div>
+          <p class="text-xs text-slate-200 leading-relaxed">
+            Chancellor Satyam Roychowdhury with distinguished TIU alumni celebrating global leadership chapters across 40+ countries.
+          </p>
+          <button class="hero-photo-preview-btn inline-flex items-center gap-2 text-xs font-bold text-amber-400 hover:text-amber-300 pt-1 transition-colors" data-photo="assets/images/hero/tiu-alumni-meet.png" data-title="Techno India University - Grand Alumni Meet" data-desc="Official reunion of Techno India University alumni and university leadership celebrating global milestones.">
+            <i class="fa-solid fa-expand"></i> <span>Click to View Full Photo</span>
+          </button>
         </div>
       </div>
     </div>
@@ -250,6 +307,28 @@
       </button>
     </div>
     <div id="hero-dots" class="absolute bottom-8 left-8 z-30 flex items-center gap-2"></div>
+
+    <!-- Lightbox Pop-up Modal for Real Hero Photos -->
+    <div id="hero-photo-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md hidden opacity-0 transition-opacity duration-300">
+      <div class="modal-content-box bg-slate-900 border border-slate-700/80 rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl transform scale-95 opacity-0 transition-all duration-300 flex flex-col">
+        <div class="p-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+            <h3 id="hero-modal-title" class="text-sm sm:text-base font-bold text-white"></h3>
+          </div>
+          <button id="hero-modal-close" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors" aria-label="Close photo preview">
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+        <div class="relative bg-black flex items-center justify-center max-h-[70vh] overflow-hidden">
+          <img id="hero-modal-img" src="" alt="Real Techno India University Photo" class="w-full h-auto max-h-[70vh] object-contain">
+        </div>
+        <div class="p-4 bg-slate-950 border-t border-slate-800 text-xs text-slate-300 flex items-center justify-between gap-4">
+          <p id="hero-modal-desc" class="line-clamp-2"></p>
+          <span class="shrink-0 text-[11px] text-amber-400 font-semibold bg-amber-400/10 px-2.5 py-1 rounded-md border border-amber-400/20">Official Campus Photo</span>
+        </div>
+      </div>
+    </div>
 
   </section>
 
