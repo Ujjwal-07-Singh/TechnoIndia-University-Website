@@ -211,6 +211,7 @@ function initWhatsAppWidget() {
     setTimeout(() => {
       popup.classList.add('hidden');
     }, 200);
+    sessionStorage.setItem('tiu_whatsapp_dismissed', 'true');
   }
 
   function togglePopup() {
@@ -239,10 +240,6 @@ function initWhatsAppWidget() {
       openPopup();
     }
   }, 5000);
-
-  closeBtn.addEventListener('click', () => {
-    sessionStorage.setItem('tiu_whatsapp_dismissed', 'true');
-  });
 }
 
 // Floating Phone Helpline Calling Widget & Modal
@@ -393,11 +390,10 @@ function initCallWidget() {
 
   callbackForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    const phone = (callbackPhone.value || '').trim().replace(/[\s-]/g, '');
+    const phone = (callbackPhone.value || '').trim().replace(/^(\+91|0)/, '').replace(/[\s-]/g, '');
     const phoneRegex = /^[6-9]\d{9}$/;
     if (!phoneRegex.test(phone)) {
       callbackPhone.classList.add('border-rose-500');
-      alert('Please enter a valid 10-digit mobile number for callback.');
       return;
     }
     callbackPhone.classList.remove('border-rose-500');

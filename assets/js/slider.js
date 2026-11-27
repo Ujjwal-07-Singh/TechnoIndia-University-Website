@@ -5,7 +5,6 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   initHeroSlider();
-  initTestimonialsSlider();
 });
 
 function initHeroSlider() {
@@ -84,36 +83,4 @@ function initHeroSlider() {
 
   updateSlides();
   startAutoPlay();
-}
-
-function initTestimonialsSlider() {
-  const cards = document.querySelectorAll('.testimonial-card');
-  const prevBtn = document.getElementById('test-prev');
-  const nextBtn = document.getElementById('test-next');
-
-  if (!cards.length || !prevBtn || !nextBtn) return;
-
-  let current = 0;
-
-  function show(idx) {
-    cards.forEach((c, i) => {
-      if (i === idx) {
-        c.classList.remove('hidden');
-      } else {
-        c.classList.add('hidden');
-      }
-    });
-  }
-
-  nextBtn.addEventListener('click', () => {
-    current = (current + 1) % cards.length;
-    show(current);
-  });
-
-  prevBtn.addEventListener('click', () => {
-    current = (current - 1 + cards.length) % cards.length;
-    show(current);
-  });
-
-  show(0);
 }

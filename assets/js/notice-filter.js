@@ -57,6 +57,15 @@ const FALLBACK_NOTICES = [
     "isUrgent": false,
     "summary": "Eligible candidates seeking admission to Ph.D. programs must register for the upcoming TIU-RET written test and interview.",
     "link": "research.html"
+  },
+  {
+    "id": "not-07",
+    "title": "Orientation and Commencement Schedule for Monsoon Semester",
+    "date": "2025-02-28",
+    "category": "Academic",
+    "isUrgent": false,
+    "summary": "All newly admitted students are requested to report for the physical induction ceremony and campus walkthrough as per department-wise schedules.",
+    "link": "#"
   }
 ];
 
@@ -128,8 +137,8 @@ function renderNotices(notices) {
 
 function formatDate(dateStr) {
   try {
-    const d = new Date(dateStr);
-    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    const [y, m, d] = dateStr.split('-');
+    return new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   } catch {
     return dateStr;
   }

@@ -1,21 +1,6 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  }
-  body {
-    background: #f1f5f9;
-    color: #1e293b;
-    -webkit-font-smoothing: antialiased;
-  }
-}
-
 /* ==========================================================================
    NEUMORPHISM & GLASSMORPHISM DESIGN SYSTEM (MODERN MORPHISM)
+   Techno India University
    ========================================================================== */
 
 /* Neumorphic Soft Elevated Cards */
@@ -32,7 +17,7 @@
 }
 
 .neu-card:hover,
-.bg-white.rounded-2xl:hover,
+.bg-white.rounded-2xl:not(#helpline-modal):not(#whatsapp-popup):hover,
 .bg-white.rounded-3xl:hover {
   transform: translateY(-4px);
   box-shadow: 12px 12px 28px rgba(163, 177, 198, 0.32), -12px -12px 28px rgba(255, 255, 255, 1), inset 0 0 0 1px rgba(255, 255, 255, 0.8) !important;

@@ -17,8 +17,10 @@ function initAdmissionForm() {
   const progParam = urlParams.get('program');
   const courseSelect = document.getElementById('inquiry-course');
   if (progParam && courseSelect) {
+    const cleanParam = progParam.toLowerCase().replace(/[^a-z0-9]/g, '');
     for (let opt of courseSelect.options) {
-      if (opt.text.toLowerCase().includes(progParam.toLowerCase())) {
+      const cleanOpt = (opt.value + ' ' + opt.text).toLowerCase().replace(/[^a-z0-9]/g, '');
+      if (cleanOpt.includes(cleanParam) || cleanParam.includes(cleanOpt.slice(0, 10))) {
         opt.selected = true;
         break;
       }
@@ -52,7 +54,7 @@ function initAdmissionForm() {
 
     // Validate Phone (10 digits Indian format)
     const phoneRegex = /^[6-9]\d{9}$/;
-    const cleanPhone = phoneInput.value.trim().replace(/[\s-]/g, '');
+    const cleanPhone = phoneInput.value.trim().replace(/^(\+91|0)/, '').replace(/[\s-]/g, '');
     if (!cleanPhone || !phoneRegex.test(cleanPhone)) {
       showError(phoneInput, 'Please enter a valid 10-digit mobile number');
       isValid = false;

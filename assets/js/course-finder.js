@@ -60,6 +60,17 @@ const FALLBACK_PROGRAMS = [
     "highlights": ["Average package ₹8.5 LPA", "Corporate leadership mentorship"]
   },
   {
+    "id": "mtech-cse",
+    "name": "M.Tech in Computer Science & Engineering",
+    "school": "School of Engineering & Technology",
+    "degreeLevel": "PG",
+    "duration": "2 Years",
+    "eligibility": "B.E. / B.Tech in CSE / IT or MCA with valid GATE or TIU score.",
+    "annualFee": "₹1,10,000 / year",
+    "specializations": ["Cloud Computing", "Quantum Information", "Big Data"],
+    "highlights": ["Scopus publication requirement", "Stipends available"]
+  },
+  {
     "id": "mca",
     "name": "Master of Computer Applications (MCA)",
     "school": "School of Computer Applications",
@@ -189,12 +200,14 @@ function setupFilters() {
 
   function applyFilters() {
     const query = (searchInput?.value || '').toLowerCase().trim();
+    const cleanQuery = query.replace(/[^a-z0-9]/g, '');
     const filtered = allPrograms.filter(prog => {
       const matchesLevel = (currentLevel === 'all') || (prog.degreeLevel === currentLevel);
-      const matchesQuery = !query ||
-        prog.name.toLowerCase().includes(query) ||
+      const cleanName = prog.name.toLowerCase().replace(/[^a-z0-9]/g, '');
+      const matchesQuery = !cleanQuery ||
+        cleanName.includes(cleanQuery) ||
         prog.school.toLowerCase().includes(query) ||
-        (prog.specializations && prog.specializations.some(s => s.toLowerCase().includes(query)));
+        (prog.specializations && prog.specializations.some(s => s.toLowerCase().replace(/[^a-z0-9]/g, '').includes(cleanQuery)));
       return matchesLevel && matchesQuery;
     });
     renderPrograms(filtered);
