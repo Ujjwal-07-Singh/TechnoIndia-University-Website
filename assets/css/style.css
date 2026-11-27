@@ -137,6 +137,15 @@ a[href*="admissions.html"].bg-amber-400:hover {
   box-shadow: 16px 16px 40px rgba(10, 37, 64, 0.16), -10px -10px 30px rgba(255, 255, 255, 0.9) !important;
 }
 
+/* Floating Apply Now Button Morphism */
+#apply-now-floating-btn {
+  box-shadow: 6px 6px 20px rgba(245, 158, 11, 0.45), -4px -4px 14px rgba(255, 255, 255, 0.9) !important;
+}
+
+#apply-now-floating-btn:hover {
+  box-shadow: 8px 8px 24px rgba(245, 158, 11, 0.6), -5px -5px 16px rgba(255, 255, 255, 1) !important;
+}
+
 /* Marquee Animation */
 @keyframes marquee {
   0% { transform: translateX(0%); }

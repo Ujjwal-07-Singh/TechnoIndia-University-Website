@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initStatsCounters();
   initNotificationTicker();
   initWhatsAppWidget();
+  initApplyNowWidget();
   initCallWidget();
 });
 
@@ -244,11 +245,52 @@ function initWhatsAppWidget() {
   }, 5000);
 }
 
+// Floating "Apply Now" Action Badge in Left Bottom Area
+function initApplyNowWidget() {
+  const container = document.createElement('div');
+  container.id = 'apply-now-widget-container';
+  container.className = 'fixed bottom-6 left-6 z-50 flex items-center font-sans';
+
+  container.innerHTML = `
+    <div class="relative group">
+      <!-- Tooltip -->
+      <span class="absolute left-full ml-3 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-800 bg-white shadow-xl border border-slate-100 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none hidden sm:block">
+        🎓 Apply for 2025-26 Admissions
+      </span>
+
+      <!-- Floating Action Button -->
+      <a href="admissions.html" id="apply-now-floating-btn" class="flex items-center gap-2.5 px-4 sm:px-5 py-3 rounded-full bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 text-slate-950 font-extrabold shadow-2xl hover:shadow-amber-500/50 hover:scale-105 active:scale-95 transition-all duration-300 border-2 border-white/90" aria-label="Apply Now for 2025-26 Admissions">
+        
+        <!-- Pulsing Ring -->
+        <span class="absolute inset-0 rounded-full bg-amber-400 opacity-40 animate-ping pointer-events-none"></span>
+
+        <!-- Graduation Cap Icon -->
+        <span class="w-8 h-8 rounded-full bg-slate-950 text-amber-400 flex items-center justify-center text-sm shadow-inner shrink-0 group-hover:rotate-12 transition-transform">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </span>
+
+        <!-- Button Label -->
+        <span class="text-xs sm:text-sm font-black tracking-wide uppercase pr-1 text-slate-950 flex items-center gap-1.5 whitespace-nowrap">
+          Apply Now
+          <i class="fa-solid fa-arrow-right text-[11px] group-hover:translate-x-1 transition-transform"></i>
+        </span>
+
+        <!-- Admissions Notification Pill -->
+        <span class="absolute -top-2 -right-1 px-2 py-0.5 bg-rose-600 text-white text-[9px] font-black rounded-full shadow border border-white uppercase tracking-wider animate-bounce">
+          2025-26
+        </span>
+      </a>
+    </div>
+  `;
+
+  document.body.appendChild(container);
+}
+
 // Floating Phone Helpline Calling Widget & Modal
 function initCallWidget() {
   const container = document.createElement('div');
   container.id = 'call-widget-container';
-  container.className = 'fixed bottom-6 left-6 z-50 flex flex-col items-start font-sans';
+  container.className = 'fixed bottom-24 left-6 z-40 flex flex-col items-start font-sans';
 
   container.innerHTML = `
     <!-- Helpline Calling Modal / Dialog -->
