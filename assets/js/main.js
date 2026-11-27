@@ -72,11 +72,13 @@ function initStatsCounters() {
       if (entry.isIntersecting && !hasAnimated) {
         hasAnimated = true;
         counters.forEach(counter => {
-          const target = +counter.getAttribute('data-target');
+          const rawTarget = counter.getAttribute('data-target') || '0';
+          const target = parseInt(rawTarget.replace(/[^0-9]/g, ''), 10) || 0;
+          if (target <= 0) return;
           const duration = 2000;
           const stepTime = 20;
           const steps = duration / stepTime;
-          const increment = target / steps;
+          const increment = Math.max(1, target / steps);
           let current = 0;
 
           const timer = setInterval(() => {
@@ -397,6 +399,25 @@ function initCallWidget() {
       return;
     }
     callbackPhone.classList.remove('border-rose-500');
+
+    // Transmit callback request to Excel recording backend
+    try {
+      fetch('/api/submit-portal', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'Helpline Callback Request',
+          refId: 'TIU-CALL-' + Math.floor(100000 + Math.random() * 900000),
+          phone: phone,
+          name: 'Prospective Candidate',
+          message: 'Requested urgent phone callback from admissions counselor.',
+          timestamp: new Date().toISOString()
+        })
+      });
+    } catch {
+      // Offline fallback
+    }
+
     callbackMsg.classList.remove('hidden');
     callbackPhone.value = '';
     setTimeout(() => {

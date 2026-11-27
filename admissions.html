@@ -52,6 +52,10 @@
           <a href="research.html" class="hover:text-blue-700 transition-colors">Research</a>
           <a href="campus-life.html" class="hover:text-blue-700 transition-colors">Campus Life</a>
           <a href="notices.html" class="hover:text-blue-700 transition-colors">Notices</a>
+          <a href="index.html#semester-results-section" class="text-amber-600 hover:text-amber-700 font-bold transition-colors flex items-center gap-1.5 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">
+            <i class="fa-solid fa-graduation-cap text-xs"></i>
+            <span>Semester Results</span>
+          </a>
           <a href="contact.html" class="hover:text-blue-700 transition-colors">Contact</a>
         </nav>
         <div class="flex items-center gap-4">
@@ -100,6 +104,9 @@
         </a>
         <a href="notices.html" class="p-2.5 rounded-lg hover:bg-slate-50 flex items-center justify-between">
           <span>Notice Board</span> <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+        </a>
+        <a href="index.html#semester-results-section" class="p-2.5 rounded-lg bg-amber-50 text-amber-800 font-bold flex items-center justify-between border border-amber-200">
+          <span class="flex items-center gap-2"><i class="fa-solid fa-graduation-cap text-amber-600"></i> Semester Results</span> <i class="fa-solid fa-chevron-right text-xs text-amber-600"></i>
         </a>
         <a href="contact.html" class="p-2.5 rounded-lg hover:bg-slate-50 flex items-center justify-between">
           <span>Contact Us</span> <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
@@ -233,6 +240,13 @@
               <p class="text-[11px] text-slate-400 text-center mt-2">
                 By submitting, you agree to receive official admission communications from TIU.
               </p>
+
+              <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-file-excel text-emerald-600"></i> Logged to device spreadsheet:</span>
+                <a href="/api/export-submissions" class="font-bold text-blue-700 hover:text-blue-800 hover:underline">
+                  Export Excel (.csv) <i class="fa-solid fa-download text-[10px] ml-0.5"></i>
+                </a>
+              </div>
             </form>
           </div>
         </div>

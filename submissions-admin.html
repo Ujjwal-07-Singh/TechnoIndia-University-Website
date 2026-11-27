@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal Submissions Ledger | Techno India University</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between">
+
+  <!-- Header -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="index.html">
+          <img src="assets/logos/tiu-logo-white-4k.png" alt="TIU Logo" class="h-8 w-auto">
+        </a>
+        <span class="text-slate-500">|</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-400 bg-amber-400/10 px-2.5 py-0.5 rounded-full border border-amber-400/20">
+          Admin Portal Ledger
+        </span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/api/export-submissions" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow flex items-center gap-1.5 transition-all">
+          <i class="fa-solid fa-file-excel"></i>
+          <span>Download Excel (.csv)</span>
+        </a>
+        <a href="index.html" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 transition-colors">
+          Back to Website
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-1 w-full">
+    
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Student Portal Submissions</h1>
+        <p class="text-slate-500 text-xs sm:text-sm mt-1">
+          Stored directly on your device in <code class="px-1.5 py-0.5 bg-slate-200 text-blue-800 rounded font-mono text-xs">student_portal_submissions.csv</code>
+        </p>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="refresh-data-btn" class="px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 shadow-sm flex items-center gap-1.5">
+          <i class="fa-solid fa-arrows-rotate"></i> Refresh
+        </button>
+        <a href="/api/export-submissions" class="px-4 py-2 rounded-xl text-xs font-bold bg-blue-700 text-white hover:bg-blue-800 shadow flex items-center gap-1.5">
+          <i class="fa-solid fa-download"></i> Open in Excel
+        </a>
+      </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Total Inquiries</span>
+        <span id="stat-total" class="text-3xl font-extrabold text-slate-900 mt-1 block">0</span>
+      </div>
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Admission Inquiries</span>
+        <span id="stat-admissions" class="text-3xl font-extrabold text-blue-700 mt-1 block">0</span>
+      </div>
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Contact & Callbacks</span>
+        <span id="stat-other" class="text-3xl font-extrabold text-emerald-600 mt-1 block">0</span>
+      </div>
+    </div>
+
+    <!-- Table Container -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="p-4 border-b border-slate-100 flex items-center justify-between gap-4">
+        <div class="relative flex-1 max-w-sm">
+          <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+            <i class="fa-solid fa-magnifying-glass text-xs"></i>
+          </span>
+          <input type="text" id="filter-search" placeholder="Search by student name, phone, course..." class="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600">
+        </div>
+        <span id="table-record-count" class="text-xs font-semibold text-slate-500">
+          Showing 0 records
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-50 text-slate-600 uppercase font-bold text-[10px] tracking-wider border-b border-slate-200">
+              <th class="py-3 px-4">Timestamp</th>
+              <th class="py-3 px-4">Type</th>
+              <th class="py-3 px-4">Ref ID</th>
+              <th class="py-3 px-4">Student Name</th>
+              <th class="py-3 px-4">Email Address</th>
+              <th class="py-3 px-4">Phone Number</th>
+              <th class="py-3 px-4">Program of Interest</th>
+              <th class="py-3 px-4">City / State</th>
+              <th class="py-3 px-4">Message / Notes</th>
+            </tr>
+          </thead>
+          <tbody id="submissions-tbody" class="divide-y divide-slate-100 text-slate-700">
+            <tr>
+              <td colspan="9" class="py-8 text-center text-slate-400 font-medium">
+                Loading submissions ledger...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500">
+    <p>Techno India University • Student Enrollment Ledger System • Stored locally in device workspace</p>
+  </footer>
+
+  <script>
+    async function loadData() {
+      let records = [];
+      try {
+        const res = await fetch('/api/export-submissions');
+        if (res.ok) {
+          const csvText = await res.text();
+          records = parseCSV(csvText);
+        }
+      } catch (err) {
+        console.warn('Backend fetch failed, checking localStorage fallback:', err);
+      }
+
+      if (!records.length) {
+        const local = JSON.parse(localStorage.getItem('tiu_portal_submissions') || '[]');
+        records = local.map(item => ({
+          timestamp: item.timestamp || '',
+          type: item.type || 'Admission Inquiry',
+          refId: item.refId || '',
+          name: item.name || '',
+          email: item.email || '',
+          phone: item.phone || '',
+          program: item.program || '',
+          city: item.city || '',
+          message: item.message || ''
+        }));
+      }
+
+      window.allRecords = records;
+      renderTable(records);
+    }
+
+    function parseCSV(text) {
+      const lines = text.trim().split(/\r?\n/);
+      if (lines.length <= 1) return [];
+      const headers = lines[0].split(',');
+      const rows = [];
+      for (let i = 1; i < lines.length; i++) {
+        // Regex for CSV row parsing handling quotes
+        const match = lines[i].match(/(?:^|,)("(?:[^"]|"")*"|[^,]*)/g);
+        if (match) {
+          const vals = match.map(v => v.replace(/^,/, '').replace(/^"/, '').replace(/"$/, '').replace(/""/g, '"').trim());
+          rows.push({
+            timestamp: vals[0] || '',
+            type: vals[1] || '',
+            refId: vals[2] || '',
+            name: vals[3] || '',
+            email: vals[4] || '',
+            phone: vals[5] || '',
+            program: vals[6] || '',
+            city: vals[7] || '',
+            message: vals[8] || ''
+          });
+        }
+      }
+      return rows;
+    }
+
+    function renderTable(data) {
+      const tbody = document.getElementById('submissions-tbody');
+      const statTotal = document.getElementById('stat-total');
+      const statAdm = document.getElementById('stat-admissions');
+      const statOther = document.getElementById('stat-other');
+      const countEl = document.getElementById('table-record-count');
+
+      statTotal.textContent = data.length;
+      statAdm.textContent = data.filter(d => (d.type || '').includes('Admission')).length;
+      statOther.textContent = data.filter(d => !(d.type || '').includes('Admission')).length;
+      countEl.textContent = `Showing ${data.length} records`;
+
+      if (!data.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="9" class="py-10 text-center text-slate-400">
+              <i class="fa-regular fa-folder-open text-3xl mb-2 block"></i>
+              No student submissions yet. Fill out the form on admissions.html or contact.html to see entries appear here.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = data.slice().reverse().map(r => `
+        <tr class="hover:bg-slate-50 transition-colors">
+          <td class="py-3 px-4 font-mono text-[11px] text-slate-500 whitespace-nowrap">${r.timestamp}</td>
+          <td class="py-3 px-4 whitespace-nowrap">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
+              r.type.includes('Admission') ? 'bg-blue-100 text-blue-800' :
+              r.type.includes('Callback') ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-800'
+            }">
+              ${r.type}
+            </span>
+          </td>
+          <td class="py-3 px-4 font-mono font-bold text-blue-700 whitespace-nowrap">${r.refId}</td>
+          <td class="py-3 px-4 font-bold text-slate-900 whitespace-nowrap">${r.name}</td>
+          <td class="py-3 px-4 text-slate-600">${r.email ? `<a href="mailto:${r.email}" class="hover:underline text-blue-600">${r.email}</a>` : '-'}</td>
+          <td class="py-3 px-4 font-mono font-semibold">${r.phone ? `<a href="tel:${r.phone}" class="hover:underline text-emerald-700">${r.phone}</a>` : '-'}</td>
+          <td class="py-3 px-4 text-slate-700 font-medium">${r.program || '-'}</td>
+          <td class="py-3 px-4 text-slate-500">${r.city || '-'}</td>
+          <td class="py-3 px-4 text-slate-500 max-w-xs truncate" title="${r.message}">${r.message || '-'}</td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('filter-search')?.addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      const filtered = (window.allRecords || []).filter(r => 
+        (r.name || '').toLowerCase().includes(q) ||
+        (r.phone || '').includes(q) ||
+        (r.email || '').toLowerCase().includes(q) ||
+        (r.program || '').toLowerCase().includes(q) ||
+        (r.city || '').toLowerCase().includes(q) ||
+        (r.refId || '').toLowerCase().includes(q)
+      );
+      renderTable(filtered);
+    });
+
+    document.getElementById('refresh-data-btn')?.addEventListener('click', loadData);
+    document.addEventListener('DOMContentLoaded', loadData);
+  </script>
+</body>
+</html>
