@@ -37,9 +37,13 @@
         </span>
       </div>
       <div class="flex items-center gap-3">
-        <a href="/api/export-submissions" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow flex items-center gap-1.5 transition-all">
+        <a href="/api/export-submissions-xlsx" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow flex items-center gap-1.5 transition-all">
           <i class="fa-solid fa-file-excel"></i>
-          <span>Download Excel (.csv)</span>
+          <span>Download Excel (.xlsx)</span>
+        </a>
+        <a href="/api/export-submissions" class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 shadow flex items-center gap-1.5 transition-all">
+          <i class="fa-solid fa-file-csv"></i>
+          <span>CSV (.csv)</span>
         </a>
         <a href="index.html" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 transition-colors">
           Back to Website
@@ -55,15 +59,18 @@
       <div>
         <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Student Portal Submissions</h1>
         <p class="text-slate-500 text-xs sm:text-sm mt-1">
-          Stored directly on your device in <code class="px-1.5 py-0.5 bg-slate-200 text-blue-800 rounded font-mono text-xs">student_portal_submissions.csv</code>
+          Stored directly on your device in <code class="px-1.5 py-0.5 bg-slate-200 text-blue-800 rounded font-mono text-xs">student_portal_submissions.xlsx</code> and <code class="px-1.5 py-0.5 bg-slate-200 text-blue-800 rounded font-mono text-xs">student_portal_submissions.csv</code>
         </p>
       </div>
       <div class="flex items-center gap-3">
         <button id="refresh-data-btn" class="px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 shadow-sm flex items-center gap-1.5">
           <i class="fa-solid fa-arrows-rotate"></i> Refresh
         </button>
+        <a href="/api/export-submissions-xlsx" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 shadow flex items-center gap-1.5">
+          <i class="fa-solid fa-file-excel"></i> Open in Excel (.xlsx)
+        </a>
         <a href="/api/export-submissions" class="px-4 py-2 rounded-xl text-xs font-bold bg-blue-700 text-white hover:bg-blue-800 shadow flex items-center gap-1.5">
-          <i class="fa-solid fa-download"></i> Open in Excel
+          <i class="fa-solid fa-download"></i> Download CSV
         </a>
       </div>
     </div>
@@ -134,13 +141,37 @@
     async function loadData() {
       let records = [];
       try {
-        const res = await fetch('/api/export-submissions');
-        if (res.ok) {
-          const csvText = await res.text();
-          records = parseCSV(csvText);
+        const jsonRes = await fetch('/api/submissions');
+        if (jsonRes.ok) {
+          const jsonList = await jsonRes.json();
+          if (Array.isArray(jsonList) && jsonList.length) {
+            records = jsonList.map(r => ({
+              timestamp: r['Timestamp'] || r.timestamp || '',
+              type: r['Submission Type'] || r.type || 'Admission Inquiry',
+              refId: r['Reference ID'] || r.refId || '',
+              name: r['Full Name'] || r.name || '',
+              email: r['Email Address'] || r.email || '',
+              phone: r['Phone Number'] || r.phone || '',
+              program: r['Program of Interest'] || r.program || '',
+              city: r['City / State'] || r.city || '',
+              message: r['Subject / Message'] || r.message || ''
+            }));
+          }
         }
       } catch (err) {
-        console.warn('Backend fetch failed, checking localStorage fallback:', err);
+        console.warn('API /api/submissions fetch failed, trying CSV export:', err);
+      }
+
+      if (!records.length) {
+        try {
+          const res = await fetch('/api/export-submissions');
+          if (res.ok) {
+            const csvText = await res.text();
+            records = parseCSV(csvText);
+          }
+        } catch (err) {
+          console.warn('Backend CSV export failed, checking localStorage fallback:', err);
+        }
       }
 
       if (!records.length) {

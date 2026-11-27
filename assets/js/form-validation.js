@@ -37,11 +37,11 @@ async function persistStudentSubmission(payload) {
   }
 }
 
-// Export stored submissions as downloadable Excel CSV file
+// Export stored submissions as downloadable Excel spreadsheet (.xlsx or .csv)
 function downloadSubmissionsAsExcel() {
   try {
-    // Try server endpoint first
-    window.location.href = '/api/export-submissions';
+    // Try server native XLSX endpoint first
+    window.location.href = '/api/export-submissions-xlsx';
   } catch {
     // Fallback to client-side CSV download
     const existing = JSON.parse(localStorage.getItem('tiu_portal_submissions') || '[]');

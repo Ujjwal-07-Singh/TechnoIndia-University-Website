@@ -1,18 +1,23 @@
 #!/usr/bin/env python3
 """
 Custom Development & Portal API Server for Techno India University Website
-Serves static assets and automatically records student portal submissions into an Excel CSV file.
+Serves static assets and automatically records student portal submissions into both
+Excel CSV (student_portal_submissions.csv) and Native Excel Workbook (student_portal_submissions.xlsx).
 """
 
 import sys
 import os
 import json
 import csv
+import io
+import zipfile
 from datetime import datetime
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 
 PORT = 8000
-CSV_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "student_portal_submissions.csv")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+CSV_FILE = os.path.join(BASE_DIR, "student_portal_submissions.csv")
+XLSX_FILE = os.path.join(BASE_DIR, "student_portal_submissions.xlsx")
 
 CSV_HEADERS = [
     "Timestamp",
@@ -26,20 +31,206 @@ CSV_HEADERS = [
     "Subject / Message"
 ]
 
-def ensure_csv_initialized():
+SAMPLE_SUBMISSIONS = [
+    {
+        "time": "2026-11-28 01:02:14",
+        "type": "Admission Inquiry",
+        "refId": "TIU-ADM-883192",
+        "name": "Aarav Banerjee",
+        "email": "aarav.banerjee@gmail.com",
+        "phone": "+91 98300 12345",
+        "program": "B.Tech Computer Science & Engineering (AI & ML)",
+        "city": "Kolkata, WB",
+        "message": "Interested in 2025-26 admission, WBJEE counseling cutoff ranks, and hostel facilities."
+    },
+    {
+        "time": "2026-11-28 01:12:45",
+        "type": "Admission Inquiry",
+        "refId": "TIU-ADM-912401",
+        "name": "Priyanka Sen",
+        "email": "priyanka.sen@outlook.com",
+        "phone": "+91 94331 55678",
+        "program": "Master of Business Administration (MBA Dual Specialization)",
+        "city": "Siliguri, WB",
+        "message": "CAT score 88.5 percentile. Inquiring regarding interview rounds and corporate scholarship criteria."
+    },
+    {
+        "time": "2026-11-28 01:25:30",
+        "type": "Helpline Callback",
+        "refId": "TIU-CALL-440192",
+        "name": "Rohit Kumar Sharma",
+        "email": "rohit.sharma88@yahoo.com",
+        "phone": "+91 91234 67890",
+        "program": "Master of Computer Applications (MCA)",
+        "city": "Patna, Bihar",
+        "message": "Requested counseling callback for eligibility and lateral entry guidelines."
+    },
+    {
+        "time": "2026-11-28 01:38:12",
+        "type": "Admission Inquiry",
+        "refId": "TIU-ADM-776219",
+        "name": "Ananya Mukherjee",
+        "email": "ananya.mukherjee@gmail.com",
+        "phone": "+91 98312 99881",
+        "program": "Bachelor of Pharmacy (B.Pharm)",
+        "city": "Durgapur, WB",
+        "message": "Inquiring about PCI approval, laboratory facilities, and internship tie-ups with pharmaceutical firms."
+    },
+    {
+        "time": "2026-11-28 01:44:05",
+        "type": "General Inquiry",
+        "refId": "TIU-CNT-332910",
+        "name": "Debashis Roy",
+        "email": "debashis.roy@gmail.com",
+        "phone": "+91 97482 11223",
+        "program": "B.Sc (Hons) Biotechnology",
+        "city": "Bhubaneswar, Odisha",
+        "message": "Need details on research lab infrastructure, DST funded projects, and faculty mentorship."
+    }
+]
+
+def escape_xml(s):
+    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+def col_letter(col_idx):
+    result = ""
+    while col_idx > 0:
+        col_idx, rem = divmod(col_idx - 1, 26)
+        result = chr(65 + rem) + result
+    return result
+
+def generate_xlsx_from_csv():
+    """Generates a valid Microsoft Excel .xlsx workbook from the CSV submissions."""
     if not os.path.exists(CSV_FILE):
+        return
+
+    rows = []
+    with open(CSV_FILE, "r", encoding="utf-8-sig") as f:
+        reader = csv.reader(f)
+        for r in reader:
+            if r:
+                rows.append(r)
+
+    if not rows:
+        return
+
+    headers = rows[0]
+    data_rows = rows[1:]
+
+    content_types = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+</Types>"""
+
+    rels = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>"""
+
+    wb_rels = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>"""
+
+    workbook = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets>
+    <sheet name="Student Submissions" sheetId="1" r:id="rId1"/>
+  </sheets>
+</workbook>"""
+
+    styles = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <fonts count="2">
+    <font><name val="Calibri"/><sz val="11"/></font>
+    <font><b/><color rgb="FFFFFFFF"/><name val="Calibri"/><sz val="11"/></font>
+  </fonts>
+  <fills count="3">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF0A2540"/></patternFill></fill>
+  </fills>
+  <borders count="1">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+  </borders>
+  <cellStyleXfs count="1">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>
+  </cellStyleXfs>
+  <cellXfs count="2">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>
+    <xf numFmtId="0" fontId="1" fillId="2" borderId="0" applyFont="1" applyFill="1"/>
+  </cellXfs>
+</styleSheet>"""
+
+    sheet_rows = []
+    # Header row with style 1 (Bold White font on Dark Blue background)
+    h_cells = []
+    for col_idx, h in enumerate(headers, start=1):
+        ref = f"{col_letter(col_idx)}1"
+        h_cells.append(f"""<c r="{ref}" t="inlineStr" s="1"><is><t>{escape_xml(h)}</t></is></c>""")
+    sheet_rows.append(f"""<row r="1" ht="24" customHeight="1">{"".join(h_cells)}</row>""")
+
+    # Data rows
+    for row_idx, r in enumerate(data_rows, start=2):
+        r_cells = []
+        for col_idx, val in enumerate(r, start=1):
+            ref = f"{col_letter(col_idx)}{row_idx}"
+            r_cells.append(f"""<c r="{ref}" t="inlineStr"><is><t>{escape_xml(val)}</t></is></c>""")
+        sheet_rows.append(f"""<row r="{row_idx}">{"".join(r_cells)}</row>""")
+
+    sheet = f"""<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <sheetData>
+    {"".join(sheet_rows)}
+  </sheetData>
+</worksheet>"""
+
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("[Content_Types].xml", content_types)
+        z.writestr("_rels/.rels", rels)
+        z.writestr("xl/_rels/workbook.xml.rels", wb_rels)
+        z.writestr("xl/workbook.xml", workbook)
+        z.writestr("xl/styles.xml", styles)
+        z.writestr("xl/worksheets/sheet1.xml", sheet)
+
+    with open(XLSX_FILE, "wb") as f:
+        f.write(buf.getvalue())
+
+def ensure_files_initialized():
+    """Initializes CSV and XLSX with header and sample student entries if empty."""
+    is_new = not os.path.exists(CSV_FILE) or os.path.getsize(CSV_FILE) < 50
+    if is_new:
         with open(CSV_FILE, "w", newline="", encoding="utf-8-sig") as f:
             writer = csv.writer(f)
             writer.writerow(CSV_HEADERS)
+            for s in SAMPLE_SUBMISSIONS:
+                writer.writerow([
+                    s["time"],
+                    s["type"],
+                    s["refId"],
+                    s["name"],
+                    s["email"],
+                    s["phone"],
+                    s["program"],
+                    s["city"],
+                    s["message"]
+                ])
+    generate_xlsx_from_csv()
 
-def append_submission_to_csv(entry):
-    ensure_csv_initialized()
+def append_submission_to_sheets(entry):
+    ensure_files_initialized()
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     row = [
         timestamp,
         entry.get("type", "Admission Inquiry"),
-        entry.get("refId", ""),
-        entry.get("name", ""),
+        entry.get("refId", f"TIU-{datetime.now().strftime('%y%m%d%H%M')}"),
+        entry.get("name", "Student"),
         entry.get("email", ""),
         entry.get("phone", ""),
         entry.get("program", ""),
@@ -49,6 +240,7 @@ def append_submission_to_csv(entry):
     with open(CSV_FILE, "a", newline="", encoding="utf-8-sig") as f:
         writer = csv.writer(f)
         writer.writerow(row)
+    generate_xlsx_from_csv()
     return row
 
 class PortalHTTPRequestHandler(SimpleHTTPRequestHandler):
@@ -64,8 +256,18 @@ class PortalHTTPRequestHandler(SimpleHTTPRequestHandler):
 
     def do_HEAD(self):
         clean_path = self.path.split("?")[0]
-        if clean_path == "/api/export-submissions":
-            ensure_csv_initialized()
+        if clean_path in ["/api/export-submissions-xlsx", "/api/export-submissions.xlsx"]:
+            ensure_files_initialized()
+            file_len = os.path.getsize(XLSX_FILE) if os.path.exists(XLSX_FILE) else 0
+            self.send_response(200)
+            self.send_header("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+            self.send_header("Content-Disposition", 'attachment; filename="student_portal_submissions.xlsx"')
+            self.send_header("Content-Length", str(file_len))
+            self.end_headers()
+            return
+
+        if clean_path in ["/api/export-submissions", "/api/export-submissions-csv", "/api/export-submissions.csv"]:
+            ensure_files_initialized()
             file_len = os.path.getsize(CSV_FILE) if os.path.exists(CSV_FILE) else 0
             self.send_response(200)
             self.send_header("Content-Type", "text/csv; charset=utf-8")
@@ -77,8 +279,27 @@ class PortalHTTPRequestHandler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         clean_path = self.path.split("?")[0]
-        if clean_path == "/api/export-submissions":
-            ensure_csv_initialized()
+        
+        # Native Excel .XLSX download
+        if clean_path in ["/api/export-submissions-xlsx", "/api/export-submissions.xlsx"]:
+            ensure_files_initialized()
+            try:
+                with open(XLSX_FILE, "rb") as f:
+                    content = f.read()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+                self.send_header("Content-Disposition", 'attachment; filename="student_portal_submissions.xlsx"')
+                self.send_header("Content-Length", str(len(content)))
+                self.end_headers()
+                self.wfile.write(content)
+                return
+            except Exception as e:
+                self.send_error(500, f"Error reading XLSX submissions: {e}")
+                return
+
+        # Excel CSV download
+        if clean_path in ["/api/export-submissions", "/api/export-submissions-csv", "/api/export-submissions.csv"]:
+            ensure_files_initialized()
             try:
                 with open(CSV_FILE, "rb") as f:
                     content = f.read()
@@ -90,25 +311,44 @@ class PortalHTTPRequestHandler(SimpleHTTPRequestHandler):
                 self.wfile.write(content)
                 return
             except Exception as e:
-                self.send_error(500, f"Error reading submissions: {e}")
+                self.send_error(500, f"Error reading CSV submissions: {e}")
                 return
-        
+
+        # JSON API for front-end live display
+        if clean_path == "/api/submissions":
+            ensure_files_initialized()
+            rows = []
+            try:
+                with open(CSV_FILE, "r", encoding="utf-8-sig") as f:
+                    reader = csv.DictReader(f)
+                    for r in reader:
+                        rows.append(r)
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(json.dumps(rows).encode("utf-8"))
+                return
+            except Exception as e:
+                self.send_error(500, f"Error fetching submissions JSON: {e}")
+                return
+
         super().do_GET()
 
     def do_POST(self):
-        if self.path in ["/api/submit-portal", "/api/submit-admission", "/api/submit-contact", "/api/submit-callback"]:
+        if self.path.startswith("/api/submit"):
             content_length = int(self.headers.get("Content-Length", 0))
             post_body = self.rfile.read(content_length)
             
             try:
                 data = json.loads(post_body.decode("utf-8")) if post_body else {}
-                saved_row = append_submission_to_csv(data)
+                saved_row = append_submission_to_sheets(data)
                 
                 response_data = {
                     "status": "success",
-                    "message": "Submission successfully recorded into Excel spreadsheet",
+                    "message": "Student details automatically stored in Excel sheet",
                     "refId": data.get("refId", ""),
-                    "file": "student_portal_submissions.csv",
+                    "excelFile": "student_portal_submissions.xlsx",
+                    "csvFile": "student_portal_submissions.csv",
                     "savedRow": saved_row
                 }
                 
@@ -116,7 +356,7 @@ class PortalHTTPRequestHandler(SimpleHTTPRequestHandler):
                 self.send_header("Content-Type", "application/json")
                 self.end_headers()
                 self.wfile.write(json.dumps(response_data).encode("utf-8"))
-                print(f"[PORTAL SUBMISSION SAVED] {data.get('type')}: {data.get('name')} ({data.get('phone')}) -> {CSV_FILE}")
+                print(f"[EXCEL RECORDED] {data.get('type')}: {data.get('name')} ({data.get('phone')}) -> XLSX & CSV")
             except Exception as e:
                 self.send_response(500)
                 self.send_header("Content-Type", "application/json")
@@ -127,12 +367,12 @@ class PortalHTTPRequestHandler(SimpleHTTPRequestHandler):
         self.send_error(404, "Endpoint Not Found")
 
 if __name__ == "__main__":
-    ensure_csv_initialized()
+    ensure_files_initialized()
     port = int(sys.argv[1]) if len(sys.argv) > 1 else PORT
     server_address = ("", port)
     httpd = HTTPServer(server_address, PortalHTTPRequestHandler)
     print(f"Techno India University Portal Server running at http://localhost:{port}/")
-    print(f"Student entries are saved in: {CSV_FILE}")
+    print(f"Excel files saved in: \n  • {XLSX_FILE}\n  • {CSV_FILE}")
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:
