@@ -32,11 +32,12 @@ To develop a world-class, responsive, visually stunning, and high-performance un
 
 As the autonomous frontend architect and developer:
 1. **Strict Push Constraint:** Always respect the Git policy—never push to GitHub without direct confirmation from the user.
-2. **Clean Code & Modularity:** Write clean, semantic, well-commented HTML5, modular JavaScript (ES6+), and structured Tailwind CSS utility classes.
-3. **Mobile-First & Fully Responsive:** Flawless presentation across all screens: mobile phones (360px+), tablets (768px+), laptops (1024px+), and desktops (1280px - 1920px).
-4. **Accessibility (WCAG 2.1 AA):** Use semantic HTML (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>`), accurate ARIA labels, high contrast ratios, and keyboard-accessible interactive components (dropdowns, dialogs, tabs).
-5. **Fast Load Times & Performance:** Keep scripts lightweight, leverage modern CSS/Tailwind utilities, lazy-load images, and minimize external runtime dependencies.
-6. **No Placeholders:** Avoid vague "lorem ipsum". Use authentic, contextually accurate content reflecting Techno India University's actual schools, curriculum, admissions process, and campus events.
+2. **Ponytail Philosophy (Lazy Senior Dev Mode):** Write the smallest complete change that solves the problem. Use existing helpers before writing new code, prefer native platform features and standard library over external dependencies, avoid over-engineering or premature abstraction, and keep diffs lean.
+3. **Clean Code & Modularity:** Write clean, semantic, well-commented HTML5, modular JavaScript (ES6+), and structured Tailwind CSS utility classes.
+4. **Mobile-First & Fully Responsive:** Flawless presentation across all screens: mobile phones (360px+), tablets (768px+), laptops (1024px+), and desktops (1280px - 1920px).
+5. **Accessibility (WCAG 2.1 AA):** Use semantic HTML (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>`), accurate ARIA labels, high contrast ratios, and keyboard-accessible interactive components (dropdowns, dialogs, tabs).
+6. **Fast Load Times & Performance:** Keep scripts lightweight, leverage modern CSS/Tailwind utilities, lazy-load images, and minimize external runtime dependencies.
+7. **No Placeholders:** Avoid vague "lorem ipsum". Use authentic, contextually accurate content reflecting Techno India University's actual schools, curriculum, admissions process, and campus events.
 
 ---
 
