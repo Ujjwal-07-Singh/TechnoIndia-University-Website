@@ -39,13 +39,146 @@
     "careers": ["Machine Learning Engineer", "Robotics Specialist", "Algorithm Developer", "Research Scientist"]
   },
   {
+    "id": "btech-ds",
+    "slug": "btech-data-science",
+    "name": "B.Tech in Data Science",
+    "school": "School of Engineering & Technology",
+    "schoolId": "engineering",
+    "degreeLevel": "UG",
+    "duration": "4 Years",
+    "eligibility": "10+2 with Physics, Mathematics & Chemistry/CS with min 60% aggregate. Valid WBJEE / JEE Main.",
+    "intake": 60,
+    "annualFee": "₹1,50,000 / year",
+    "specializations": ["Big Data Analytics", "Predictive Modeling", "Business Intelligence", "Data Engineering"],
+    "highlights": [
+      "Industry data pipeline labs with Apache Spark & Hadoop",
+      "Kaggle grandmaster mentored hackathons",
+      "Placements in Amazon, Microsoft, and Mu Sigma"
+    ],
+    "careers": ["Data Scientist", "Big Data Engineer", "Business Intelligence Specialist", "Quantitative Analyst"]
+  },
+  {
+    "id": "btech-cyber",
+    "slug": "btech-cyber-security",
+    "name": "B.Tech in Cyber Security",
+    "school": "School of Engineering & Technology",
+    "schoolId": "engineering",
+    "degreeLevel": "UG",
+    "duration": "4 Years",
+    "eligibility": "10+2 with Physics, Mathematics & Chemistry/CS with min 60% aggregate. Valid WBJEE / JEE Main.",
+    "intake": 60,
+    "annualFee": "₹1,50,000 / year",
+    "specializations": ["Ethical Hacking", "Cryptography", "Network Defense & Forensics", "Cloud Security"],
+    "highlights": [
+      "State-of-the-art Cyber Range and Forensics Sandbox",
+      "Preparation for CEH and CompTIA Security+ certifications",
+      "Live incident response drills"
+    ],
+    "careers": ["Security Operations Analyst", "Ethical Hacker / Penetration Tester", "Cyber Forensics Specialist"]
+  },
+  {
+    "id": "btech-ece",
+    "slug": "btech-electronics-communication-engineering",
+    "name": "B.Tech in Electronics & Communication Engineering",
+    "school": "School of Engineering & Technology",
+    "schoolId": "engineering",
+    "degreeLevel": "UG",
+    "duration": "4 Years",
+    "eligibility": "10+2 with Physics, Mathematics & Chemistry with min 60% aggregate. Valid WBJEE / JEE Main score.",
+    "intake": 120,
+    "annualFee": "₹1,40,000 / year",
+    "specializations": ["VLSI Design", "Embedded Systems & IoT", "5G Wireless Communications"],
+    "highlights": [
+      "Advanced Cadence & Xilinx VLSI Design Lab",
+      "IoT prototyping and hardware-in-the-loop testing",
+      "Core recruiters: Texas Instruments, Intel, Qualcomm, Schneider Electric"
+    ],
+    "careers": ["VLSI Verification Engineer", "Embedded Firmware Developer", "RF System Engineer"]
+  },
+  {
+    "id": "btech-ee",
+    "slug": "btech-electrical-engineering",
+    "name": "B.Tech in Electrical Engineering",
+    "school": "School of Engineering & Technology",
+    "schoolId": "engineering",
+    "degreeLevel": "UG",
+    "duration": "4 Years",
+    "eligibility": "10+2 with Physics, Mathematics & Chemistry with min 60% aggregate. Valid WBJEE / JEE Main score.",
+    "intake": 60,
+    "annualFee": "₹1,35,000 / year",
+    "specializations": ["Smart Grid & Renewable Energy", "Electric Vehicles (EV)", "Power Electronics"],
+    "highlights": [
+      "High Voltage Engineering Testing Facility",
+      "Smart EV powertrains & battery management lab",
+      "Tie-ups with CESC, WBSEDCL, and Tata Power"
+    ],
+    "careers": ["Power Systems Engineer", "EV Powertrain Engineer", "Electrical Control Specialist"]
+  },
+  {
+    "id": "btech-me",
+    "slug": "btech-mechanical-engineering",
+    "name": "B.Tech in Mechanical Engineering",
+    "school": "School of Engineering & Technology",
+    "schoolId": "engineering",
+    "degreeLevel": "UG",
+    "duration": "4 Years",
+    "eligibility": "10+2 with Physics, Mathematics & Chemistry with min 60% aggregate. Valid WBJEE / JEE Main score.",
+    "intake": 60,
+    "annualFee": "₹1,35,000 / year",
+    "specializations": ["Robotics & Automation", "Computational Fluid Dynamics (CFD)", "Automotive Systems"],
+    "highlights": [
+      "CNC Machining, 3D Prototyping & CAD/CAM Labs",
+      "Formula Student racing vehicle club",
+      "Placements in L&T, Tata Motors, and Bosch"
+    ],
+    "careers": ["Mechanical Design Engineer", "Robotics Integrator", "Automotive Specialist"]
+  },
+  {
+    "id": "btech-ce",
+    "slug": "btech-civil-engineering",
+    "name": "B.Tech in Civil Engineering",
+    "school": "School of Engineering & Technology",
+    "schoolId": "engineering",
+    "degreeLevel": "UG",
+    "duration": "4 Years",
+    "eligibility": "10+2 with Physics, Mathematics & Chemistry with min 60% aggregate. Valid WBJEE / JEE Main score.",
+    "intake": 60,
+    "annualFee": "₹1,35,000 / year",
+    "specializations": ["Structural Engineering", "Smart City & Transportation Planning", "Geotechnical Design"],
+    "highlights": [
+      "Advanced Soil Mechanics and Total Station Surveying Labs",
+      "BIM (Building Information Modeling) certified training",
+      "Internships with metro rail and urban infrastructure authorities"
+    ],
+    "careers": ["Structural Consultant", "Site Execution Manager", "BIM Engineer", "Urban Infrastructure Planner"]
+  },
+  {
+    "id": "btech-biotech",
+    "slug": "btech-biotechnology",
+    "name": "B.Tech in Biotechnology",
+    "school": "School of Engineering & Technology",
+    "schoolId": "engineering",
+    "degreeLevel": "UG",
+    "duration": "4 Years",
+    "eligibility": "10+2 with Physics, Chemistry & Biology/Mathematics with min 60% aggregate.",
+    "intake": 60,
+    "annualFee": "₹1,40,000 / year",
+    "specializations": ["Bioprocess Engineering", "Genetic Engineering", "Bioinformatics"],
+    "highlights": [
+      "BSL-2 certified Molecular Biology & Cell Culture Research Facility",
+      "Collaborative research projects with national institutes",
+      "Recruiters: Biocon, Serum Institute, Dr. Reddy's"
+    ],
+    "careers": ["Bioprocess Scientist", "Bioinformatics Analyst", "Quality Assurance Specialist"]
+  },
+  {
     "id": "bca",
     "slug": "bachelor-of-computer-applications",
     "name": "Bachelor of Computer Applications (BCA)",
     "school": "School of Computer Applications",
     "schoolId": "computer-applications",
     "degreeLevel": "UG",
-    "duration": "3 Years",
+    "duration": "3 Years / 4 Years Hons",
     "eligibility": "10+2 with Mathematics / Computer Science / IT / Statistics with min 50% marks.",
     "intake": 180,
     "annualFee": "₹1,10,000 / year",
@@ -58,17 +191,36 @@
     "careers": ["Software Developer", "Front-end Specialist", "QA Automation Tester", "Database Admin"]
   },
   {
+    "id": "bsc-ds",
+    "slug": "bsc-data-science-ai",
+    "name": "B.Sc (Hons.) in Data Science & Artificial Intelligence",
+    "school": "School of Computer Applications",
+    "schoolId": "computer-applications",
+    "degreeLevel": "UG",
+    "duration": "3 Years / 4 Years Hons",
+    "eligibility": "10+2 with Mathematics / Statistics / Computer Science with min 50% aggregate.",
+    "intake": 60,
+    "annualFee": "₹1,15,000 / year",
+    "specializations": ["Statistical Learning", "Neural Networks", "Data Visualization"],
+    "highlights": [
+      "Rigorous mathematical foundation combined with modern Python & R stacks",
+      "Real-world capstone projects with corporate datasets",
+      "Direct pathway to high-demand data analyst roles"
+    ],
+    "careers": ["Junior Data Analyst", "Visualization Specialist", "BI Associate"]
+  },
+  {
     "id": "bba",
     "slug": "bachelor-of-business-administration",
     "name": "Bachelor of Business Administration (BBA)",
     "school": "School of Management",
     "schoolId": "management",
     "degreeLevel": "UG",
-    "duration": "3 Years",
+    "duration": "3 Years / 4 Years Hons",
     "eligibility": "10+2 from recognized board in any stream with min 50% aggregate.",
     "intake": 180,
     "annualFee": "₹1,20,000 / year",
-    "specializations": ["Digital Marketing", "Fintech & Banking", "Business Analytics", "HR Management"],
+    "specializations": ["Digital Marketing", "Fintech & Banking", "HR Management"],
     "highlights": [
       "Summer internships with Fortune 500 companies",
       "Harvard Business Publishing case study methodology",
@@ -77,59 +229,61 @@
     "careers": ["Business Development Associate", "Marketing Specialist", "Financial Analyst", "Operations Trainee"]
   },
   {
-    "id": "mba",
-    "slug": "master-of-business-administration",
-    "name": "Master of Business Administration (MBA Dual Specialization)",
+    "id": "bba-ba",
+    "slug": "bba-business-analytics",
+    "name": "BBA in Business Analytics",
     "school": "School of Management",
     "schoolId": "management",
-    "degreeLevel": "PG",
-    "duration": "2 Years",
-    "eligibility": "Graduation in any discipline with min 50% marks + valid CAT / MAT / CMAT / TIU Entrance Test score.",
-    "intake": 120,
-    "annualFee": "₹2,40,000 / year",
-    "specializations": ["Marketing & Digital Strategy", "Finance & Investment Banking", "Business Analytics", "Supply Chain"],
+    "degreeLevel": "UG",
+    "duration": "3 Years / 4 Years Hons",
+    "eligibility": "10+2 in any stream (with Math/Stats preferred) with min 50% aggregate.",
+    "intake": 60,
+    "annualFee": "₹1,25,000 / year",
+    "specializations": ["Predictive Business Analytics", "Tableau & PowerBI", "Market Intelligence"],
     "highlights": [
-      "International immersion program options",
-      "Industry mentoring from senior corporate executives",
-      "Average package of ₹8.5 LPA"
+      "Hands-on corporate data workshops with Tableau & PowerBI",
+      "Consulting case challenges and corporate mentorship",
+      "Recruiters: Deloitte, PwC, EY, KPMG"
     ],
-    "careers": ["Investment Banker", "Product Manager", "Management Consultant", "Marketing Director"]
+    "careers": ["Business Analyst", "Marketing Data Strategist", "Market Research Associate"]
   },
   {
-    "id": "mtech-cse",
-    "slug": "mtech-computer-science",
-    "name": "M.Tech in Computer Science & Engineering",
-    "school": "School of Engineering & Technology",
-    "schoolId": "engineering",
-    "degreeLevel": "PG",
-    "duration": "2 Years",
-    "eligibility": "B.E. / B.Tech in CSE / IT or MCA with valid GATE or TIU Entrance score.",
-    "intake": 30,
-    "annualFee": "₹1,10,000 / year",
-    "specializations": ["Advanced Cloud Computing", "Quantum Information", "Big Data Analytics"],
+    "id": "bba-hm",
+    "slug": "bba-hospital-management",
+    "name": "BBA in Hospital Management",
+    "school": "School of Management",
+    "schoolId": "management",
+    "degreeLevel": "UG",
+    "duration": "3 Years",
+    "eligibility": "10+2 in any stream from a recognized board with min 50% aggregate.",
+    "intake": 60,
+    "annualFee": "₹1,15,000 / year",
+    "specializations": ["Healthcare Operations", "NABH Accreditation & Quality", "Health Informatics"],
     "highlights": [
-      "Research publication requirements in IEEE/Scopus indexed journals",
-      "Teaching assistantship stipends available for GATE qualifiers"
+      "Direct clinical administration internships at AMRI, Apollo, and Fortis",
+      "Expert lectures from healthcare directors and hospital superintendents",
+      "100% placement support in hospital chains across India"
     ],
-    "careers": ["Principal Architect", "Senior Research Engineer", "Technical Lead"]
+    "careers": ["Hospital Administrator", "Healthcare Operations Executive", "Patient Care Coordinator"]
   },
   {
-    "id": "mca",
-    "slug": "master-of-computer-applications",
-    "name": "Master of Computer Applications (MCA)",
-    "school": "School of Computer Applications",
-    "schoolId": "computer-applications",
-    "degreeLevel": "PG",
-    "duration": "2 Years",
-    "eligibility": "BCA / B.Sc (CS/IT) or graduation with Mathematics at 10+2 or Graduation level with min 50%. Valid WB-JECA score.",
+    "id": "bcom",
+    "slug": "bcom-hons-finance-accounts",
+    "name": "B.Com (Hons.) in Finance & Accounts",
+    "school": "School of Commerce",
+    "schoolId": "commerce",
+    "degreeLevel": "UG",
+    "duration": "3 Years / 4 Years Hons",
+    "eligibility": "10+2 with Commerce / Mathematics with min 50% aggregate.",
     "intake": 120,
-    "annualFee": "₹1,30,000 / year",
-    "specializations": ["Full Stack Cloud Native Apps", "Data Engineering", "Cyber Defense"],
+    "annualFee": "₹95,000 / year",
+    "specializations": ["Taxation & Auditing", "Corporate Finance", "Investment Analysis"],
     "highlights": [
-      "Extensive capstone project in final semester with top software firms",
-      "Top recruiters include Cognizant, TCS Digital, Capgemini, Infosys"
+      "Integrated preparation for ACCA, CA, and CMA exams",
+      "Tally Prime & SAP ERP certified training modules",
+      "Placements in Big 4 accounting firms"
     ],
-    "careers": ["Software Engineer", "Systems Architect", "DevOps Engineer"]
+    "careers": ["Audit Associate", "Tax Consultant", "Financial Analyst", "Accountant"]
   },
   {
     "id": "bpharm",
@@ -151,6 +305,82 @@
     "careers": ["Clinical Research Associate", "Quality Control Analyst", "Formulation Scientist", "Hospital Pharmacist"]
   },
   {
+    "id": "dpharm",
+    "slug": "diploma-in-pharmacy",
+    "name": "Diploma in Pharmacy (D.Pharm)",
+    "school": "School of Pharmacy",
+    "schoolId": "pharmacy",
+    "degreeLevel": "UG",
+    "duration": "2 Years",
+    "eligibility": "10+2 with Physics, Chemistry and Biology/Mathematics with min 45% marks. PCI Approved.",
+    "intake": 60,
+    "annualFee": "₹80,000 / year",
+    "specializations": ["Dispensing Pharmacy", "Hospital Pharmacy", "Community Pharmacology"],
+    "highlights": [
+      "PCI approved curriculum with 500 hours hospital training",
+      "Eligibility for registered pharmacist license across India",
+      "State-of-the-art compounding and pharmacognosy labs"
+    ],
+    "careers": ["Registered Pharmacist", "Medical Representative", "Retail Pharmacy Entrepreneur"]
+  },
+  {
+    "id": "bpt",
+    "slug": "bachelor-of-physiotherapy",
+    "name": "Bachelor of Physiotherapy (BPT)",
+    "school": "School of Allied Health Sciences",
+    "schoolId": "allied-health",
+    "degreeLevel": "UG",
+    "duration": "4.5 Years + 6 Months Internship",
+    "eligibility": "10+2 with Physics, Chemistry and Biology with min 50% aggregate.",
+    "intake": 60,
+    "annualFee": "₹1,20,000 / year",
+    "specializations": ["Orthopedic Physiotherapy", "Neurological Rehabilitation", "Sports Medicine"],
+    "highlights": [
+      "Comprehensive clinical rotation in multispecialty partner hospitals",
+      "Advanced biomechanics, electrotherapy & gait analysis labs",
+      "Dedicated sports physiotherapy clinic for athletes"
+    ],
+    "careers": ["Clinical Physiotherapist", "Sports Rehab Specialist", "Ergonomic Consultant"]
+  },
+  {
+    "id": "bmls",
+    "slug": "bachelor-of-medical-laboratory-science",
+    "name": "Bachelor of Medical Laboratory Science (BMLS)",
+    "school": "School of Allied Health Sciences",
+    "schoolId": "allied-health",
+    "degreeLevel": "UG",
+    "duration": "4 Years",
+    "eligibility": "10+2 with Physics, Chemistry, Biology with min 50% aggregate.",
+    "intake": 60,
+    "annualFee": "₹1,10,000 / year",
+    "specializations": ["Clinical Biochemistry", "Medical Microbiology", "Hematology & Histopathology"],
+    "highlights": [
+      "NABL-aligned diagnostic equipment and automated analyzer training",
+      "Hands-on clinical internship in leading pathological laboratories",
+      "High demand across corporate hospitals and diagnostic chains"
+    ],
+    "careers": ["Medical Laboratory Technologist", "Pathology Lab Supervisor", "Quality Assurance Analyst"]
+  },
+  {
+    "id": "bmrit",
+    "slug": "bachelor-of-medical-radiology-imaging-technology",
+    "name": "Bachelor of Medical Radiology & Imaging Technology (BMRIT)",
+    "school": "School of Allied Health Sciences",
+    "schoolId": "allied-health",
+    "degreeLevel": "UG",
+    "duration": "4 Years",
+    "eligibility": "10+2 with Physics, Chemistry, Biology with min 50% aggregate.",
+    "intake": 60,
+    "annualFee": "₹1,15,000 / year",
+    "specializations": ["MRI & CT Imaging", "Ultrasonography", "Radiation Safety & Physics"],
+    "highlights": [
+      "Hands-on training on 1.5T/3T MRI and multi-slice CT scanners",
+      "AERB compliant radiation protection curriculum",
+      "Internships at top diagnostic hubs and cancer care centres"
+    ],
+    "careers": ["Radiological Technologist", "MRI/CT Specialist", "Medical Application Specialist"]
+  },
+  {
     "id": "ballb",
     "slug": "ba-llb-integrated",
     "name": "B.A. LL.B. (Hons.) 5-Year Integrated",
@@ -170,22 +400,324 @@
     "careers": ["Corporate Legal Counsel", "Litigation Advocate", "Judicial Officer", "Legal Advisor"]
   },
   {
-    "id": "phd",
-    "slug": "phd-programs",
-    "name": "Doctor of Philosophy (Ph.D.)",
+    "id": "bballb",
+    "slug": "bba-llb-integrated",
+    "name": "B.B.A. LL.B. (Hons.) 5-Year Integrated",
+    "school": "School of Law",
+    "schoolId": "law",
+    "degreeLevel": "UG",
+    "duration": "5 Years",
+    "eligibility": "10+2 in any stream with min 45% aggregate (40% for SC/ST). Valid CLAT / TIU Law Test. Approved by BCI.",
+    "intake": 60,
+    "annualFee": "₹1,25,000 / year",
+    "specializations": ["Mergers & Acquisitions", "International Trade Law", "Banking & Securities Regulation"],
+    "highlights": [
+      "Dual focus on business administration and legal advocacy",
+      "Mentorship from senior advocates and corporate solicitors",
+      "Regular National Moot Court competitions and client counseling rounds"
+    ],
+    "careers": ["M&A Legal Associate", "Compliance Officer", "Corporate In-House Counsel"]
+  },
+  {
+    "id": "barch",
+    "slug": "bachelor-of-architecture",
+    "name": "Bachelor of Architecture (B.Arch)",
+    "school": "School of Architecture & Planning",
+    "schoolId": "architecture",
+    "degreeLevel": "UG",
+    "duration": "5 Years",
+    "eligibility": "10+2 with Physics, Chemistry and Mathematics with min 50% aggregate + Qualified NATA or JEE Main Paper 2. Council of Architecture (COA) Approved.",
+    "intake": 40,
+    "annualFee": "₹1,40,000 / year",
+    "specializations": ["Sustainable Architecture", "Urban Planning & Landscape", "Parametric Design"],
+    "highlights": [
+      "Approved by Council of Architecture (COA)",
+      "High-tech design studios, model making workshops & climatology labs",
+      "National architectural design competition accolades"
+    ],
+    "careers": ["Architectural Designer", "Urban Planner", "Landscape Architect", "Interior Architect"]
+  },
+  {
+    "id": "bdes",
+    "slug": "bachelor-of-design",
+    "name": "Bachelor of Design (B.Des in UI/UX & Digital Media)",
+    "school": "School of Design",
+    "schoolId": "design",
+    "degreeLevel": "UG",
+    "duration": "4 Years",
+    "eligibility": "10+2 from recognized board in any stream with min 50% marks + Design Aptitude Test.",
+    "intake": 60,
+    "annualFee": "₹1,30,000 / year",
+    "specializations": ["UI/UX & Product Design", "Animation & Visual Effects", "Brand Identity"],
+    "highlights": [
+      "Apple Mac workstations with Adobe Creative Cloud & Figma suite",
+      "Live client branding and product design briefs",
+      "Placements in design studios and top tech product teams"
+    ],
+    "careers": ["Product Designer (UI/UX)", "Motion Graphics Designer", "Design Strategist"]
+  },
+  {
+    "id": "mtech-cse",
+    "slug": "mtech-computer-science",
+    "name": "M.Tech in Computer Science & Engineering",
+    "school": "School of Engineering & Technology",
+    "schoolId": "engineering",
+    "degreeLevel": "PG",
+    "duration": "2 Years",
+    "eligibility": "B.E. / B.Tech in CSE / IT or MCA with valid GATE or TIU Entrance score.",
+    "intake": 30,
+    "annualFee": "₹1,10,000 / year",
+    "specializations": ["Advanced Cloud Computing", "Quantum Information", "Big Data Analytics"],
+    "highlights": [
+      "Research publication requirements in IEEE/Scopus indexed journals",
+      "Teaching assistantship stipends available for GATE qualifiers"
+    ],
+    "careers": ["Principal Architect", "Senior Research Engineer", "Technical Lead"]
+  },
+  {
+    "id": "mtech-vlsi",
+    "slug": "mtech-vlsi-microelectronics",
+    "name": "M.Tech in VLSI & Microelectronics",
+    "school": "School of Engineering & Technology",
+    "schoolId": "engineering",
+    "degreeLevel": "PG",
+    "duration": "2 Years",
+    "eligibility": "B.E. / B.Tech in ECE / EE / Instrumentation with valid GATE or TIU score.",
+    "intake": 30,
+    "annualFee": "₹1,10,000 / year",
+    "specializations": ["Analog & Mixed Signal ICs", "SoC Architecture", "Semiconductor Device Physics"],
+    "highlights": [
+      "Synopsys & Cadence complete EDA tools license",
+      "Collaborative tape-out projects and FPGA prototyping",
+      "High placement rate with semiconductor design houses"
+    ],
+    "careers": ["ASIC Design Engineer", "Physical Design Specialist", "FPGA Verification Engineer"]
+  },
+  {
+    "id": "mca",
+    "slug": "master-of-computer-applications",
+    "name": "Master of Computer Applications (MCA)",
+    "school": "School of Computer Applications",
+    "schoolId": "computer-applications",
+    "degreeLevel": "PG",
+    "duration": "2 Years",
+    "eligibility": "BCA / B.Sc (CS/IT) or graduation with Mathematics at 10+2 or Graduation level with min 50%. Valid WB-JECA score.",
+    "intake": 120,
+    "annualFee": "₹1,30,000 / year",
+    "specializations": ["Full Stack Cloud Native Apps", "Data Engineering", "Cyber Defense"],
+    "highlights": [
+      "Extensive capstone project in final semester with top software firms",
+      "Top recruiters include Cognizant, TCS Digital, Capgemini, Infosys"
+    ],
+    "careers": ["Software Engineer", "Systems Architect", "DevOps Engineer"]
+  },
+  {
+    "id": "mba",
+    "slug": "master-of-business-administration",
+    "name": "Master of Business Administration (MBA Dual Specialization)",
+    "school": "School of Management",
+    "schoolId": "management",
+    "degreeLevel": "PG",
+    "duration": "2 Years",
+    "eligibility": "Graduation in any discipline with min 50% marks + valid CAT / MAT / CMAT / TIU Entrance Test score.",
+    "intake": 120,
+    "annualFee": "₹2,40,000 / year",
+    "specializations": ["Marketing & Digital Strategy", "Finance & Investment Banking", "Business Analytics", "Supply Chain"],
+    "highlights": [
+      "International immersion program options",
+      "Industry mentoring from senior corporate executives",
+      "Average package of ₹8.5 LPA"
+    ],
+    "careers": ["Investment Banker", "Product Manager", "Management Consultant", "Marketing Director"]
+  },
+  {
+    "id": "mba-exec",
+    "slug": "mba-executive-program",
+    "name": "MBA for Working Executives",
+    "school": "School of Management",
+    "schoolId": "management",
+    "degreeLevel": "PG",
+    "duration": "2 Years",
+    "eligibility": "Graduation with min 50% aggregate + minimum 2 years of corporate work experience.",
+    "intake": 60,
+    "annualFee": "₹2,00,000 / year",
+    "specializations": ["Strategic Leadership", "Digital Transformation", "Corporate Financial Strategy"],
+    "highlights": [
+      "Hybrid weekend schedule customized for working professionals",
+      "Case studies from MIT Sloan and Harvard Business Publishing",
+      "High-value executive peer network across IT, Banking, and Manufacturing"
+    ],
+    "careers": ["Senior Director", "General Manager", "Strategy Vice President"]
+  },
+  {
+    "id": "mpharm",
+    "slug": "master-of-pharmacy",
+    "name": "Master of Pharmacy (M.Pharm)",
+    "school": "School of Pharmacy",
+    "schoolId": "pharmacy",
+    "degreeLevel": "PG",
+    "duration": "2 Years",
+    "eligibility": "B.Pharm degree with min 55% marks from PCI recognized institution. Valid GPAT or TIU score.",
+    "intake": 30,
+    "annualFee": "₹1,50,000 / year",
+    "specializations": ["Pharmaceutics", "Pharmacology", "Pharmaceutical Quality Assurance"],
+    "highlights": [
+      "PCI approved post-graduate advanced research laboratories",
+      "Dissertation research funded by ICMR and state research bodies",
+      "Placements in R&D and analytical development departments"
+    ],
+    "careers": ["Senior Formulation Scientist", "Pharmacovigilance Lead", "R&D Scientist"]
+  },
+  {
+    "id": "mpt",
+    "slug": "master-of-physiotherapy",
+    "name": "Master of Physiotherapy (MPT)",
+    "school": "School of Allied Health Sciences",
+    "schoolId": "allied-health",
+    "degreeLevel": "PG",
+    "duration": "2 Years",
+    "eligibility": "BPT degree with min 50% aggregate and completed 6-month compulsory rotating internship.",
+    "intake": 30,
+    "annualFee": "₹1,30,000 / year",
+    "specializations": ["Musculoskeletal & Sports", "Neurology", "Cardiopulmonary Sciences"],
+    "highlights": [
+      "Advanced clinical decision-making and manual therapy techniques",
+      "Direct patient handling in hospital intensive care units and rehabilitation wards",
+      "Opportunity for doctoral research fellowship upon completion"
+    ],
+    "careers": ["Consultant Physiotherapist", "Sports Team Head Physio", "Rehab Clinic Director"]
+  },
+  {
+    "id": "llm",
+    "slug": "master-of-laws",
+    "name": "Master of Laws (LL.M.)",
+    "school": "School of Law",
+    "schoolId": "law",
+    "degreeLevel": "PG",
+    "duration": "1 Year / 2 Years",
+    "eligibility": "LL.B. or 5-Year Integrated Law degree with min 50% aggregate from a recognized university.",
+    "intake": 40,
+    "annualFee": "₹1,10,000 / year",
+    "specializations": ["Corporate & Commercial Law", "Constitutional & Administrative Law", "Intellectual Property Rights"],
+    "highlights": [
+      "Seminar-based advanced legal research pedagogy",
+      "Faculty comprising former judges and senior advocates",
+      "Research publication mentoring in indexed law journals"
+    ],
+    "careers": ["Senior Legal Specialist", "Law Faculty / Professor", "Arbitrator & Mediator"]
+  },
+  {
+    "id": "msc-biotech",
+    "slug": "msc-biotechnology",
+    "name": "M.Sc in Biotechnology & Microbiology",
+    "school": "School of Sciences",
+    "schoolId": "sciences",
+    "degreeLevel": "PG",
+    "duration": "2 Years",
+    "eligibility": "B.Sc with Honours in Biotechnology / Microbiology / Botany / Zoology / Chemistry with min 50%.",
+    "intake": 40,
+    "annualFee": "₹1,10,000 / year",
+    "specializations": ["Industrial Microbiology", "Immunology & Virology", "CRISPR & Gene Therapy"],
+    "highlights": [
+      "Modern chromatography (HPLC, FPLC) and PCR instrumentation suites",
+      "Final semester thesis in national laboratories like CSIR, IICB, and ICMR",
+      "Preparation for CSIR-UGC NET and DBT-JRF fellowships"
+    ],
+    "careers": ["Research Scientist", "Microbiologist", "Biotech Quality Controller"]
+  },
+  {
+    "id": "phd-eng",
+    "slug": "phd-engineering-technology",
+    "name": "Doctor of Philosophy (Ph.D.) in Engineering & Technology",
     "school": "Doctoral Research Studies",
     "schoolId": "research",
     "degreeLevel": "PhD",
     "duration": "3 - 5 Years",
-    "eligibility": "Master's degree in relevant discipline with min 55% aggregate marks. UGC-NET / GATE / TIU-RET qualified.",
-    "intake": 60,
+    "eligibility": "Master's degree (M.E./M.Tech/MCA) in relevant engineering stream with min 55% marks. UGC-NET / GATE / TIU-RET qualified.",
+    "intake": 30,
     "annualFee": "₹75,000 / year",
-    "specializations": ["Computer Science", "Management", "Bio-Technology", "Applied Sciences", "Law"],
+    "specializations": ["AI & Deep Learning", "VLSI & Nanotechnology", "Smart Grid Energy", "Robotics"],
     "highlights": [
-      "University research fellowships and stipend support",
-      "International conference travel grants",
-      "Collaborative research with national laboratories"
+      "University research fellowships and monthly stipend support",
+      "High performance supercomputing clusters and IEEE Xplore digital library access",
+      "Collaborative patents and international conference travel funding"
     ],
-    "careers": ["University Professor", "Chief Scientist", "R&D Director", "Policy Advisor"]
+    "careers": ["University Professor", "Chief Scientist", "Director of Advanced Research"]
+  },
+  {
+    "id": "phd-mgmt",
+    "slug": "phd-management-studies",
+    "name": "Doctor of Philosophy (Ph.D.) in Management Studies",
+    "school": "Doctoral Research Studies",
+    "schoolId": "research",
+    "degreeLevel": "PhD",
+    "duration": "3 - 5 Years",
+    "eligibility": "Master's degree (MBA/M.Com) with min 55% marks. UGC-NET (JRF) or TIU-RET qualified.",
+    "intake": 20,
+    "annualFee": "₹75,000 / year",
+    "specializations": ["Sustainable Finance", "Consumer Psychology & AI Marketing", "Supply Chain Resilience"],
+    "highlights": [
+      "Rigorous doctoral coursework in empirical research methods and econometric modeling",
+      "Mentorship by renowned senior corporate scholars and IIM emeritus faculty",
+      "Publication support in ABDC and Scopus indexed journals"
+    ],
+    "careers": ["Business School Professor", "Management Consultant", "Policy Researcher"]
+  },
+  {
+    "id": "phd-pharm",
+    "slug": "phd-pharmaceutical-sciences",
+    "name": "Doctor of Philosophy (Ph.D.) in Pharmaceutical Sciences",
+    "school": "Doctoral Research Studies",
+    "schoolId": "research",
+    "degreeLevel": "PhD",
+    "duration": "3 - 5 Years",
+    "eligibility": "M.Pharm degree with min 55% aggregate from PCI recognized institution + GPAT / TIU-RET.",
+    "intake": 15,
+    "annualFee": "₹80,000 / year",
+    "specializations": ["Targeted Drug Delivery Systems", "Pharmacological Screening", "Phytochemistry"],
+    "highlights": [
+      "CPCSEA approved animal house and cellular toxicology facilities",
+      "Collaborative research grants with pharmaceutical manufacturing leaders",
+      "Doctoral defense before international external examiner panels"
+    ],
+    "careers": ["Principal Formulation Scientist", "Professor of Pharmacy", "Pharmaceutical Patent Examiner"]
+  },
+  {
+    "id": "phd-law",
+    "slug": "phd-legal-studies",
+    "name": "Doctor of Philosophy (Ph.D.) in Law & Legal Studies",
+    "school": "Doctoral Research Studies",
+    "schoolId": "research",
+    "degreeLevel": "PhD",
+    "duration": "3 - 5 Years",
+    "eligibility": "LL.M. degree with min 55% aggregate marks from recognized university + UGC-NET / TIU-RET.",
+    "intake": 15,
+    "annualFee": "₹75,000 / year",
+    "specializations": ["Cyber Law & Artificial Intelligence Jurisprudence", "International Human Rights", "Corporate Governance"],
+    "highlights": [
+      "Extensive digital law library with SCC Online, Manupatra, and Westlaw",
+      "Regular interactions with judicial scholars and senior designated counsel",
+      "Policy drafting research with think tanks and legal reform bodies"
+    ],
+    "careers": ["Professor of Law", "Judicial Policy Consultant", "Senior Legal Researcher"]
+  },
+  {
+    "id": "phd-sci",
+    "slug": "phd-applied-sciences",
+    "name": "Doctor of Philosophy (Ph.D.) in Applied Sciences",
+    "school": "Doctoral Research Studies",
+    "schoolId": "research",
+    "degreeLevel": "PhD",
+    "duration": "3 - 5 Years",
+    "eligibility": "M.Sc in Physics, Chemistry, Mathematics, Biotechnology or Life Sciences with min 55% aggregate.",
+    "intake": 20,
+    "annualFee": "₹75,000 / year",
+    "specializations": ["Materials Science & Nanotechnology", "Computational Biology", "Applied Mathematical Modeling"],
+    "highlights": [
+      "Joint supervisor guidance with scientists from premier national laboratories",
+      "State-of-the-art analytical equipment and spectroscopy labs",
+      "Full research support for high-impact factor publications"
+    ],
+    "careers": ["Research Scientist", "Academic Faculty", "R&D Specialist"]
   }
 ]

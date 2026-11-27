@@ -15,7 +15,7 @@
       "company": "Google",
       "role": "Software Development Engineer (Cloud Systems)",
       "companyIcon": "fa-brands fa-google text-slate-800",
-      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80",
+      "avatar": "assets/images/achievers/achiever-1.jpg",
       "quote": "The advanced computing laboratories and competitive coding culture at Techno India University laid the foundation for clearing Google's algorithmic rounds."
     },
     {
@@ -26,7 +26,7 @@
       "company": "Microsoft",
       "role": "AI / ML Solutions Engineer",
       "companyIcon": "fa-brands fa-microsoft text-blue-600",
-      "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80",
+      "avatar": "assets/images/achievers/achiever-2.jpg",
       "quote": "Hands-on projects with deep neural networks and guidance from our AI research faculty gave me a distinct edge during Microsoft campus evaluations."
     },
     {
@@ -37,7 +37,7 @@
       "company": "Amazon",
       "role": "AWS Cloud Solutions Specialist",
       "companyIcon": "fa-brands fa-amazon text-amber-500",
-      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80",
+      "avatar": "assets/images/achievers/achiever-3.jpg",
       "quote": "TIU's pre-placement mock interviews and technical bootcamps directly mirrored the real hiring bars of top tech giants."
     },
     {
@@ -48,7 +48,7 @@
       "company": "Adobe",
       "role": "Member of Technical Staff (Full Stack)",
       "companyIcon": "fa-solid fa-cube text-red-600",
-      "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80",
+      "avatar": "assets/images/achievers/achiever-4.jpg",
       "quote": "From live industry capstone projects to corporate hackathons, TIU ensured our full-stack proficiency was production-ready."
     },
     {
@@ -59,7 +59,7 @@
       "company": "Goldman Sachs",
       "role": "Quantitative Risk & Financial Analyst",
       "companyIcon": "fa-solid fa-building-columns text-blue-800",
-      "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80",
+      "avatar": "assets/images/achievers/achiever-5.jpg",
       "quote": "The financial analytics case studies and Bloomberg terminal access at the School of Management shaped my strategic analytical thinking."
     },
     {
@@ -70,7 +70,7 @@
       "company": "Qualcomm",
       "role": "Embedded Firmware Engineer",
       "companyIcon": "fa-solid fa-microchip text-indigo-600",
-      "avatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80",
+      "avatar": "assets/images/achievers/achiever-6.jpg",
       "quote": "Our IoT and VLSI design labs provided immense practical exposure that paved my way into semiconductor engineering."
     }
   ],
