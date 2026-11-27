@@ -1,0 +1,68 @@
+[
+  {
+    "id": "fac-01",
+    "name": "Prof. (Dr.) Arup Kumar Das",
+    "designation": "Dean, School of Engineering & Technology",
+    "qualification": "Ph.D. (IIT Kharagpur), Post-Doc (NUS Singapore)",
+    "school": "School of Engineering & Technology",
+    "expertise": ["Artificial Intelligence", "Deep Learning", "Autonomous Robotics"],
+    "experience": "24+ Years Academic & Research Experience",
+    "achievements": "85+ IEEE/Scopus publications, 4 International Patents, Senior Member IEEE",
+    "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": "fac-02",
+    "name": "Prof. (Dr.) Sharmistha Mukherjee",
+    "designation": "Head of Department, Computer Science & Engineering",
+    "qualification": "Ph.D. (Jadavpur University), M.Tech (Calcutta University)",
+    "school": "School of Engineering & Technology",
+    "expertise": ["Cloud Systems", "Distributed Big Data", "Cyber Security"],
+    "experience": "19+ Years Experience",
+    "achievements": "Former Principal Scientist Consultant at IBM Research, AICTE Career Award Winner",
+    "avatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": "fac-03",
+    "name": "Dr. Subhashis Ray",
+    "designation": "Professor & Dean, School of Management",
+    "qualification": "Ph.D. (IIM Calcutta), MBA",
+    "school": "School of Management",
+    "expertise": ["Strategic Leadership", "Fintech & Banking", "Portfolio Optimization"],
+    "experience": "22+ Years Corporate & Executive Academia",
+    "achievements": "Consultant to Reserve Bank of India research panels, published in Harvard Business Review cases",
+    "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": "fac-04",
+    "name": "Dr. Poulomi Sengupta",
+    "designation": "Director, Center for Drug Discovery & Pharmacology",
+    "qualification": "Ph.D. (IIT Bombay), Post-Doc (Harvard Medical School)",
+    "school": "School of Pharmacy",
+    "expertise": ["Targeted Drug Delivery", "Nanomedicine", "Clinical Therapeutics"],
+    "experience": "16+ Years Research & Academia",
+    "achievements": "3 US Patents in oncology nanomedicine, DST & DBT Principal Investigator",
+    "avatar": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": "fac-05",
+    "name": "Prof. (Dr.) Kaushik Ghosh",
+    "designation": "Senior Professor, Department of Physics & Quantum Science",
+    "qualification": "Ph.D. (IISc Bangalore)",
+    "school": "School of Science",
+    "expertise": ["Quantum Computing", "Solid State Physics", "Nanomaterials"],
+    "experience": "21+ Years High-Energy Physics Research",
+    "achievements": "DST-SERB Early Career Research Awardee, 60+ SCI Journal Publications",
+    "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": "fac-06",
+    "name": "Adv. (Dr.) Joyeeta Roy",
+    "designation": "Dean, School of Law",
+    "qualification": "LL.M. (NLSIU Bangalore), Ph.D. (NUJS Kolkata)",
+    "school": "School of Law",
+    "expertise": ["Corporate Jurisprudence", "Intellectual Property Rights", "Cyber Law"],
+    "experience": "18+ Years Legal Practice & Judicial Training",
+    "achievements": "Former Consultant to the Ministry of Corporate Affairs, Bar Council of India Academic Panelist",
+    "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=80"
+  }
+]

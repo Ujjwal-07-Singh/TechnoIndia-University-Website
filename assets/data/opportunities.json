@@ -1,0 +1,68 @@
+[
+  {
+    "id": "opp-01",
+    "title": "NASA Space Apps Global Hackathon Finalists",
+    "category": "Global Innovation",
+    "badge": "Top 10 Worldwide",
+    "organization": "NASA (National Aeronautics and Space Administration)",
+    "description": "TIU student team 'AeroTechno' ranked among the Top 10 Global Finalists out of 30,000+ international participants for developing an autonomous lunar regolith hazard avoidance algorithm.",
+    "impact": "Sponsored by the University for presentation at NASA Kennedy Space Center, USA.",
+    "icon": "fa-solid fa-shuttle-space text-blue-500",
+    "year": "2024"
+  },
+  {
+    "id": "opp-02",
+    "title": "Google Summer of Code (GSoC) Fellowships",
+    "category": "Open Source & Software",
+    "badge": "18+ Scholars Selected",
+    "organization": "Google Open Source",
+    "description": "Over 18 undergraduate and postgraduate scholars selected with full global stipends ($3,000+ each) to contribute core code to Linux Kernel, Apache Foundation, and TensorFlow machine learning pipelines.",
+    "impact": "Direct fast-track interview opportunities for Google and global tech positions.",
+    "icon": "fa-brands fa-google text-amber-500",
+    "year": "2023 - 2024"
+  },
+  {
+    "id": "opp-03",
+    "title": "European International Semester Exchange",
+    "category": "Global Immersion",
+    "badge": "100% Scholarship",
+    "organization": "Partner Universities in France & Germany",
+    "description": "Students spend a fully-funded academic semester abroad at renowned European institutes like Telecom Paris and Esslingen University, earning transferable dual-degree credits while living in Europe.",
+    "impact": "Covers tuition fee waiver, international airfare, and monthly living allowance.",
+    "icon": "fa-solid fa-plane-departure text-emerald-500",
+    "year": "Ongoing"
+  },
+  {
+    "id": "opp-04",
+    "title": "CERN Summer Student Research Fellowship",
+    "category": "Frontier Physics & Computing",
+    "badge": "Geneva, Switzerland",
+    "organization": "CERN (European Organization for Nuclear Research)",
+    "description": "TIU Computer Science and Physics students selected for 3-month fully-sponsored research appointments in Geneva, working on petabyte-scale data pipelines from the Large Hadron Collider (LHC).",
+    "impact": "Hands-on research under the world's foremost high-energy physicists.",
+    "icon": "fa-solid fa-atom text-purple-500",
+    "year": "2023 - 2024"
+  },
+  {
+    "id": "opp-05",
+    "title": "₹50 Lakh Startup Seed Grant & Incubation",
+    "category": "Entrepreneurship & Venture",
+    "badge": "Funded Venture",
+    "organization": "TIU Innovation & Incubation Center",
+    "description": "Student-founded AI healthcare diagnostic startup 'HealthSync.ai' received ₹50 Lakh institutional seed funding and patent filing support. The venture is now operational across 40+ premier hospitals.",
+    "impact": "Zero-equity incubation, patent funding, and direct angel investor network access.",
+    "icon": "fa-solid fa-rocket text-rose-500",
+    "year": "2024"
+  },
+  {
+    "id": "opp-06",
+    "title": "HackMIT & Harvard Datathon Delegations",
+    "category": "Ivy League Competitions",
+    "badge": "Boston, USA",
+    "organization": "MIT & Harvard University",
+    "description": "University-sponsored student research teams competed in Boston, winning special category honors for designing blockchain-secured electronic health record architectures and NLP legal search engines.",
+    "impact": "Global networking with Ivy League researchers and venture capitalists.",
+    "icon": "fa-solid fa-award text-indigo-500",
+    "year": "2024"
+  }
+]
