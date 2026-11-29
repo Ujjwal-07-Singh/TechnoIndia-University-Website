@@ -468,25 +468,26 @@
             <h3 class="text-2xl font-extrabold text-slate-900 mb-1">Admission Inquiry 2025</h3>
             <p class="text-xs text-slate-500 mb-6">Connect directly with our admissions counselor within 24 hours.</p>
 
-            <form id="admission-inquiry-form" class="space-y-4" novalidate>
+            <form id="admission-inquiry-form" name="admission-inquiry" method="POST" data-netlify="true" netlify class="space-y-4" novalidate>
+              <input type="hidden" name="form-name" value="admission-inquiry">
               <div>
                 <label for="inquiry-name" class="block text-xs font-bold text-slate-700 uppercase mb-1">Full Name *</label>
-                <input type="text" id="inquiry-name" placeholder="e.g. Rahul Sharma" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#ED2327]">
+                <input type="text" id="inquiry-name" name="inquiry-name" placeholder="e.g. Rahul Sharma" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#ED2327]">
               </div>
 
               <div>
                 <label for="inquiry-email" class="block text-xs font-bold text-slate-700 uppercase mb-1">Email Address *</label>
-                <input type="email" id="inquiry-email" placeholder="name@example.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#ED2327]">
+                <input type="email" id="inquiry-email" name="inquiry-email" placeholder="name@example.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#ED2327]">
               </div>
 
               <div>
                 <label for="inquiry-phone" class="block text-xs font-bold text-slate-700 uppercase mb-1">Phone Number (10 Digits) *</label>
-                <input type="tel" id="inquiry-phone" placeholder="9876543210" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#ED2327]">
+                <input type="tel" id="inquiry-phone" name="inquiry-phone" placeholder="9876543210" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#ED2327]">
               </div>
 
               <div>
                 <label for="inquiry-course" class="block text-xs font-bold text-slate-700 uppercase mb-1">Program of Interest (All Major Schools) *</label>
-                <select id="inquiry-course" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#ED2327] bg-white">
+                <select id="inquiry-course" name="inquiry-course" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#ED2327] bg-white">
                   <option value="">Select a Program</option>
                   
                   <optgroup label="School of Engineering & Technology">
@@ -555,7 +556,7 @@
 
               <div>
                 <label for="inquiry-scholarship" class="block text-xs font-bold text-slate-700 uppercase mb-1">Scholarship Consideration</label>
-                <select id="inquiry-scholarship" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#ED2327] bg-white">
+                <select id="inquiry-scholarship" name="inquiry-scholarship" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#ED2327] bg-white">
                   <option value="">General Admission (No Scholarship Selected)</option>
                   <option value="Bharat Ratna Shri Pranab Mukherjee Merit Scholarship">Bharat Ratna Shri Pranab Mukherjee Merit Scholarship (PMSE / Board Toppers)</option>
                   <option value="Merit-Based Entrance Waiver (WBJEE / JEE Main)">Merit-Based Entrance Waiver (WBJEE / JEE Main)</option>
@@ -566,7 +567,7 @@
 
               <div>
                 <label for="inquiry-city" class="block text-xs font-bold text-slate-700 uppercase mb-1">Current City / State</label>
-                <input type="text" id="inquiry-city" placeholder="e.g. Kolkata, West Bengal" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#ED2327]">
+                <input type="text" id="inquiry-city" name="inquiry-city" placeholder="e.g. Kolkata, West Bengal" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#ED2327]">
               </div>
 
               <button type="submit" class="btn-tiu-red w-full py-3.5 rounded-xl font-bold text-white shadow-lg text-sm mt-2">

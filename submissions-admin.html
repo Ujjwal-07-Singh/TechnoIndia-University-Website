@@ -874,7 +874,7 @@
     // Copy script button
     copyScriptBtn?.addEventListener('click', async () => {
       try {
-        const res = await fetch('google-slides-sync.gs');
+        const res = await fetch('google-sheets-sync.gs');
         const scriptCode = await res.text();
         await navigator.clipboard.writeText(scriptCode);
         copyScriptText.textContent = 'Copied to Clipboard!';
@@ -883,7 +883,7 @@
         }, 3000);
       } catch {
         // Fallback
-        alert('You can also find the script file in your workspace: google-slides-sync.gs');
+        alert('You can also find the script file in your workspace: google-sheets-sync.gs');
       }
     });
 

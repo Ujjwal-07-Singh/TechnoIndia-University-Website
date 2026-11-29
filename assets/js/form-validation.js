@@ -42,31 +42,54 @@ async function persistStudentSubmission(payload) {
     }
   }
 
-  // 3. Guaranteed 24/7 Cloud Delivery: Sends real-time notification to ujjwal316198@gmail.com
-  // Works from ANY public website, phone, tablet, or external computer without needing localhost
+  // 3. Google Apps Script Web App & Public Cloud Dispatch (Guaranteed 24/7 delivery to Google Sheet)
   try {
     const defaultWebhook = 'https://formsubmit.co/ajax/ujjwal316198@gmail.com';
     const googleWebhook = localStorage.getItem('tiu_google_webhook_url') || defaultWebhook;
     
-    const webhookBody = {
-      ...payload,
-      _subject: `🎓 [TIU Live Lead] ${payload.name || 'Candidate'} — ${payload.program || 'Inquiry'}`,
-      _template: 'table',
-      _captcha: 'false'
-    };
-
-    await fetch(googleWebhook, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify(webhookBody)
-    });
-    console.log('Public cloud webhook dispatched to ujjwal316198@gmail.com');
+    if (googleWebhook.includes('script.google.com')) {
+      // Google Apps Script endpoint: dispatch with no-cors to prevent browser redirect block
+      fetch(googleWebhook, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).catch(err => console.warn('Google Script dispatch note:', err));
+    } else {
+      // Standard cloud webhook fallback
+      const webhookBody = {
+        ...payload,
+        _subject: `🎓 [TIU Live Lead] ${payload.name || 'Candidate'} — ${payload.program || 'Inquiry'}`,
+        _template: 'table',
+        _captcha: 'false'
+      };
+      fetch(googleWebhook, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(webhookBody)
+      }).catch(err => console.warn('Cloud webhook note:', err));
+    }
   } catch (e) {
-    console.warn('Cloud webhook note:', e);
+    console.warn('Cloud webhook dispatch error:', e);
   }
+
+  // 4. Netlify Form submission capture (if hosted on Netlify)
+  try {
+    const netlifyFormName = (payload.type && payload.type.includes('Contact')) ? 'contact-form' : 'admission-inquiry';
+    const netlifyData = new URLSearchParams();
+    netlifyData.append('form-name', netlifyFormName);
+    Object.keys(payload).forEach(k => {
+      netlifyData.append(k, payload[k]);
+    });
+    fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: netlifyData.toString()
+    }).catch(() => {});
+  } catch (e) {}
 }
 
 // Export stored submissions as downloadable Excel spreadsheet (.xlsx or .csv)

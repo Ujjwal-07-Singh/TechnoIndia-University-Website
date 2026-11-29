@@ -466,18 +466,28 @@ function initCallWidget() {
       }).catch(() => {});
     });
 
-    // Also dispatch to Google Webhook
+    // Also dispatch to Google Sheets / Webhook
     try {
-      fetch('https://formsubmit.co/ajax/ujjwal316198@gmail.com', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          ...callbackPayload,
-          _subject: `📞 [TIU Helpline Callback] Candidate: ${phone}`,
-          _template: 'table',
-          _captcha: 'false'
-        })
-      }).catch(() => {});
+      const googleScript = localStorage.getItem('tiu_google_webhook_url');
+      if (googleScript && googleScript.includes('script.google.com')) {
+        fetch(googleScript, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(callbackPayload)
+        }).catch(() => {});
+      } else {
+        fetch('https://formsubmit.co/ajax/ujjwal316198@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            ...callbackPayload,
+            _subject: `📞 [TIU Helpline Callback] Candidate: ${phone}`,
+            _template: 'table',
+            _captcha: 'false'
+          })
+        }).catch(() => {});
+      }
     } catch {}
 
     callbackMsg.classList.remove('hidden');
