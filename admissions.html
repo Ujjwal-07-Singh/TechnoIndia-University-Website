@@ -210,18 +210,71 @@
               </div>
 
               <div>
-                <label for="inquiry-course" class="block text-xs font-bold text-slate-700 uppercase mb-1">Program of Interest *</label>
+                <label for="inquiry-course" class="block text-xs font-bold text-slate-700 uppercase mb-1">Program of Interest (All Major Schools) *</label>
                 <select id="inquiry-course" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 bg-white">
                   <option value="">Select a Program</option>
-                  <option value="B.Tech Computer Science">B.Tech - Computer Science & Engineering</option>
-                  <option value="B.Tech AI & ML">B.Tech - Artificial Intelligence & ML</option>
-                  <option value="BCA">BCA - Computer Applications</option>
-                  <option value="BBA">BBA - Business Administration</option>
-                  <option value="MBA">MBA - Dual Specialization</option>
-                  <option value="MCA">MCA - Master of Computer Applications</option>
-                  <option value="B.Pharm">B.Pharm - Pharmacy</option>
-                  <option value="BA-LLB">B.A. LL.B. (Hons.) 5-Year</option>
-                  <option value="PhD">Ph.D. Doctoral Studies</option>
+                  
+                  <optgroup label="School of Engineering & Technology">
+                    <option value="B.Tech Computer Science & Engineering">B.Tech - Computer Science & Engineering</option>
+                    <option value="B.Tech AI & Machine Learning">B.Tech - Artificial Intelligence & ML</option>
+                    <option value="B.Tech Data Science">B.Tech - Data Science</option>
+                    <option value="B.Tech Cyber Security">B.Tech - Cyber Security</option>
+                    <option value="B.Tech Electronics & Communication">B.Tech - Electronics & Communication (ECE)</option>
+                    <option value="B.Tech Electrical Engineering">B.Tech - Electrical Engineering (EE)</option>
+                    <option value="B.Tech Mechanical Engineering">B.Tech - Mechanical Engineering</option>
+                    <option value="B.Tech Civil Engineering">B.Tech - Civil Engineering</option>
+                    <option value="B.Tech Biotechnology">B.Tech - Biotechnology</option>
+                    <option value="M.Tech Computer Science">M.Tech - Computer Science & Engineering</option>
+                  </optgroup>
+
+                  <optgroup label="School of Computer Applications">
+                    <option value="BCA Computer Applications">BCA - Bachelor of Computer Applications</option>
+                    <option value="MCA Computer Applications">MCA - Master of Computer Applications</option>
+                    <option value="B.Sc Data Science & AI">B.Sc (Hons) Data Science & AI</option>
+                  </optgroup>
+
+                  <optgroup label="School of Management & Commerce">
+                    <option value="BBA Business Administration">BBA - Bachelor of Business Administration</option>
+                    <option value="MBA Dual Specialization">MBA - Dual Specialization (Finance / HR / Mkt / Analytics)</option>
+                    <option value="B.Com Hons">B.Com (Hons) Accounting & Finance</option>
+                    <option value="M.Com Finance">M.Com - Finance & Corporate Taxation</option>
+                  </optgroup>
+
+                  <optgroup label="School of Pharmacy & Health Sciences">
+                    <option value="B.Pharm Pharmacy">B.Pharm - Bachelor of Pharmacy (PCI Approved)</option>
+                    <option value="D.Pharm Pharmacy">D.Pharm - Diploma in Pharmacy</option>
+                    <option value="M.Pharm Pharmaceutics">M.Pharm - Pharmaceutics / Pharmacology</option>
+                    <option value="B.Sc Nursing">B.Sc - Nursing (INC Approved)</option>
+                    <option value="B.Sc Medical Lab Technology">B.Sc - Medical Lab Technology (BMLT)</option>
+                  </optgroup>
+
+                  <optgroup label="School of Law & Legal Studies">
+                    <option value="B.A. LL.B. (Hons.) 5-Year">B.A. LL.B. (Hons.) - 5-Year Integrated (BCI Approved)</option>
+                    <option value="BBA LL.B. (Hons.) 5-Year">BBA LL.B. (Hons.) - 5-Year Integrated</option>
+                    <option value="LL.M. Legal Studies">LL.M. - Master of Laws (1-Year / 2-Year)</option>
+                  </optgroup>
+
+                  <optgroup label="School of Science & Biotechnology">
+                    <option value="B.Sc Biotechnology">B.Sc (Hons) Biotechnology</option>
+                    <option value="B.Sc Microbiology">B.Sc (Hons) Microbiology</option>
+                    <option value="M.Sc Applied Sciences">M.Sc - Biotechnology / Applied Sciences</option>
+                  </optgroup>
+
+                  <optgroup label="School of Humanities, Media & Architecture">
+                    <option value="B.Arch Architecture">B.Arch - Architecture (COA Approved)</option>
+                    <option value="B.Des Design">B.Des - Bachelor of Design</option>
+                    <option value="B.A. Media & Mass Comm">B.A. - Media & Mass Communication</option>
+                    <option value="B.A. English">B.A. (Hons) - English Literature</option>
+                    <option value="B.A. Psychology">B.A. (Hons) - Applied Psychology</option>
+                  </optgroup>
+
+                  <optgroup label="Doctoral Research Studies (Ph.D.)">
+                    <option value="Ph.D. Engineering & Technology">Ph.D. - Engineering & Technology</option>
+                    <option value="Ph.D. Management Studies">Ph.D. - Management Studies</option>
+                    <option value="Ph.D. Pharmaceutical Sciences">Ph.D. - Pharmaceutical Sciences</option>
+                    <option value="Ph.D. Law & Legal Studies">Ph.D. - Law & Legal Studies</option>
+                    <option value="Ph.D. Applied Sciences">Ph.D. - Applied Sciences</option>
+                  </optgroup>
                 </select>
               </div>
 
@@ -238,11 +291,17 @@
                 By submitting, you agree to receive official admission communications from TIU.
               </p>
 
-              <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-                <span class="flex items-center gap-1.5"><i class="fa-solid fa-file-excel text-emerald-600"></i> Logged to device spreadsheet:</span>
-                <a href="/api/export-submissions" class="font-bold text-blue-700 hover:text-blue-800 hover:underline">
-                  Export Excel (.csv) <i class="fa-solid fa-download text-[10px] ml-0.5"></i>
-                </a>
+              <div class="pt-4 mt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-file-excel text-emerald-600"></i> Auto-saved to device spreadsheet:</span>
+                <div class="flex items-center gap-3 font-bold">
+                  <a href="/api/export-submissions-xlsx" class="text-emerald-700 hover:text-emerald-800 hover:underline flex items-center gap-1">
+                    <i class="fa-solid fa-file-excel"></i> Excel (.xlsx)
+                  </a>
+                  <span class="text-slate-300">|</span>
+                  <a href="/api/export-submissions" class="text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1">
+                    <i class="fa-solid fa-download"></i> CSV (.csv)
+                  </a>
+                </div>
               </div>
             </form>
           </div>
@@ -252,10 +311,29 @@
     </div>
   </section>
 
-  <!-- Footer -->
+  <!-- Global Footer -->
   <footer class="bg-slate-950 text-slate-400 text-sm py-12 border-t border-slate-900">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <p>© 2025 Techno India University, Kolkata. All rights reserved.</p>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-6 border-b border-slate-900">
+        <div class="flex items-center gap-3">
+          <img src="assets/logos/tiu-logo-white-4k.png" alt="Techno India University" class="h-9 w-auto">
+          <span class="text-slate-600 hidden sm:inline">|</span>
+          <span class="text-xs text-slate-400 hidden sm:inline"><i class="fa-solid fa-location-dot text-amber-400 mr-1"></i> EM-4, Sector-V, Salt Lake, Kolkata, WB, India - 700091</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-5 text-xs text-slate-400">
+          <a href="index.html" class="hover:text-white transition-colors">Home</a>
+          <a href="about.html" class="hover:text-white transition-colors">About Us</a>
+          <a href="academics.html" class="hover:text-white transition-colors">Academics</a>
+          <a href="admissions.html" class="hover:text-white transition-colors">Admissions</a>
+          <a href="placements.html" class="hover:text-white transition-colors">Placements</a>
+          <a href="contact.html" class="hover:text-white transition-colors">Contact</a>
+          <a href="/api/export-submissions" class="text-emerald-400 hover:text-emerald-300 font-semibold"><i class="fa-solid fa-file-excel mr-1"></i> Export Excel</a>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© 2026 Techno India University, Kolkata. All rights reserved.</p>
+        <p class="text-[11px]">Official Campus: EM-4, Sector-V, Salt Lake, Kolkata, WB, India.</p>
+      </div>
     </div>
   </footer>
 
