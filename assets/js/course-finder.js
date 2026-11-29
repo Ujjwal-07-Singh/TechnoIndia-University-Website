@@ -149,20 +149,20 @@ function renderPrograms(programs) {
   }
 
   container.innerHTML = programs.map(p => `
-    <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 flex flex-col justify-between group">
+    <div class="tiu-card tiu-card-accent-red rounded-2xl p-6 flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between gap-2 mb-3">
           <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${
-            p.degreeLevel === 'UG' ? 'bg-blue-100 text-blue-800' :
-            p.degreeLevel === 'PG' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+            p.degreeLevel === 'UG' ? 'bg-red-50 text-[#ED2327] border border-red-200' :
+            p.degreeLevel === 'PG' ? 'bg-blue-50 text-[#002147] border border-blue-200' : 'bg-amber-50 text-amber-800 border border-amber-200'
           }">
             ${p.degreeLevel} Program
           </span>
           <span class="text-xs font-semibold text-slate-500 flex items-center gap-1">
-            <i class="fa-regular fa-clock text-blue-600"></i> ${p.duration}
+            <i class="fa-regular fa-clock text-[#ED2327]"></i> ${p.duration}
           </span>
         </div>
-        <h3 class="text-xl font-bold text-slate-900 group-hover:text-blue-700 transition-colors line-clamp-2">
+        <h3 class="text-xl font-bold text-slate-900 group-hover:text-[#ED2327] transition-colors line-clamp-2">
           ${p.name}
         </h3>
         <p class="text-xs text-slate-500 font-medium mt-1 mb-4 flex items-center gap-1.5">
@@ -185,7 +185,7 @@ function renderPrograms(programs) {
       </div>
 
       <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3 mt-4">
-        <a href="admissions.html?program=${encodeURIComponent(p.name)}" class="w-full text-center px-4 py-2.5 rounded-lg text-sm font-bold text-white bg-blue-700 hover:bg-blue-800 transition-all shadow-sm">
+        <a href="admissions.html?program=${encodeURIComponent(p.name)}" class="btn-tiu-red w-full text-center px-4 py-2.5 rounded-xl text-sm font-bold text-white transition-all shadow-md">
           Apply Now <i class="fa-solid fa-arrow-right text-xs ml-1"></i>
         </a>
       </div>
@@ -220,10 +220,10 @@ function setupFilters() {
   levelButtons.forEach(btn => {
     btn.addEventListener('click', () => {
       levelButtons.forEach(b => {
-        b.classList.remove('bg-blue-700', 'text-white', 'shadow');
+        b.classList.remove('bg-[#ED2327]', 'text-white', 'shadow');
         b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
       });
-      btn.classList.add('bg-blue-700', 'text-white', 'shadow');
+      btn.classList.add('bg-[#ED2327]', 'text-white', 'shadow');
       btn.classList.remove('bg-white', 'text-slate-700', 'border');
 
       currentLevel = btn.getAttribute('data-level');

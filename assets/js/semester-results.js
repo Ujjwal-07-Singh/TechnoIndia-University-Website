@@ -125,17 +125,17 @@
     // Tab buttons
     if (tabScrutinyBtn && tabResultsBtn) {
       tabScrutinyBtn.addEventListener('click', () => {
-        tabScrutinyBtn.className = 'flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white shadow transition-all flex items-center justify-center gap-2';
+        tabScrutinyBtn.className = 'flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-[#ED2327] text-white shadow transition-all flex items-center justify-center gap-2';
         tabResultsBtn.className = 'flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all flex items-center justify-center gap-2';
         if (errorMsg) {
-          errorMsg.className = 'p-4 rounded-xl bg-blue-500/20 border border-blue-500/40 text-blue-200 text-xs font-semibold leading-relaxed';
-          errorMsg.innerHTML = '<i class="fa-solid fa-circle-info text-blue-400 mr-1.5"></i> <strong>Post Publication Review (PPR) Active:</strong> Eligible candidates may apply for re-evaluation within 15 working days from provisional result publication date. Standard review fee: ₹500 per theoretical paper. Fill the roll number below to proceed.';
+          errorMsg.className = 'p-4 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-200 text-xs font-semibold leading-relaxed';
+          errorMsg.innerHTML = '<i class="fa-solid fa-circle-info text-amber-400 mr-1.5"></i> <strong>Post Publication Review (PPR) Active:</strong> Eligible candidates may apply for re-evaluation within 15 working days from provisional result publication date. Standard review fee: ₹500 per theoretical paper. Fill the roll number below to proceed.';
           errorMsg.classList.remove('hidden');
         }
       });
 
       tabResultsBtn.addEventListener('click', () => {
-        tabResultsBtn.className = 'flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white shadow transition-all flex items-center justify-center gap-2';
+        tabResultsBtn.className = 'flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-[#ED2327] text-white shadow transition-all flex items-center justify-center gap-2';
         tabScrutinyBtn.className = 'flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all flex items-center justify-center gap-2';
         if (errorMsg) {
           errorMsg.classList.add('hidden');

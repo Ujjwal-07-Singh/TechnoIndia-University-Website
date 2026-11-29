@@ -250,7 +250,7 @@ function showSuccessModal({ title, message }) {
         <h3 id="modal-title" class="text-2xl font-bold text-slate-900 mb-2"></h3>
         <p id="modal-message" class="text-sm text-slate-600 leading-relaxed mb-6"></p>
         <div class="space-y-2">
-          <button id="modal-close-btn" class="w-full py-3 rounded-xl font-bold text-white bg-blue-700 hover:bg-blue-800 transition-all shadow-md">
+          <button id="modal-close-btn" class="w-full py-3 rounded-xl font-bold text-white btn-tiu-red transition-all shadow-md">
             Close
           </button>
         </div>

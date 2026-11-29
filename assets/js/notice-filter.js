@@ -108,9 +108,9 @@ function renderNotices(notices) {
             </span>
           ` : ''}
           <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold uppercase tracking-wider ${
-            notice.category === 'Admission' ? 'bg-amber-100 text-amber-800' :
-            notice.category === 'Examination' ? 'bg-purple-100 text-purple-800' :
-            notice.category === 'Academic' ? 'bg-blue-100 text-blue-800' : 'bg-slate-100 text-slate-700'
+            notice.category === 'Admission' ? 'bg-red-50 text-[#ED2327] border border-red-200' :
+            notice.category === 'Examination' ? 'bg-amber-50 text-amber-800 border border-amber-200' :
+            notice.category === 'Academic' ? 'bg-blue-50 text-[#002147] border border-blue-200' : 'bg-slate-100 text-slate-700'
           }">
             ${notice.category}
           </span>
@@ -118,7 +118,7 @@ function renderNotices(notices) {
             <i class="fa-regular fa-calendar-days mr-1"></i> ${formatDate(notice.date)}
           </span>
         </div>
-        <h4 class="text-lg font-bold text-slate-900 hover:text-blue-700 transition-colors">
+        <h4 class="text-lg font-bold text-slate-900 hover:text-[#ED2327] transition-colors">
           ${notice.title}
         </h4>
         <p class="text-sm text-slate-600 mt-1 line-clamp-2">
@@ -126,7 +126,7 @@ function renderNotices(notices) {
         </p>
       </div>
       <div class="flex items-center gap-3">
-        <a href="${notice.link}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 transition-colors">
+        <a href="${notice.link}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold text-[#ED2327] bg-red-50 hover:bg-red-100 transition-colors border border-red-100">
           <span>Read Notice</span>
           <i class="fa-solid fa-chevron-right text-[10px]"></i>
         </a>
@@ -164,10 +164,10 @@ function setupNoticeFilters() {
   catButtons.forEach(btn => {
     btn.addEventListener('click', () => {
       catButtons.forEach(b => {
-        b.classList.remove('bg-blue-700', 'text-white', 'shadow');
+        b.classList.remove('bg-[#ED2327]', 'text-white', 'shadow');
         b.classList.add('bg-white', 'text-slate-700', 'border');
       });
-      btn.classList.add('bg-blue-700', 'text-white', 'shadow');
+      btn.classList.add('bg-[#ED2327]', 'text-white', 'shadow');
       btn.classList.remove('bg-white', 'text-slate-700', 'border');
 
       activeCat = btn.getAttribute('data-cat');

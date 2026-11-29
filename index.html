@@ -22,10 +22,14 @@
         extend: {
           colors: {
             tiu: {
-              navy: '#0A2540',
-              darkNavy: '#061626',
+              red: '#ED2327',
+              redDark: '#B11310',
+              redLight: '#FDE8E8',
+              navy: '#002147',
+              darkNavy: '#07162C',
+              navyLight: '#EBF3FA',
               blue: '#0052CC',
-              lightBlue: '#EBF3FF',
+              sky: '#98CAEB',
               accent: '#F59E0B',
               amberDark: '#D97706',
               slate: '#1E293B',
@@ -46,54 +50,221 @@
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden">
 
-  <!-- Top Announcement Bar -->
-  <div id="top-announcement-bar" class="bg-gradient-to-r from-tiu-navy via-tiu-blue to-tiu-navy text-white text-xs md:text-sm py-2 px-4 shadow-inner">
+  <!-- Top Announcement Utility Bar (Techno India Official Standard) -->
+  <div id="top-announcement-bar" class="bg-[#07162C] text-white text-xs py-2 px-4 border-b border-white/10 hidden sm:block">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
-      <div class="flex items-center gap-2 overflow-hidden whitespace-nowrap">
-        <span class="bg-amber-400 text-slate-900 font-bold px-2 py-0.5 rounded text-[11px] uppercase tracking-wider animate-pulse">Admissions 2025-26</span>
-        <span class="truncate font-medium">Applications open for B.Tech, BCA, BBA, MBA, MCA, Law & Ph.D. Merit scholarships available.</span>
+      <div class="flex items-center gap-6 text-xs text-slate-300">
+        <span class="flex items-center gap-1.5">
+          <i class="fa-solid fa-location-dot text-[#ED2327]"></i>
+          <span>EM-4, Sector-V, Salt Lake, Kolkata, WB, India - 700091</span>
+        </span>
+        <span class="hidden md:inline-flex items-center gap-1.5">
+          <i class="fa-solid fa-phone text-[#98CAEB]"></i>
+          <a href="tel:1800102030" class="hover:text-white transition-colors">Toll Free: 1800-102-030</a>
+        </span>
+        <span class="hidden lg:inline-flex items-center gap-1.5">
+          <i class="fa-solid fa-envelope text-[#98CAEB]"></i>
+          <a href="mailto:info@technoindiauniversity.ac.in" class="hover:text-white transition-colors">info@technoindiauniversity.ac.in</a>
+        </span>
       </div>
       <div class="flex items-center gap-4 shrink-0 text-xs">
-        <a href="admissions.html" class="underline hover:text-amber-300 font-semibold transition-colors">Apply Online</a>
-        <span class="text-white/40">|</span>
-        <a href="tel:1800102030" class="hover:text-amber-300 transition-colors"><i class="fa-solid fa-phone mr-1"></i> 1800-102-030</a>
-        <button id="dismiss-topbar" class="text-white/70 hover:text-white ml-2" aria-label="Dismiss top announcement">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+        <div class="flex items-center gap-2">
+          <span class="bg-[#ED2327] text-white font-extrabold px-2.5 py-0.5 rounded text-[10px] uppercase tracking-wider animate-pulse">TNJEE 2026</span>
+          <span class="text-slate-200 font-semibold hidden md:inline">Admissions Open</span>
+        </div>
+        <span class="text-white/20">|</span>
+        <a href="student_portal_submissions.xlsx" download class="text-amber-400 hover:text-amber-300 font-bold flex items-center gap-1">
+          <i class="fa-solid fa-file-excel"></i>
+          <span>Student Ledger</span>
+        </a>
       </div>
     </div>
   </div>
 
   <!-- Main Sticky Header -->
-  <header id="main-header" class="sticky top-0 z-40 bg-white transition-all duration-300 border-b border-slate-200">
+  <header id="main-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md transition-all duration-300 border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
         
         <!-- University Logo -->
-        <a href="index.html" class="flex items-center gap-3 group">
+        <a href="index.html" class="flex items-center gap-3 group shrink-0">
           <img src="assets/logos/tiu-logo-4k.png" alt="Techno India University Logo" class="h-10 sm:h-12 w-auto max-w-[220px] sm:max-w-xs md:max-w-none group-hover:scale-105 transition-transform duration-200">
         </a>
 
         <!-- Desktop Navigation -->
-        <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-700">
-          <a href="index.html" class="text-blue-700 border-b-2 border-blue-700 pb-1 font-bold">Home</a>
-          <a href="about.html" class="hover:text-blue-700 transition-colors">About Us</a>
-          <a href="academics.html" class="hover:text-blue-700 transition-colors">Academics</a>
-          <a href="admissions.html" class="hover:text-blue-700 transition-colors">Admissions</a>
-          <a href="placements.html" class="hover:text-blue-700 transition-colors">Placements</a>
-          <a href="research.html" class="hover:text-blue-700 transition-colors">Research</a>
-          <a href="campus-life.html" class="hover:text-blue-700 transition-colors">Campus Life</a>
-          <a href="notices.html" class="hover:text-blue-700 transition-colors">Notices</a>
-          <a href="#semester-results-section" class="text-amber-600 hover:text-amber-700 font-bold transition-colors flex items-center gap-1.5 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">
-            <i class="fa-solid fa-graduation-cap text-xs"></i>
-            <span>Semester Results</span>
-          </a>
-          <a href="contact.html" class="hover:text-blue-700 transition-colors">Contact</a>
+        <nav class="hidden xl:flex items-center gap-5 text-[13px] font-semibold text-slate-700">
+          <a href="index.html" class="tiu-nav-link active">Home</a>
+          
+          <!-- Explore Us Dropdown -->
+          <div class="tiu-dropdown py-2">
+            <button class="tiu-nav-link flex items-center gap-1 focus:outline-none">
+              <span>Explore Us</span>
+              <i class="fa-solid fa-chevron-down text-[10px] opacity-70 transition-transform"></i>
+            </button>
+            <div class="tiu-dropdown-menu">
+              <a href="about.html" class="tiu-dropdown-item flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-red-50 text-[#ED2327] flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-landmark text-sm"></i>
+                </div>
+                <div>
+                  <div class="font-bold text-slate-800 text-sm">About TIU</div>
+                  <div class="text-xs text-slate-500">History & Heritage since 2012</div>
+                </div>
+              </a>
+              <a href="about.html#vision" class="tiu-dropdown-item flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-blue-50 text-[#002147] flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-compass text-sm"></i>
+                </div>
+                <div>
+                  <div class="font-bold text-slate-800 text-sm">Vision & Mission</div>
+                  <div class="text-xs text-slate-500">World-class academic excellence</div>
+                </div>
+              </a>
+              <a href="about.html#leadership" class="tiu-dropdown-item flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-user-tie text-sm"></i>
+                </div>
+                <div>
+                  <div class="font-bold text-slate-800 text-sm">Leadership & Governance</div>
+                  <div class="text-xs text-slate-500">Chancellor's Desk & Board</div>
+                </div>
+              </a>
+              <a href="about.html#accreditations" class="tiu-dropdown-item flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-certificate text-sm"></i>
+                </div>
+                <div>
+                  <div class="font-bold text-slate-800 text-sm">Approvals & Accreditations</div>
+                  <div class="text-xs text-slate-500">UGC, AICTE, BCI, PCI, COA</div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Academics Mega Menu (12 Schools) -->
+          <div class="tiu-dropdown py-2">
+            <a href="academics.html" class="tiu-nav-link flex items-center gap-1">
+              <span>Academics</span>
+              <i class="fa-solid fa-chevron-down text-[10px] opacity-70 transition-transform"></i>
+            </a>
+            <div class="tiu-mega-menu">
+              <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#ED2327]"></span>
+                  <span class="font-extrabold text-[#002147] text-sm uppercase tracking-wide">12 Academic Schools & Faculties</span>
+                </div>
+                <a href="academics.html" class="text-xs font-bold text-[#ED2327] hover:underline flex items-center gap-1">
+                  View All Programs <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </a>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <a href="academics.html#engineering" class="tiu-dropdown-item flex items-start gap-2.5">
+                  <i class="fa-solid fa-microchip text-[#ED2327] mt-1 text-sm shrink-0"></i>
+                  <div>
+                    <div class="font-bold text-slate-800 text-xs">Engineering & Technology</div>
+                    <div class="text-[11px] text-slate-500">CSE, AI/ML, ECE, Mechanical</div>
+                  </div>
+                </a>
+                <a href="academics.html#cs" class="tiu-dropdown-item flex items-start gap-2.5">
+                  <i class="fa-solid fa-code text-[#0052CC] mt-1 text-sm shrink-0"></i>
+                  <div>
+                    <div class="font-bold text-slate-800 text-xs">Computer Applications</div>
+                    <div class="text-[11px] text-slate-500">BCA, MCA, Cyber Security</div>
+                  </div>
+                </a>
+                <a href="academics.html#management" class="tiu-dropdown-item flex items-start gap-2.5">
+                  <i class="fa-solid fa-briefcase text-amber-600 mt-1 text-sm shrink-0"></i>
+                  <div>
+                    <div class="font-bold text-slate-800 text-xs">Management Studies</div>
+                    <div class="text-[11px] text-slate-500">BBA, MBA, Business Analytics</div>
+                  </div>
+                </a>
+                <a href="academics.html#pharmacy" class="tiu-dropdown-item flex items-start gap-2.5">
+                  <i class="fa-solid fa-prescription-bottle-medical text-emerald-600 mt-1 text-sm shrink-0"></i>
+                  <div>
+                    <div class="font-bold text-slate-800 text-xs">School of Pharmacy</div>
+                    <div class="text-[11px] text-slate-500">B.Pharm, M.Pharm (PCI Approved)</div>
+                  </div>
+                </a>
+                <a href="academics.html#law" class="tiu-dropdown-item flex items-start gap-2.5">
+                  <i class="fa-solid fa-scale-balanced text-purple-600 mt-1 text-sm shrink-0"></i>
+                  <div>
+                    <div class="font-bold text-slate-800 text-xs">School of Law</div>
+                    <div class="text-[11px] text-slate-500">BA LLB, BBA LLB, LLM (BCI)</div>
+                  </div>
+                </a>
+                <a href="academics.html#nursing" class="tiu-dropdown-item flex items-start gap-2.5">
+                  <i class="fa-solid fa-user-nurse text-rose-600 mt-1 text-sm shrink-0"></i>
+                  <div>
+                    <div class="font-bold text-slate-800 text-xs">School of Nursing</div>
+                    <div class="text-[11px] text-slate-500">B.Sc & GNM Nursing Programs</div>
+                  </div>
+                </a>
+                <a href="academics.html#health" class="tiu-dropdown-item flex items-start gap-2.5">
+                  <i class="fa-solid fa-heart-pulse text-teal-600 mt-1 text-sm shrink-0"></i>
+                  <div>
+                    <div class="font-bold text-slate-800 text-xs">Allied Health Sciences</div>
+                    <div class="text-[11px] text-slate-500">BPT, MLT, Medical Imaging</div>
+                  </div>
+                </a>
+                <a href="academics.html#science" class="tiu-dropdown-item flex items-start gap-2.5">
+                  <i class="fa-solid fa-atom text-cyan-600 mt-1 text-sm shrink-0"></i>
+                  <div>
+                    <div class="font-bold text-slate-800 text-xs">School of Science</div>
+                    <div class="text-[11px] text-slate-500">Physics, Chemistry, Maths, Bio</div>
+                  </div>
+                </a>
+                <a href="academics.html#architecture" class="tiu-dropdown-item flex items-start gap-2.5">
+                  <i class="fa-solid fa-drafting-compass text-orange-600 mt-1 text-sm shrink-0"></i>
+                  <div>
+                    <div class="font-bold text-slate-800 text-xs">Architecture & Planning</div>
+                    <div class="text-[11px] text-slate-500">B.Arch (COA Approved), Planning</div>
+                  </div>
+                </a>
+                <a href="academics.html#humanities" class="tiu-dropdown-item flex items-start gap-2.5">
+                  <i class="fa-solid fa-book-open-reader text-indigo-600 mt-1 text-sm shrink-0"></i>
+                  <div>
+                    <div class="font-bold text-slate-800 text-xs">Humanities & Social Sciences</div>
+                    <div class="text-[11px] text-slate-500">English, Media & Psychology</div>
+                  </div>
+                </a>
+                <a href="academics.html#commerce" class="tiu-dropdown-item flex items-start gap-2.5">
+                  <i class="fa-solid fa-chart-line text-emerald-700 mt-1 text-sm shrink-0"></i>
+                  <div>
+                    <div class="font-bold text-slate-800 text-xs">Commerce & Accountancy</div>
+                    <div class="text-[11px] text-slate-500">B.Com (Hons), M.Com, FinTech</div>
+                  </div>
+                </a>
+                <a href="academics.html#design" class="tiu-dropdown-item flex items-start gap-2.5">
+                  <i class="fa-solid fa-palette text-pink-600 mt-1 text-sm shrink-0"></i>
+                  <div>
+                    <div class="font-bold text-slate-800 text-xs">School of Design</div>
+                    <div class="text-[11px] text-slate-500">B.Des, Visual Communication</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <a href="admissions.html" class="tiu-nav-link">Admissions</a>
+          <a href="placements.html" class="tiu-nav-link">Placements</a>
+          <a href="research.html" class="tiu-nav-link">Research</a>
+          <a href="campus-life.html" class="tiu-nav-link">Campus Life</a>
+          <a href="notices.html" class="tiu-nav-link">Notices</a>
+          <a href="contact.html" class="tiu-nav-link">Contact</a>
         </nav>
 
-        <!-- Mobile Toggle -->
-        <div class="flex items-center gap-4">
-          <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none" aria-label="Toggle navigation menu">
+        <!-- Right Side CTAs & Mobile Toggle -->
+        <div class="flex items-center gap-3">
+          <a href="#semester-results-section" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-[#002147] bg-[#EBF3FA] border border-[#98CAEB]/60 hover:bg-[#98CAEB]/30 transition-colors">
+            <i class="fa-solid fa-graduation-cap text-[#ED2327]"></i>
+            <span>Results</span>
+          </a>
+          <a href="admissions.html" class="btn-tiu-red hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white shadow-md hover:shadow-lg transition-all">
+            <span>Apply Now</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </a>
+          <button id="mobile-menu-btn" class="xl:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none" aria-label="Toggle navigation menu">
             <i class="fa-solid fa-bars text-xl"></i>
           </button>
         </div>
@@ -105,51 +276,57 @@
   <!-- Mobile Off-Canvas Drawer -->
   <div id="mobile-drawer-backdrop" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden transition-opacity"></div>
   <div id="mobile-drawer" class="fixed top-0 right-0 z-50 w-80 max-w-full h-full bg-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between">
-    <div>
-      <div class="p-5 flex items-center justify-between border-b border-slate-100">
-        <span class="font-extrabold text-tiu-navy text-lg">Menu</span>
-        <button id="mobile-menu-close" class="p-2 text-slate-500 hover:text-slate-800" aria-label="Close menu">
+    <div class="overflow-y-auto max-h-[calc(100vh-100px)]">
+      <div class="p-5 flex items-center justify-between border-b border-slate-100 bg-[#07162C] text-white">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#ED2327]"></span>
+          <span class="font-extrabold text-white text-base">TIU Navigation</span>
+        </div>
+        <button id="mobile-menu-close" class="p-2 text-slate-300 hover:text-white" aria-label="Close menu">
           <i class="fa-solid fa-xmark text-xl"></i>
         </button>
       </div>
-      <nav class="p-5 flex flex-col gap-3 font-semibold text-slate-700">
-        <a href="index.html" class="p-2.5 rounded-lg bg-blue-50 text-blue-700 font-bold flex items-center justify-between">
+      <nav class="p-4 flex flex-col gap-1.5 font-semibold text-slate-700 text-sm">
+        <a href="index.html" class="p-2.5 rounded-xl bg-red-50 text-[#ED2327] font-bold flex items-center justify-between">
           <span>Home</span> <i class="fa-solid fa-chevron-right text-xs"></i>
         </a>
-        <a href="about.html" class="p-2.5 rounded-lg hover:bg-slate-50 flex items-center justify-between">
-          <span>About Us</span> <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+        <a href="about.html" class="p-2.5 rounded-xl hover:bg-slate-50 flex items-center justify-between">
+          <span>Explore Us / About TIU</span> <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
         </a>
-        <a href="academics.html" class="p-2.5 rounded-lg hover:bg-slate-50 flex items-center justify-between">
-          <span>Academics & Schools</span> <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+        <a href="academics.html" class="p-2.5 rounded-xl hover:bg-slate-50 flex items-center justify-between">
+          <span>Academics (12 Schools)</span> <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
         </a>
-        <a href="admissions.html" class="p-2.5 rounded-lg hover:bg-slate-50 flex items-center justify-between">
-          <span>Admissions 2025</span> <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+        <a href="admissions.html" class="p-2.5 rounded-xl hover:bg-slate-50 flex items-center justify-between">
+          <span>Admissions 2026 (TNJEE)</span> <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
         </a>
-        <a href="placements.html" class="p-2.5 rounded-lg hover:bg-slate-50 flex items-center justify-between">
-          <span>Placements & Recruiters</span> <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+        <a href="placements.html" class="p-2.5 rounded-xl hover:bg-slate-50 flex items-center justify-between">
+          <span>Placements & Packages</span> <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
         </a>
-        <a href="research.html" class="p-2.5 rounded-lg hover:bg-slate-50 flex items-center justify-between">
-          <span>Research & Innovation</span> <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+        <a href="research.html" class="p-2.5 rounded-xl hover:bg-slate-50 flex items-center justify-between">
+          <span>Research & Thrust Domains</span> <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
         </a>
-        <a href="campus-life.html" class="p-2.5 rounded-lg hover:bg-slate-50 flex items-center justify-between">
-          <span>Campus Life</span> <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+        <a href="campus-life.html" class="p-2.5 rounded-xl hover:bg-slate-50 flex items-center justify-between">
+          <span>Campus Life & Hostels</span> <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
         </a>
-        <a href="notices.html" class="p-2.5 rounded-lg hover:bg-slate-50 flex items-center justify-between">
+        <a href="notices.html" class="p-2.5 rounded-xl hover:bg-slate-50 flex items-center justify-between">
           <span>Notice Board</span> <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
         </a>
-        <a href="#semester-results-section" class="p-2.5 rounded-lg bg-amber-50 text-amber-800 font-bold flex items-center justify-between border border-amber-200">
-          <span class="flex items-center gap-2"><i class="fa-solid fa-graduation-cap text-amber-600"></i> Semester Results</span> <i class="fa-solid fa-chevron-right text-xs text-amber-600"></i>
+        <a href="#semester-results-section" class="p-2.5 rounded-xl bg-amber-50 text-amber-900 font-bold flex items-center justify-between border border-amber-200">
+          <span class="flex items-center gap-2"><i class="fa-solid fa-graduation-cap text-[#ED2327]"></i> Semester Results</span> <i class="fa-solid fa-chevron-right text-xs text-amber-600"></i>
         </a>
-        <a href="contact.html" class="p-2.5 rounded-lg hover:bg-slate-50 flex items-center justify-between">
+        <a href="student_portal_submissions.xlsx" download class="p-2.5 rounded-xl bg-emerald-50 text-emerald-900 font-bold flex items-center justify-between border border-emerald-200">
+          <span class="flex items-center gap-2"><i class="fa-solid fa-file-excel text-emerald-600"></i> Student Ledger (Excel)</span> <i class="fa-solid fa-download text-xs text-emerald-600"></i>
+        </a>
+        <a href="contact.html" class="p-2.5 rounded-xl hover:bg-slate-50 flex items-center justify-between">
           <span>Contact Us</span> <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
         </a>
       </nav>
     </div>
-    <div class="p-5 border-t border-slate-100 bg-slate-50">
-      <a href="admissions.html" class="block w-full py-3 text-center rounded-xl font-bold text-white bg-blue-700 hover:bg-blue-800 shadow">
-        Apply for 2025-26
+    <div class="p-4 border-t border-slate-100 bg-slate-50">
+      <a href="admissions.html" class="btn-tiu-red block w-full py-3 text-center rounded-xl font-bold text-white shadow-md">
+        Apply for 2026-27 <i class="fa-solid fa-arrow-right text-xs ml-1"></i>
       </a>
-      <p class="text-center text-xs text-slate-500 mt-3">Toll Free: 1800-102-030</p>
+      <p class="text-center text-xs text-slate-500 mt-2">Toll Free: 1800-102-030</p>
     </div>
   </div>
 
@@ -173,8 +350,8 @@
             State-of-the-art multi-acre university structure in Eastern India's IT capital. Modern computing clusters, high-tech research labs, and expansive student hubs.
           </p>
           <div class="mt-8 flex flex-wrap gap-4">
-            <a href="admissions.html" class="px-7 py-3.5 rounded-xl font-bold text-slate-900 bg-amber-400 hover:bg-amber-500 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 flex items-center gap-2">
-              <span>Apply for 2025-26</span>
+            <a href="admissions.html" class="btn-tiu-red px-7 py-3.5 rounded-xl font-bold text-white shadow-lg flex items-center gap-2">
+              <span>Apply for 2026-27</span>
               <i class="fa-solid fa-arrow-right text-xs"></i>
             </a>
             <a href="campus-life.html" class="px-7 py-3.5 rounded-xl font-bold text-white border-2 border-white/60 hover:bg-white hover:text-slate-900 transition-all">
@@ -221,12 +398,12 @@
             Moments of pride, flying caps, and academic glory as graduating scholars receive degrees and gold medals in the presence of national dignitaries and industry leaders.
           </p>
           <div class="mt-8 flex flex-wrap gap-4">
-            <a href="placements.html" class="px-7 py-3.5 rounded-xl font-bold text-slate-900 bg-amber-400 hover:bg-amber-500 transition-all shadow-lg flex items-center gap-2">
+            <a href="placements.html" class="btn-tiu-red px-7 py-3.5 rounded-xl font-bold text-white shadow-lg flex items-center gap-2">
               <span>View Placement Records</span>
               <i class="fa-solid fa-arrow-right text-xs"></i>
             </a>
             <a href="admissions.html" class="px-7 py-3.5 rounded-xl font-bold text-white border-2 border-white/60 hover:bg-white hover:text-slate-900 transition-all">
-              Apply for 2025-26
+              Apply for 2026-27
             </a>
           </div>
         </div>
@@ -269,7 +446,7 @@
             Celebrating the extraordinary global footprint of Techno India alumni. Reconnecting corporate leaders, innovators, and entrepreneurs from Silicon Valley to Singapore.
           </p>
           <div class="mt-8 flex flex-wrap gap-4">
-            <a href="placements.html" class="px-7 py-3.5 rounded-xl font-bold text-slate-900 bg-amber-400 hover:bg-amber-500 transition-all shadow-lg flex items-center gap-2">
+            <a href="placements.html" class="btn-tiu-red px-7 py-3.5 rounded-xl font-bold text-white shadow-lg flex items-center gap-2">
               <span>Explore Alumni Network</span>
               <i class="fa-solid fa-arrow-right text-xs"></i>
             </a>
@@ -337,9 +514,9 @@
 
   <!-- Key Statistics Counter Section -->
   <section id="stats-section" class="relative -mt-10 z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="bg-white rounded-2xl shadow-xl border border-slate-100 p-8 grid grid-cols-2 lg:grid-cols-4 gap-8 divide-y lg:divide-y-0 lg:divide-x divide-slate-100">
+    <div class="tiu-card tiu-card-accent-red rounded-2xl shadow-xl p-8 grid grid-cols-2 lg:grid-cols-4 gap-8 divide-y lg:divide-y-0 lg:divide-x divide-slate-100">
       <div class="text-center pt-4 lg:pt-0">
-        <div class="text-3xl sm:text-4xl font-extrabold text-blue-700">
+        <div class="text-3xl sm:text-4xl font-extrabold text-[#ED2327]">
           <span class="stat-counter" data-target="100">0</span>+
         </div>
         <p class="text-sm font-semibold text-slate-600 mt-1">Accredited Programs</p>
@@ -373,7 +550,7 @@
   <section class="py-20 bg-slate-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-16">
-        <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full">Academic Excellence</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-[#ED2327] bg-red-50 border border-red-200 px-3 py-1 rounded-full">Academic Excellence</span>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3">
           Explore Our Specialized Schools
         </h2>
@@ -384,97 +561,97 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <!-- School Card 1 -->
-        <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 group">
-          <div class="w-14 h-14 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 group-hover:bg-blue-700 group-hover:text-white transition-all">
+        <div class="tiu-card tiu-card-accent-red rounded-2xl p-6 group">
+          <div class="w-14 h-14 rounded-xl bg-red-50 text-[#ED2327] flex items-center justify-center text-2xl mb-5 group-hover:scale-110 group-hover:bg-[#ED2327] group-hover:text-white transition-all">
             <i class="fa-solid fa-microchip"></i>
           </div>
-          <h3 class="text-xl font-bold text-slate-900 group-hover:text-blue-700 transition-colors">School of Engineering</h3>
+          <h3 class="text-xl font-bold text-slate-900 group-hover:text-[#ED2327] transition-colors">School of Engineering</h3>
           <p class="text-sm text-slate-500 mt-2 line-clamp-2">B.Tech & M.Tech in CSE, AI/ML, Data Science, ECE, Mechanical, and Civil Engineering.</p>
-          <a href="academics.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-blue-700 mt-4 group-hover:gap-2.5 transition-all">
+          <a href="academics.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#ED2327] mt-4 group-hover:gap-2.5 transition-all">
             <span>Explore Programs</span> <i class="fa-solid fa-arrow-right text-xs"></i>
           </a>
         </div>
 
         <!-- School Card 2 -->
-        <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 group">
-          <div class="w-14 h-14 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 group-hover:bg-amber-500 group-hover:text-white transition-all">
+        <div class="tiu-card tiu-card-accent-red rounded-2xl p-6 group">
+          <div class="w-14 h-14 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 group-hover:bg-amber-500 group-hover:text-white transition-all">
             <i class="fa-solid fa-briefcase"></i>
           </div>
-          <h3 class="text-xl font-bold text-slate-900 group-hover:text-blue-700 transition-colors">School of Management</h3>
+          <h3 class="text-xl font-bold text-slate-900 group-hover:text-[#ED2327] transition-colors">School of Management</h3>
           <p class="text-sm text-slate-500 mt-2 line-clamp-2">BBA, MBA with dual specialization in Marketing, Finance, HR, and Business Analytics.</p>
-          <a href="academics.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-blue-700 mt-4 group-hover:gap-2.5 transition-all">
+          <a href="academics.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#ED2327] mt-4 group-hover:gap-2.5 transition-all">
             <span>Explore Programs</span> <i class="fa-solid fa-arrow-right text-xs"></i>
           </a>
         </div>
 
         <!-- School Card 3 -->
-        <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 group">
-          <div class="w-14 h-14 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 group-hover:bg-purple-700 group-hover:text-white transition-all">
+        <div class="tiu-card tiu-card-accent-red rounded-2xl p-6 group">
+          <div class="w-14 h-14 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 group-hover:bg-purple-700 group-hover:text-white transition-all">
             <i class="fa-solid fa-laptop-code"></i>
           </div>
-          <h3 class="text-xl font-bold text-slate-900 group-hover:text-blue-700 transition-colors">Computer Applications</h3>
+          <h3 class="text-xl font-bold text-slate-900 group-hover:text-[#ED2327] transition-colors">Computer Applications</h3>
           <p class="text-sm text-slate-500 mt-2 line-clamp-2">BCA and MCA programs focusing on full-stack web, cloud systems, and modern app architecture.</p>
-          <a href="academics.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-blue-700 mt-4 group-hover:gap-2.5 transition-all">
+          <a href="academics.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#ED2327] mt-4 group-hover:gap-2.5 transition-all">
             <span>Explore Programs</span> <i class="fa-solid fa-arrow-right text-xs"></i>
           </a>
         </div>
 
         <!-- School Card 4 -->
-        <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 group">
-          <div class="w-14 h-14 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 group-hover:bg-emerald-600 group-hover:text-white transition-all">
+        <div class="tiu-card tiu-card-accent-red rounded-2xl p-6 group">
+          <div class="w-14 h-14 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 group-hover:bg-emerald-600 group-hover:text-white transition-all">
             <i class="fa-solid fa-capsules"></i>
           </div>
-          <h3 class="text-xl font-bold text-slate-900 group-hover:text-blue-700 transition-colors">School of Pharmacy</h3>
+          <h3 class="text-xl font-bold text-slate-900 group-hover:text-[#ED2327] transition-colors">School of Pharmacy</h3>
           <p class="text-sm text-slate-500 mt-2 line-clamp-2">PCI approved B.Pharm & M.Pharm programs with hands-on hospital and pharmaceutical training.</p>
-          <a href="academics.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-blue-700 mt-4 group-hover:gap-2.5 transition-all">
+          <a href="academics.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#ED2327] mt-4 group-hover:gap-2.5 transition-all">
             <span>Explore Programs</span> <i class="fa-solid fa-arrow-right text-xs"></i>
           </a>
         </div>
 
         <!-- School Card 5 -->
-        <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 group">
-          <div class="w-14 h-14 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 group-hover:bg-rose-600 group-hover:text-white transition-all">
+        <div class="tiu-card tiu-card-accent-red rounded-2xl p-6 group">
+          <div class="w-14 h-14 rounded-xl bg-rose-50 text-rose-700 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 group-hover:bg-rose-600 group-hover:text-white transition-all">
             <i class="fa-solid fa-scale-balanced"></i>
           </div>
-          <h3 class="text-xl font-bold text-slate-900 group-hover:text-blue-700 transition-colors">School of Law</h3>
+          <h3 class="text-xl font-bold text-slate-900 group-hover:text-[#ED2327] transition-colors">School of Law</h3>
           <p class="text-sm text-slate-500 mt-2 line-clamp-2">BCI approved 5-year integrated BA-LLB, BBA-LLB, and LLM with dedicated Moot Court training.</p>
-          <a href="academics.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-blue-700 mt-4 group-hover:gap-2.5 transition-all">
+          <a href="academics.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#ED2327] mt-4 group-hover:gap-2.5 transition-all">
             <span>Explore Programs</span> <i class="fa-solid fa-arrow-right text-xs"></i>
           </a>
         </div>
 
         <!-- School Card 6 -->
-        <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 group">
-          <div class="w-14 h-14 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 group-hover:bg-cyan-600 group-hover:text-white transition-all">
+        <div class="tiu-card tiu-card-accent-red rounded-2xl p-6 group">
+          <div class="w-14 h-14 rounded-xl bg-cyan-50 text-cyan-700 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 group-hover:bg-cyan-600 group-hover:text-white transition-all">
             <i class="fa-solid fa-atom"></i>
           </div>
-          <h3 class="text-xl font-bold text-slate-900 group-hover:text-blue-700 transition-colors">School of Science</h3>
+          <h3 class="text-xl font-bold text-slate-900 group-hover:text-[#ED2327] transition-colors">School of Science</h3>
           <p class="text-sm text-slate-500 mt-2 line-clamp-2">B.Sc & M.Sc programs in Biotechnology, Microbiology, Physics, Chemistry, and Mathematics.</p>
-          <a href="academics.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-blue-700 mt-4 group-hover:gap-2.5 transition-all">
+          <a href="academics.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#ED2327] mt-4 group-hover:gap-2.5 transition-all">
             <span>Explore Programs</span> <i class="fa-solid fa-arrow-right text-xs"></i>
           </a>
         </div>
 
         <!-- School Card 7 -->
-        <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 group">
-          <div class="w-14 h-14 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 group-hover:bg-indigo-600 group-hover:text-white transition-all">
+        <div class="tiu-card tiu-card-accent-red rounded-2xl p-6 group">
+          <div class="w-14 h-14 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 group-hover:bg-indigo-600 group-hover:text-white transition-all">
             <i class="fa-solid fa-compass-drafting"></i>
           </div>
-          <h3 class="text-xl font-bold text-slate-900 group-hover:text-blue-700 transition-colors">Architecture & Design</h3>
+          <h3 class="text-xl font-bold text-slate-900 group-hover:text-[#ED2327] transition-colors">Architecture & Design</h3>
           <p class="text-sm text-slate-500 mt-2 line-clamp-2">B.Arch (COA Approved) & Design studies focusing on sustainable urban infrastructure.</p>
-          <a href="academics.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-blue-700 mt-4 group-hover:gap-2.5 transition-all">
+          <a href="academics.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#ED2327] mt-4 group-hover:gap-2.5 transition-all">
             <span>Explore Programs</span> <i class="fa-solid fa-arrow-right text-xs"></i>
           </a>
         </div>
 
         <!-- School Card 8 -->
-        <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 group">
-          <div class="w-14 h-14 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 group-hover:bg-teal-600 group-hover:text-white transition-all">
+        <div class="tiu-card tiu-card-accent-red rounded-2xl p-6 group">
+          <div class="w-14 h-14 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 group-hover:bg-teal-600 group-hover:text-white transition-all">
             <i class="fa-solid fa-graduation-cap"></i>
           </div>
-          <h3 class="text-xl font-bold text-slate-900 group-hover:text-blue-700 transition-colors">Doctoral Studies (Ph.D.)</h3>
+          <h3 class="text-xl font-bold text-slate-900 group-hover:text-[#ED2327] transition-colors">Doctoral Studies (Ph.D.)</h3>
           <p class="text-sm text-slate-500 mt-2 line-clamp-2">Rigorous multidisciplinary research opportunities with university stipends and grants.</p>
-          <a href="research.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-blue-700 mt-4 group-hover:gap-2.5 transition-all">
+          <a href="research.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#ED2327] mt-4 group-hover:gap-2.5 transition-all">
             <span>Research Fellowships</span> <i class="fa-solid fa-arrow-right text-xs"></i>
           </a>
         </div>
@@ -487,11 +664,11 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full">Interactive Course Finder</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#ED2327] bg-red-50 border border-red-200 px-3 py-1 rounded-full">Interactive Course Finder</span>
           <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Find Your Ideal Degree Program</h2>
           <p class="text-slate-500 text-sm mt-1">Search through 100+ accredited courses across undergraduate, postgraduate, and doctoral levels.</p>
         </div>
-        <div id="programs-count" class="text-sm font-bold text-blue-700 bg-blue-50 px-4 py-2 rounded-xl border border-blue-100 self-start md:self-auto">
+        <div id="programs-count" class="text-sm font-bold text-[#ED2327] bg-red-50 px-4 py-2 rounded-xl border border-red-100 self-start md:self-auto">
           Loading programs...
         </div>
       </div>
@@ -500,7 +677,7 @@
       <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 mb-8 flex flex-col md:flex-row items-center justify-between gap-4">
         <!-- Degree Level Buttons -->
         <div class="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0">
-          <button class="filter-level-btn px-4 py-2 rounded-xl text-xs font-bold bg-blue-700 text-white shadow transition-all" data-level="all">All Programs</button>
+          <button class="filter-level-btn px-4 py-2 rounded-xl text-xs font-bold bg-[#ED2327] text-white shadow transition-all" data-level="all">All Programs</button>
           <button class="filter-level-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition-all" data-level="UG">Undergraduate (UG)</button>
           <button class="filter-level-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition-all" data-level="PG">Postgraduate (PG)</button>
           <button class="filter-level-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition-all" data-level="PhD">Doctoral (Ph.D.)</button>
@@ -574,7 +751,7 @@
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         <!-- Achiever 1 -->
-        <div class="neu-card bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-between relative overflow-hidden group">
+        <div class="tiu-card tiu-card-accent-red rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group">
           <div class="absolute top-0 right-0 bg-gradient-to-l from-amber-400 to-amber-500 text-slate-950 font-extrabold text-xs px-4 py-1.5 rounded-bl-xl shadow-md">
             ₹32.00 LPA
           </div>
@@ -582,8 +759,8 @@
             <div class="flex items-center gap-4 mb-4">
               <img src="assets/images/achievers/achiever-1.jpg" alt="Debarghya Mukherjee" class="w-16 h-16 rounded-full object-cover border-2 border-amber-400 p-0.5 shadow">
               <div>
-                <h3 class="font-extrabold text-lg text-slate-900 group-hover:text-blue-700 transition-colors">Debarghya Mukherjee</h3>
-                <p class="text-xs text-blue-700 font-bold">B.Tech CSE • Class of 2024</p>
+                <h3 class="font-extrabold text-lg text-slate-900 group-hover:text-[#ED2327] transition-colors">Debarghya Mukherjee</h3>
+                <p class="text-xs text-[#ED2327] font-bold">B.Tech CSE • Class of 2024</p>
                 <div class="flex items-center gap-1.5 text-xs text-slate-600 mt-1">
                   <i class="fa-brands fa-google text-slate-800 text-sm"></i>
                   <span class="font-semibold">Google (SDE Cloud)</span>
@@ -601,7 +778,7 @@
         </div>
 
         <!-- Achiever 2 -->
-        <div class="neu-card bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-between relative overflow-hidden group">
+        <div class="tiu-card tiu-card-accent-red rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group">
           <div class="absolute top-0 right-0 bg-gradient-to-l from-amber-400 to-amber-500 text-slate-950 font-extrabold text-xs px-4 py-1.5 rounded-bl-xl shadow-md">
             ₹28.50 LPA
           </div>
@@ -609,8 +786,8 @@
             <div class="flex items-center gap-4 mb-4">
               <img src="assets/images/achievers/achiever-2.jpg" alt="Sneha Chatterjee" class="w-16 h-16 rounded-full object-cover border-2 border-amber-400 p-0.5 shadow">
               <div>
-                <h3 class="font-extrabold text-lg text-slate-900 group-hover:text-blue-700 transition-colors">Sneha Chatterjee</h3>
-                <p class="text-xs text-blue-700 font-bold">B.Tech AI & ML • Class of 2024</p>
+                <h3 class="font-extrabold text-lg text-slate-900 group-hover:text-[#ED2327] transition-colors">Sneha Chatterjee</h3>
+                <p class="text-xs text-[#ED2327] font-bold">B.Tech AI & ML • Class of 2024</p>
                 <div class="flex items-center gap-1.5 text-xs text-slate-600 mt-1">
                   <i class="fa-brands fa-microsoft text-blue-600 text-sm"></i>
                   <span class="font-semibold">Microsoft (AI Solutions)</span>
@@ -623,12 +800,12 @@
           </div>
           <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs">
             <span class="font-bold text-slate-500"><i class="fa-solid fa-robot text-blue-600 mr-1"></i> AI & Machine Learning</span>
-            <span class="font-extrabold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md">Super Dream</span>
+            <span class="font-extrabold text-[#ED2327] bg-red-50 border border-red-200 px-2.5 py-1 rounded-md">Super Dream</span>
           </div>
         </div>
 
         <!-- Achiever 3 -->
-        <div class="neu-card bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-between relative overflow-hidden group">
+        <div class="tiu-card tiu-card-accent-red rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group">
           <div class="absolute top-0 right-0 bg-gradient-to-l from-amber-400 to-amber-500 text-slate-950 font-extrabold text-xs px-4 py-1.5 rounded-bl-xl shadow-md">
             ₹25.00 LPA
           </div>
@@ -636,8 +813,8 @@
             <div class="flex items-center gap-4 mb-4">
               <img src="assets/images/achievers/achiever-3.jpg" alt="Anirban Sengupta" class="w-16 h-16 rounded-full object-cover border-2 border-amber-400 p-0.5 shadow">
               <div>
-                <h3 class="font-extrabold text-lg text-slate-900 group-hover:text-blue-700 transition-colors">Anirban Sengupta</h3>
-                <p class="text-xs text-blue-700 font-bold">B.Tech CSE • Class of 2023</p>
+                <h3 class="font-extrabold text-lg text-slate-900 group-hover:text-[#ED2327] transition-colors">Anirban Sengupta</h3>
+                <p class="text-xs text-[#ED2327] font-bold">B.Tech CSE • Class of 2023</p>
                 <div class="flex items-center gap-1.5 text-xs text-slate-600 mt-1">
                   <i class="fa-brands fa-amazon text-amber-500 text-sm"></i>
                   <span class="font-semibold">Amazon (AWS Specialist)</span>
@@ -650,7 +827,7 @@
           </div>
           <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs">
             <span class="font-bold text-slate-500"><i class="fa-solid fa-cloud text-amber-500 mr-1"></i> Cloud Architecture</span>
-            <span class="font-extrabold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md">Super Dream</span>
+            <span class="font-extrabold text-[#ED2327] bg-red-50 border border-red-200 px-2.5 py-1 rounded-md">Super Dream</span>
           </div>
         </div>
       </div>
@@ -907,7 +1084,7 @@
         
         <!-- Portal Nav Tabs -->
         <div class="flex items-center justify-center gap-2 sm:gap-4 p-1.5 bg-slate-900/90 rounded-2xl border border-slate-700 mb-8 max-w-md mx-auto">
-          <button type="button" id="tab-results-btn" class="flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white shadow transition-all flex items-center justify-center gap-2">
+          <button type="button" id="tab-results-btn" class="flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-[#ED2327] text-white shadow transition-all flex items-center justify-center gap-2">
             <i class="fa-solid fa-award"></i>
             <span>Semester Grade Card</span>
           </button>
@@ -1036,7 +1213,7 @@
               <i class="fa-solid fa-shield-halved text-emerald-400"></i>
               <span>Official Controller of Examinations Server • Digitally Signed Grade Card</span>
             </div>
-            <button type="submit" id="results-submit-btn" class="w-full sm:w-auto px-8 py-3.5 rounded-xl font-bold text-white bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-700 hover:from-blue-500 hover:to-indigo-600 shadow-lg hover:shadow-blue-500/25 transition-all flex items-center justify-center gap-2">
+            <button type="submit" id="results-submit-btn" class="btn-tiu-red w-full sm:w-auto px-8 py-3.5 rounded-xl font-bold text-white shadow-lg transition-all flex items-center justify-center gap-2">
               <i class="fa-solid fa-file-lines"></i>
               <span>View & Verify Grade Card</span>
             </button>
@@ -1061,26 +1238,26 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#ED2327] bg-red-50 px-3 py-1 rounded-full border border-red-200">
             <i class="fa-solid fa-graduation-cap mr-1"></i> Academic Leadership & Eminent Faculty
           </span>
           <h2 class="text-3xl font-extrabold text-slate-900 mt-2">World-Class Mentors & Scholars</h2>
           <p class="text-slate-500 text-sm mt-1">Guided by eminent researchers, IEEE Fellows, and academic leaders from premier national & global institutions.</p>
         </div>
-        <a href="academics.html" class="text-sm font-bold text-blue-700 hover:text-blue-800 flex items-center gap-1.5 self-start md:self-auto">
+        <a href="academics.html" class="text-sm font-bold text-[#ED2327] hover:underline flex items-center gap-1.5 self-start md:self-auto">
           <span>View All Faculty Profiles</span> <i class="fa-solid fa-arrow-right text-xs"></i>
         </a>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         <!-- Faculty 1: Mr. Satyam Roychowdhury -->
-        <div class="neu-card bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-between group">
+        <div class="tiu-card tiu-card-accent-red rounded-2xl p-6 flex flex-col justify-between group">
           <div>
             <div class="flex items-center gap-4 mb-4">
-              <img src="assets/images/faculty/satyam-roychowdhury.jpg" alt="Mr. Satyam Roychowdhury" class="w-16 h-16 rounded-full object-cover border-2 border-blue-600 p-0.5 shadow">
+              <img src="assets/images/faculty/satyam-roychowdhury.jpg" alt="Mr. Satyam Roychowdhury" class="w-16 h-16 rounded-full object-cover border-2 border-[#ED2327] p-0.5 shadow">
               <div>
-                <h3 class="font-extrabold text-lg text-slate-900 group-hover:text-blue-700 transition-colors">Mr. Satyam Roychowdhury</h3>
-                <p class="text-xs text-blue-700 font-bold">Founder & Chancellor</p>
+                <h3 class="font-extrabold text-lg text-slate-900 group-hover:text-[#ED2327] transition-colors">Mr. Satyam Roychowdhury</h3>
+                <p class="text-xs text-[#ED2327] font-bold">Founder & Chancellor</p>
                 <p class="text-[11px] text-slate-500 font-medium">Techno India University & Group</p>
               </div>
             </div>
@@ -1090,17 +1267,17 @@
           </div>
           <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-500">
             <span>35+ Years Leadership</span>
-            <span class="text-blue-700 font-bold">Chancellor</span>
+            <span class="text-[#ED2327] font-bold">Chancellor</span>
           </div>
         </div>
 
         <!-- Faculty 2: Prof. (Dr.) Bidyut Baran Chaudhuri -->
-        <div class="neu-card bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-between group">
+        <div class="tiu-card tiu-card-accent-red rounded-2xl p-6 flex flex-col justify-between group">
           <div>
             <div class="flex items-center gap-4 mb-4">
               <img src="assets/images/faculty/prof-bb-chaudhuri.jpg" alt="Prof. (Dr.) Bidyut Baran Chaudhuri" class="w-16 h-16 rounded-full object-cover border-2 border-amber-500 p-0.5 shadow">
               <div>
-                <h3 class="font-extrabold text-lg text-slate-900 group-hover:text-blue-700 transition-colors">Prof. (Dr.) B. B. Chaudhuri</h3>
+                <h3 class="font-extrabold text-lg text-slate-900 group-hover:text-[#ED2327] transition-colors">Prof. (Dr.) B. B. Chaudhuri</h3>
                 <p class="text-xs text-amber-600 font-bold">Pro Vice-Chancellor & Senior Prof.</p>
                 <p class="text-[11px] text-slate-500 font-medium">Ph.D. (IIT Kanpur) • IEEE Fellow</p>
               </div>
@@ -1116,12 +1293,12 @@
         </div>
 
         <!-- Faculty 3: Prof. (Dr.) Saikat Maitra -->
-        <div class="neu-card bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-between group">
+        <div class="tiu-card tiu-card-accent-red rounded-2xl p-6 flex flex-col justify-between group">
           <div>
             <div class="flex items-center gap-4 mb-4">
               <img src="assets/images/faculty/prof-saikat-maitra.jpg" alt="Prof. (Dr.) Saikat Maitra" class="w-16 h-16 rounded-full object-cover border-2 border-emerald-500 p-0.5 shadow">
               <div>
-                <h3 class="font-extrabold text-lg text-slate-900 group-hover:text-blue-700 transition-colors">Prof. (Dr.) Saikat Maitra</h3>
+                <h3 class="font-extrabold text-lg text-slate-900 group-hover:text-[#ED2327] transition-colors">Prof. (Dr.) Saikat Maitra</h3>
                 <p class="text-xs text-emerald-600 font-bold">Vice-Chancellor</p>
                 <p class="text-[11px] text-slate-500 font-medium">B.Sc (Presidency) • Ph.D. (CU)</p>
               </div>
@@ -1140,16 +1317,16 @@
   </section>
 
   <!-- Admissions Fast CTA Banner -->
-  <section class="py-16 bg-gradient-to-r from-tiu-navy via-tiu-blue to-tiu-navy text-white">
+  <section class="py-16 bg-[#07162C] text-white border-y border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-8">
       <div class="max-w-2xl">
-        <span class="text-xs font-bold uppercase tracking-wider text-amber-300 bg-amber-400/20 px-3 py-1 rounded-full border border-amber-400/40">Admissions Open</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-white bg-[#ED2327] px-3 py-1 rounded-full border border-red-400/40">TNJEE 2026 Admissions Open</span>
         <h2 class="text-3xl sm:text-4xl font-extrabold mt-3">Begin Your Journey at Techno India University</h2>
         <p class="text-slate-200 text-sm sm:text-base mt-2">Take the first step toward a prosperous career. Connect with our dedicated admission counselors for eligibility, fees, and scholarship guidance.</p>
       </div>
       <div class="flex items-center gap-4 shrink-0">
-        <a href="admissions.html" class="px-8 py-4 rounded-xl font-bold text-slate-900 bg-amber-400 hover:bg-amber-500 transition-all shadow-xl hover:shadow-2xl text-base flex items-center gap-2">
-          <span>Apply Now</span>
+        <a href="admissions.html" class="btn-tiu-red px-8 py-4 rounded-xl font-bold text-white shadow-xl hover:shadow-2xl text-base flex items-center gap-2">
+          <span>Apply Online 2026</span>
           <i class="fa-solid fa-arrow-right text-xs"></i>
         </a>
       </div>
@@ -1168,11 +1345,11 @@
             Techno India University is approved by UGC, AICTE, COA, BCI, and PCI. A premier institution under the Techno India Group delivering quality education and research since inception.
           </p>
           <div class="flex items-center gap-3 text-slate-400 text-base">
-            <a href="#" class="w-9 h-9 rounded-full bg-slate-900 hover:bg-blue-600 hover:text-white flex items-center justify-center transition-all"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="#" class="w-9 h-9 rounded-full bg-slate-900 hover:bg-sky-500 hover:text-white flex items-center justify-center transition-all"><i class="fa-brands fa-twitter"></i></a>
-            <a href="#" class="w-9 h-9 rounded-full bg-slate-900 hover:bg-blue-700 hover:text-white flex items-center justify-center transition-all"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="#" class="w-9 h-9 rounded-full bg-slate-900 hover:bg-rose-600 hover:text-white flex items-center justify-center transition-all"><i class="fa-brands fa-instagram"></i></a>
-            <a href="#" class="w-9 h-9 rounded-full bg-slate-900 hover:bg-red-600 hover:text-white flex items-center justify-center transition-all"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" class="w-9 h-9 rounded-full bg-slate-900 hover:bg-[#ED2327] hover:text-white flex items-center justify-center transition-all"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="w-9 h-9 rounded-full bg-slate-900 hover:bg-[#ED2327] hover:text-white flex items-center justify-center transition-all"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" class="w-9 h-9 rounded-full bg-slate-900 hover:bg-[#ED2327] hover:text-white flex items-center justify-center transition-all"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="w-9 h-9 rounded-full bg-slate-900 hover:bg-[#ED2327] hover:text-white flex items-center justify-center transition-all"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="w-9 h-9 rounded-full bg-slate-900 hover:bg-[#ED2327] hover:text-white flex items-center justify-center transition-all"><i class="fa-brands fa-youtube"></i></a>
           </div>
         </div>
 
@@ -1182,9 +1359,9 @@
           <ul class="space-y-2.5">
             <li><a href="about.html" class="hover:text-white transition-colors">About TIU</a></li>
             <li><a href="academics.html" class="hover:text-white transition-colors">Academic Programs</a></li>
-            <li><a href="admissions.html" class="hover:text-white transition-colors">Admissions 2025</a></li>
+            <li><a href="admissions.html" class="hover:text-white transition-colors">Admissions 2026</a></li>
             <li><a href="placements.html" class="hover:text-white transition-colors">Placements & Careers</a></li>
-            <li><a href="research.html" class="hover:text-white transition-colors">Research & Patents</a></li>
+            <li><a href="research.html" class="hover:text-white transition-colors">Research & Thrust Domains</a></li>
             <li><a href="notices.html" class="hover:text-white transition-colors">Notice Board</a></li>
           </ul>
         </div>
@@ -1206,9 +1383,9 @@
         <div>
           <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Campus Contact</h4>
           <address class="not-italic space-y-2.5 text-xs text-slate-400">
-            <p><i class="fa-solid fa-location-dot text-amber-400 mr-1.5"></i> EM-4, Sector-V, Salt Lake, Kolkata, WB, India - 700091</p>
-            <p><i class="fa-solid fa-phone text-amber-400 mr-1.5"></i> 1800-102-030 (Toll Free)</p>
-            <p><i class="fa-solid fa-envelope text-amber-400 mr-1.5"></i> admissions@technoindiauniversity.ac.in</p>
+            <p><i class="fa-solid fa-location-dot text-[#ED2327] mr-1.5"></i> EM-4, Sector-V, Salt Lake, Kolkata, WB, India - 700091</p>
+            <p><i class="fa-solid fa-phone text-[#98CAEB] mr-1.5"></i> 1800-102-030 (Toll Free)</p>
+            <p><i class="fa-solid fa-envelope text-[#98CAEB] mr-1.5"></i> admissions@technoindiauniversity.ac.in</p>
             <p class="pt-2 text-rose-400 font-semibold"><i class="fa-solid fa-shield-halved mr-1.5"></i> Anti-Ragging Helpline Active</p>
           </address>
         </div>
@@ -1237,7 +1414,7 @@
           <span>Official Digital Provisional Grade Sheet</span>
         </div>
         <div class="flex items-center gap-3">
-          <button type="button" id="print-grade-card-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white transition-colors flex items-center gap-1.5 shadow-sm">
+          <button type="button" id="print-grade-card-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#ED2327] hover:bg-[#B11310] text-white transition-colors flex items-center gap-1.5 shadow-sm">
             <i class="fa-solid fa-print"></i>
             <span>Print / Save PDF</span>
           </button>

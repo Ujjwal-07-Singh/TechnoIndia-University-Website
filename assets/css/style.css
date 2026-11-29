@@ -1,38 +1,309 @@
 /* ==========================================================================
-   NEUMORPHISM & GLASSMORPHISM DESIGN SYSTEM (MODERN MORPHISM)
-   Techno India University
+   OFFICIAL TECHNO INDIA UNIVERSITY (TIU) DESIGN SYSTEM
+   Authentic Brand Identity, Corporate Colors & Modern Morphic UI
    ========================================================================== */
 
-/* Neumorphic Soft Elevated Cards */
-.neu-card,
-.bg-white.rounded-2xl,
-.bg-white.rounded-3xl,
-.bg-white.rounded-xl {
-  background: rgba(255, 255, 255, 0.88) !important;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 8px 8px 22px rgba(163, 177, 198, 0.22), -8px -8px 22px rgba(255, 255, 255, 0.95), inset 0 0 0 1px rgba(255, 255, 255, 0.6) !important;
-  border: 1px solid rgba(226, 232, 240, 0.55) !important;
+:root {
+  --tiu-red: #ED2327;
+  --tiu-red-dark: #B11310;
+  --tiu-red-light: #FDE8E8;
+  --tiu-navy: #002147;
+  --tiu-navy-dark: #07162C;
+  --tiu-navy-light: #EBF3FA;
+  --tiu-blue: #0052CC;
+  --tiu-sky: #98CAEB;
+  --tiu-amber: #F59E0B;
+  --tiu-slate: #1E293B;
+  --tiu-gray-bg: #F8FAFC;
+}
+
+/* ==========================================================================
+   NAVIGATION BARS & INTERACTIVE CONTROLS
+   ========================================================================== */
+
+/* Main Header */
+#main-header {
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 4px 20px -2px rgba(0, 33, 71, 0.08) !important;
+  border-bottom: 2px solid rgba(226, 232, 240, 0.8) !important;
+}
+
+/* Top Announcement Utility Bar */
+#top-announcement-bar {
+  background: linear-gradient(90deg, #07162C 0%, #002147 50%, #07162C 100%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Nav Item Hover & Active States */
+.tiu-nav-link {
+  position: relative;
+  color: #1E293B;
+  font-weight: 600;
+  padding: 0.5rem 0;
+  transition: all 0.2s ease-in-out;
+}
+
+.tiu-nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0%;
+  height: 2.5px;
+  background-color: var(--tiu-red);
+  border-radius: 9999px;
+  transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tiu-nav-link:hover {
+  color: var(--tiu-red);
+}
+
+.tiu-nav-link:hover::after,
+.tiu-nav-link.active::after {
+  width: 100%;
+}
+
+.tiu-nav-link.active {
+  color: var(--tiu-red);
+}
+
+/* Dropdown Menu Container */
+.tiu-dropdown {
+  position: relative;
+}
+
+.tiu-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #ffffff;
+  min-width: 240px;
+  border-radius: 1rem;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 20px 40px -8px rgba(0, 33, 71, 0.16);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 50;
+  padding: 0.75rem;
+}
+
+.tiu-dropdown:hover .tiu-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Mega Dropdown for Academics */
+.tiu-mega-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  width: 90vw;
+  max-width: 960px;
+  background: #ffffff;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 24px 48px -12px rgba(0, 33, 71, 0.18);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 50;
+  padding: 1.5rem;
+}
+
+.tiu-dropdown:hover .tiu-mega-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================================
+   BUTTONS & INTERACTIVE CONTROLS
+   ========================================================================== */
+
+/* Primary TIU Red Button */
+.btn-tiu-red,
+.btn-primary {
+  background: linear-gradient(135deg, #ED2327 0%, #D32F2F 100%) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  border-radius: 0.75rem !important;
+  box-shadow: 0 6px 18px rgba(237, 35, 39, 0.35) !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.btn-tiu-red:hover,
+.btn-primary:hover {
+  background: linear-gradient(135deg, #D32F2F 0%, #B11310 100%) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 24px rgba(237, 35, 39, 0.45) !important;
+}
+
+/* Secondary TIU Navy Button */
+.btn-tiu-navy {
+  background: linear-gradient(135deg, #002147 0%, #07162C 100%) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  border-radius: 0.75rem !important;
+  box-shadow: 0 6px 18px rgba(0, 33, 71, 0.25) !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.btn-tiu-navy:hover {
+  background: #001733 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 24px rgba(0, 33, 71, 0.35) !important;
+}
+
+/* Gold Button */
+.btn-gold {
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%) !important;
+  color: #07162C !important;
+  font-weight: 800 !important;
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35) !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 24px rgba(245, 158, 11, 0.5) !important;
+}
+
+/* Floating "Apply Now" Button (Left Bottom Area) */
+#apply-now-floating-btn {
+  background: linear-gradient(135deg, #ED2327 0%, #D32F2F 50%, #C2185B 100%) !important;
+  color: #ffffff !important;
+  border: 2px solid rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 12px 32px rgba(237, 35, 39, 0.45), 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+#apply-now-floating-btn:hover {
+  background: linear-gradient(135deg, #D32F2F 0%, #B11310 100%) !important;
+  transform: translateY(-3px) scale(1.05) !important;
+  box-shadow: 0 16px 40px rgba(237, 35, 39, 0.6) !important;
+}
+
+/* Floating WhatsApp & Helpline Controls */
+#whatsapp-badge-btn {
+  box-shadow: 0 10px 28px rgba(37, 211, 102, 0.45) !important;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.neu-card:hover,
-.bg-white.rounded-2xl:not(#helpline-modal):not(#whatsapp-popup):hover,
-.bg-white.rounded-3xl:hover {
-  transform: translateY(-4px);
-  box-shadow: 12px 12px 28px rgba(163, 177, 198, 0.32), -12px -12px 28px rgba(255, 255, 255, 1), inset 0 0 0 1px rgba(255, 255, 255, 0.8) !important;
+#whatsapp-badge-btn:hover {
+  transform: translateY(-2px) scale(1.08);
 }
 
-/* Neumorphic Inset (Pressed / Sunken Form Inputs & Search Bars) */
-.neu-inset,
+#helpline-badge-btn {
+  background: linear-gradient(135deg, #002147 0%, #0052CC 100%) !important;
+  box-shadow: 0 10px 28px rgba(0, 33, 71, 0.4) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#helpline-badge-btn:hover {
+  transform: translateY(-2px) scale(1.08);
+}
+
+/* ==========================================================================
+   CONTENT & MEDIA CONTAINERS (TIU CARDS)
+   ========================================================================== */
+
+/* High-Impact Content & Media Cards */
+.tiu-card,
+.bg-white.rounded-2xl,
+.bg-white.rounded-3xl,
+.bg-white.rounded-xl {
+  background: #ffffff !important;
+  border: 1px solid #E2E8F0 !important;
+  box-shadow: 0 4px 16px -2px rgba(0, 33, 71, 0.06), 0 2px 6px -1px rgba(0, 0, 0, 0.04) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.tiu-card:hover,
+.bg-white.rounded-2xl:not(#helpline-modal):not(#whatsapp-popup):hover,
+.bg-white.rounded-3xl:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 16px 36px -6px rgba(0, 33, 71, 0.14), 0 6px 16px -2px rgba(0, 0, 0, 0.06) !important;
+  border-color: #CBD5E1 !important;
+}
+
+/* Red Accent Top Border for Featured University Cards */
+.tiu-card-accent-red {
+  position: relative;
+  overflow: hidden;
+}
+
+.tiu-card-accent-red::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #ED2327 0%, #F59E0B 100%);
+}
+
+/* Media Image Zoom Containers */
+.tiu-media-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.tiu-media-frame img {
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tiu-media-frame:hover img {
+  transform: scale(1.06);
+}
+
+/* ==========================================================================
+   BADGES & PILLS
+   ========================================================================== */
+
+.tiu-badge-red {
+  background: #FEE2E2 !important;
+  color: #B91C1C !important;
+  border: 1px solid #FCA5A5 !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.tiu-badge-navy {
+  background: #EBF3FA !important;
+  color: #002147 !important;
+  border: 1px solid #BFDBFE !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.tiu-badge-gold {
+  background: #FEF3C7 !important;
+  color: #92400E !important;
+  border: 1px solid #FCD34D !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Form Inputs */
 input[type="text"],
 input[type="email"],
 input[type="tel"],
 select,
 textarea {
-  background: #f8fafc !important;
-  box-shadow: inset 3px 3px 6px rgba(163, 177, 198, 0.25), inset -3px -3px 6px rgba(255, 255, 255, 0.9) !important;
-  border: 1px solid rgba(203, 213, 225, 0.6) !important;
+  background: #ffffff !important;
+  border: 1.5px solid #CBD5E1 !important;
   transition: all 0.2s ease;
 }
 
@@ -41,109 +312,18 @@ input[type="email"]:focus,
 input[type="tel"]:focus,
 select:focus,
 textarea:focus {
-  background: #ffffff !important;
-  box-shadow: inset 2px 2px 5px rgba(0, 82, 204, 0.15), 0 0 0 3px rgba(0, 82, 204, 0.2) !important;
-  border-color: #0052cc !important;
+  border-color: #ED2327 !important;
+  box-shadow: 0 0 0 3px rgba(237, 35, 39, 0.15) !important;
+  outline: none !important;
 }
 
-/* Neumorphic Filter Buttons & Pills */
-.neu-btn,
-.filter-level-btn,
-.notice-cat-btn {
-  box-shadow: 5px 5px 12px rgba(163, 177, 198, 0.26), -5px -5px 12px rgba(255, 255, 255, 0.95);
-  transition: all 0.2s ease;
-}
-
-.neu-btn:active,
-.filter-level-btn:active,
-.notice-cat-btn:active {
-  box-shadow: inset 3px 3px 6px rgba(163, 177, 198, 0.3), inset -3px -3px 6px rgba(255, 255, 255, 0.9);
-  transform: translateY(1px);
-}
-
-.filter-level-btn.bg-blue-700,
-.notice-cat-btn.bg-blue-700 {
-  background: linear-gradient(135deg, #0052cc 0%, #0a2540 100%) !important;
-  box-shadow: 5px 5px 14px rgba(0, 82, 204, 0.35), -3px -3px 8px rgba(255, 255, 255, 0.6) !important;
-}
-
-/* Glassmorphism Header */
-#main-header {
-  background: rgba(255, 255, 255, 0.85) !important;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 8px 32px 0 rgba(10, 37, 64, 0.06), 0 1px 0 0 rgba(255, 255, 255, 0.8) !important;
-  border-bottom: 1px solid rgba(226, 232, 240, 0.5) !important;
-}
-
-/* Stats Counter Box Neumorphism */
-#stats-section > div {
-  background: rgba(255, 255, 255, 0.9) !important;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  box-shadow: 12px 12px 30px rgba(163, 177, 198, 0.28), -12px -12px 30px rgba(255, 255, 255, 1), inset 0 0 0 1px rgba(255, 255, 255, 0.7) !important;
-  border: 1px solid rgba(255, 255, 255, 0.8) !important;
-}
-
-/* Buttons Morphic Elevation */
-.btn-primary,
-a[href*="admissions.html"].bg-blue-700,
-button[type="submit"].bg-blue-700 {
-  box-shadow: 5px 5px 14px rgba(0, 82, 204, 0.3), -3px -3px 10px rgba(255, 255, 255, 0.7) !important;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.btn-primary:hover,
-a[href*="admissions.html"].bg-blue-700:hover,
-button[type="submit"].bg-blue-700:hover {
-  box-shadow: 7px 7px 18px rgba(0, 82, 204, 0.4), -5px -5px 14px rgba(255, 255, 255, 0.9) !important;
-  transform: translateY(-2px);
-}
-
-.btn-gold,
-a[href*="admissions.html"].bg-amber-400 {
-  box-shadow: 5px 5px 14px rgba(245, 158, 11, 0.35), -3px -3px 10px rgba(255, 255, 255, 0.8) !important;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.btn-gold:hover,
-a[href*="admissions.html"].bg-amber-400:hover {
-  box-shadow: 7px 7px 18px rgba(245, 158, 11, 0.45), -5px -5px 14px rgba(255, 255, 255, 1) !important;
-  transform: translateY(-2px);
-}
-
-/* Hero Slide Pop-up Card Effect */
+/* Hero Pop-up Card */
 .hero-popup-card {
+  background: rgba(7, 22, 44, 0.85) !important;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.25) !important;
-}
-
-/* WhatsApp Morphism */
-#whatsapp-badge-btn {
-  box-shadow: 6px 6px 18px rgba(37, 211, 102, 0.35), -4px -4px 14px rgba(255, 255, 255, 0.85) !important;
-}
-
-#whatsapp-popup {
-  box-shadow: 16px 16px 40px rgba(10, 37, 64, 0.16), -10px -10px 30px rgba(255, 255, 255, 0.9) !important;
-}
-
-/* Phone Helpline Morphism */
-#helpline-badge-btn {
-  box-shadow: 6px 6px 18px rgba(0, 82, 204, 0.35), -4px -4px 14px rgba(255, 255, 255, 0.85) !important;
-}
-
-#helpline-modal {
-  box-shadow: 16px 16px 40px rgba(10, 37, 64, 0.16), -10px -10px 30px rgba(255, 255, 255, 0.9) !important;
-}
-
-/* Floating Apply Now Button Morphism */
-#apply-now-floating-btn {
-  box-shadow: 6px 6px 20px rgba(245, 158, 11, 0.45), -4px -4px 14px rgba(255, 255, 255, 0.9) !important;
-}
-
-#apply-now-floating-btn:hover {
-  box-shadow: 8px 8px 24px rgba(245, 158, 11, 0.6), -5px -5px 16px rgba(255, 255, 255, 1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.6) !important;
 }
 
 /* Marquee Animation */
