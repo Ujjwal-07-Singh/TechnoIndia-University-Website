@@ -100,6 +100,7 @@ function initAdmissionForm() {
     const emailInput = document.getElementById('inquiry-email');
     const phoneInput = document.getElementById('inquiry-phone');
     const courseInput = document.getElementById('inquiry-course');
+    const scholarshipInput = document.getElementById('inquiry-scholarship');
     const cityInput = document.getElementById('inquiry-city');
 
     clearErrors(form);
@@ -140,8 +141,11 @@ function initAdmissionForm() {
         email: emailInput.value.trim(),
         phone: cleanPhone,
         program: courseInput ? courseInput.options[courseInput.selectedIndex].text : '',
+        scholarship: scholarshipInput && scholarshipInput.value ? scholarshipInput.value : 'General Admission',
         city: cityInput ? cityInput.value.trim() : '',
-        message: 'Applicant requested admissions counseling and program curriculum details.',
+        message: scholarshipInput && scholarshipInput.value
+          ? `Applicant requested counseling for ${courseInput ? courseInput.options[courseInput.selectedIndex].text : 'selected program'}. Scholarship Track: ${scholarshipInput.value}.`
+          : 'Applicant requested admissions counseling and program curriculum details.',
         timestamp: new Date().toISOString()
       };
 
