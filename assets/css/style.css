@@ -176,39 +176,49 @@
   box-shadow: 0 10px 24px rgba(245, 158, 11, 0.5) !important;
 }
 
-/* Floating "Apply Now" Button (Left Bottom Area) */
+/* Floating "Apply Now" Button (Left Bottom Area) - Rock Solid & Non-Flickering */
 #apply-now-floating-btn {
-  background: linear-gradient(135deg, #ED2327 0%, #D32F2F 50%, #C2185B 100%) !important;
+  background: linear-gradient(135deg, #ED2327 0%, #D32F2F 50%, #B11310 100%) !important;
   color: #ffffff !important;
   border: 2px solid rgba(255, 255, 255, 0.95) !important;
-  box-shadow: 0 12px 32px rgba(237, 35, 39, 0.45), 0 4px 12px rgba(0, 0, 0, 0.15) !important;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  box-shadow: 0 10px 28px rgba(237, 35, 39, 0.45) !important;
+  transform: translateZ(0) !important;
+  backface-visibility: hidden !important;
+  will-change: transform, box-shadow;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
 }
 
 #apply-now-floating-btn:hover {
-  background: linear-gradient(135deg, #D32F2F 0%, #B11310 100%) !important;
-  transform: translateY(-3px) scale(1.05) !important;
-  box-shadow: 0 16px 40px rgba(237, 35, 39, 0.6) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 14px 36px rgba(237, 35, 39, 0.6) !important;
 }
 
-/* Floating WhatsApp & Helpline Controls */
+/* Floating WhatsApp & Helpline Controls - Rock Solid & Non-Flickering */
 #whatsapp-badge-btn {
   box-shadow: 0 10px 28px rgba(37, 211, 102, 0.45) !important;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateZ(0) !important;
+  backface-visibility: hidden !important;
+  will-change: transform, box-shadow;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
 }
 
 #whatsapp-badge-btn:hover {
-  transform: translateY(-2px) scale(1.08);
+  transform: translateY(-2px) !important;
+  box-shadow: 0 14px 34px rgba(37, 211, 102, 0.6) !important;
 }
 
 #helpline-badge-btn {
   background: linear-gradient(135deg, #002147 0%, #0052CC 100%) !important;
-  box-shadow: 0 10px 28px rgba(0, 33, 71, 0.4) !important;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 10px 28px rgba(0, 33, 71, 0.45) !important;
+  transform: translateZ(0) !important;
+  backface-visibility: hidden !important;
+  will-change: transform, box-shadow;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
 }
 
 #helpline-badge-btn:hover {
-  transform: translateY(-2px) scale(1.08);
+  transform: translateY(-2px) !important;
+  box-shadow: 0 14px 34px rgba(0, 82, 204, 0.6) !important;
 }
 
 /* ==========================================================================

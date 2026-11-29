@@ -179,12 +179,12 @@ function initWhatsAppWidget() {
       </span>
 
       <!-- Badge Notification Counter -->
-      <span id="whatsapp-badge-count" class="absolute -top-1 -right-1 w-5 h-5 bg-rose-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow animate-bounce">
+      <span id="whatsapp-badge-count" class="absolute -top-1 -right-1 w-5 h-5 bg-rose-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow">
         1
       </span>
 
       <!-- Button -->
-      <button id="whatsapp-badge-btn" class="w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white shadow-2xl flex items-center justify-center text-3xl transition-all duration-300 transform hover:scale-110 active:scale-95 focus:outline-none focus:ring-4 focus:ring-emerald-300" aria-label="Open WhatsApp admission chat">
+      <button id="whatsapp-badge-btn" class="w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white shadow-2xl flex items-center justify-center text-3xl transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-4 focus:ring-emerald-300" aria-label="Open WhatsApp admission chat">
         <i class="fa-brands fa-whatsapp"></i>
       </button>
     </div>
@@ -236,13 +236,6 @@ function initWhatsAppWidget() {
     inputMsg.value = '';
     closePopup();
   });
-
-  // Automatically trigger pop-up window after 5 seconds
-  setTimeout(() => {
-    if (popup.classList.contains('hidden') && !sessionStorage.getItem('tiu_whatsapp_dismissed')) {
-      openPopup();
-    }
-  }, 5000);
 }
 
 // Floating "Apply Now" Action Badge in Left Bottom Area
@@ -259,24 +252,21 @@ function initApplyNowWidget() {
       </span>
 
       <!-- Floating Action Button -->
-      <a href="admissions.html" id="apply-now-floating-btn" class="flex items-center gap-2.5 px-4 sm:px-5 py-3 rounded-full bg-gradient-to-r from-[#ED2327] via-[#D32F2F] to-[#B11310] text-white font-extrabold shadow-2xl hover:shadow-red-500/50 hover:scale-105 active:scale-95 transition-all duration-300 border-2 border-white" aria-label="Apply Now for 2026 Admissions">
+      <a href="admissions.html" id="apply-now-floating-btn" class="flex items-center gap-2.5 px-4 sm:px-5 py-3 rounded-full bg-gradient-to-r from-[#ED2327] via-[#D32F2F] to-[#B11310] text-white font-extrabold shadow-2xl hover:shadow-red-500/50 hover:-translate-y-0.5 active:translate-y-0 transition-transform duration-200 border-2 border-white" aria-label="Apply Now for 2026 Admissions">
         
-        <!-- Pulsing Ring -->
-        <span class="absolute inset-0 rounded-full bg-[#ED2327] opacity-40 animate-ping pointer-events-none"></span>
-
         <!-- Graduation Cap Icon -->
-        <span class="w-8 h-8 rounded-full bg-white text-[#ED2327] flex items-center justify-center text-sm shadow-md shrink-0 group-hover:rotate-12 transition-transform">
+        <span class="w-8 h-8 rounded-full bg-white text-[#ED2327] flex items-center justify-center text-sm shadow-md shrink-0">
           <i class="fa-solid fa-graduation-cap"></i>
         </span>
 
         <!-- Button Label -->
         <span class="text-xs sm:text-sm font-black tracking-wide uppercase pr-1 text-white flex items-center gap-1.5 whitespace-nowrap">
           Apply Now
-          <i class="fa-solid fa-arrow-right text-[11px] group-hover:translate-x-1 transition-transform"></i>
+          <i class="fa-solid fa-arrow-right text-[11px]"></i>
         </span>
 
         <!-- Admissions Notification Pill -->
-        <span class="absolute -top-2 -right-1 px-2 py-0.5 bg-amber-400 text-slate-900 text-[9px] font-black rounded-full shadow border border-white uppercase tracking-wider animate-bounce">
+        <span class="absolute -top-2 -right-1 px-2 py-0.5 bg-amber-400 text-slate-900 text-[9px] font-black rounded-full shadow border border-white uppercase tracking-wider">
           2026 Open
         </span>
       </a>
@@ -388,11 +378,9 @@ function initCallWidget() {
         📞 University Helplines
       </span>
 
-      <!-- Floating Button -->
-      <button id="helpline-badge-btn" class="w-14 h-14 rounded-full bg-blue-700 hover:bg-blue-800 text-white shadow-2xl flex items-center justify-center text-2xl transition-all duration-300 transform hover:scale-110 active:scale-95 focus:outline-none focus:ring-4 focus:ring-blue-300 relative" aria-label="Open University Helpline modal">
+      <!-- Floating Button (Stable, Non-Flickering) -->
+      <button id="helpline-badge-btn" class="w-14 h-14 rounded-full bg-blue-700 hover:bg-blue-800 text-white shadow-2xl flex items-center justify-center text-2xl transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-4 focus:ring-blue-300 relative" aria-label="Open University Helpline modal">
         <i class="fa-solid fa-phone"></i>
-        <!-- Pulsing Ring -->
-        <span class="absolute inset-0 rounded-full bg-blue-500 opacity-25 animate-ping pointer-events-none"></span>
       </button>
     </div>
   `;

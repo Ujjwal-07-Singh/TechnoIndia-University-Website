@@ -330,86 +330,70 @@
     </div>
   </div>
 
-  <!-- Hero Section with Real Photo Slideshow & Pop-up Effect -->
-  <section class="relative bg-tiu-navy text-white min-h-[580px] md:min-h-[660px] flex items-center overflow-hidden">
+  <!-- Hero Section with Real Photo Slideshow & Pop-up Effect (Broadened Canvas) -->
+  <section class="relative bg-tiu-navy text-white min-h-[720px] md:min-h-[780px] lg:min-h-[840px] flex flex-col justify-between overflow-hidden">
     
     <!-- Slide 1: University Building Structure -->
     <div class="hero-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-100 z-10 flex items-center">
-      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-tiu-navy/85 to-transparent z-10"></div>
+      <div class="absolute inset-0 bg-gradient-to-l from-slate-950/95 via-slate-950/80 to-transparent z-10"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-slate-950/40 z-10"></div>
       <img src="assets/images/hero/tiu-campus-building.jpg" alt="Techno India University Main Campus Building" class="hero-bg-img absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-out transform scale-105">
-      <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full flex items-center justify-between gap-10">
-        <div class="max-w-2xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/40 mb-4">
-            <i class="fa-solid fa-building-columns"></i> University Campus Structure • Salt Lake, Sector V
-          </div>
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
-            Iconic Campus Tower, <br>
-            <span class="text-amber-400">Salt Lake City, Kolkata</span>
-          </h1>
-          <p class="mt-4 text-base sm:text-lg text-slate-200 leading-relaxed">
-            State-of-the-art multi-acre university structure in Eastern India's IT capital. Modern computing clusters, high-tech research labs, and expansive student hubs.
-          </p>
-          <div class="mt-8 flex flex-wrap gap-4">
-            <a href="admissions.html" class="btn-tiu-red px-7 py-3.5 rounded-xl font-bold text-white shadow-lg flex items-center gap-2">
-              <span>Apply for 2026-27</span>
-              <i class="fa-solid fa-arrow-right text-xs"></i>
-            </a>
-            <a href="campus-life.html" class="px-7 py-3.5 rounded-xl font-bold text-white border-2 border-white/60 hover:bg-white hover:text-slate-900 transition-all">
-              Explore Campus Life
-            </a>
-          </div>
-        </div>
-
-        <!-- Floating Pop-up Card (Slide 1) -->
-        <div class="hidden lg:flex flex-col gap-3 p-5 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl text-white max-w-sm hero-popup-card transform transition-all duration-700 ease-out scale-100 opacity-100">
+      <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-28 w-full flex flex-col lg:flex-row items-center justify-between gap-10">
+        
+        <!-- Left Side: Campus Photo Preview Pill / Card -->
+        <div class="hidden lg:flex flex-col gap-3 p-5 rounded-2xl bg-slate-900/70 backdrop-blur-xl border border-white/20 shadow-2xl text-white max-w-xs hero-popup-card transform transition-all duration-700 ease-out scale-100 opacity-100">
           <div class="flex items-center gap-3">
             <span class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-400 border border-amber-400/40 flex items-center justify-center text-lg">
               <i class="fa-solid fa-landmark"></i>
             </span>
             <div>
-              <p class="text-xs uppercase font-bold text-amber-300 tracking-wider">Campus Architecture</p>
-              <h4 class="text-sm font-bold">EM-4, Sector V, Salt Lake</h4>
+              <p class="text-xs uppercase font-bold text-amber-300 tracking-wider">Campus Structure</p>
+              <h4 class="text-sm font-bold">EM-4, Salt Lake Sector V</h4>
             </div>
           </div>
-          <p class="text-xs text-slate-200 leading-relaxed">
-            The landmark multi-story glass-facade complex of Techno India University hosting 10+ accredited schools and research centers.
+          <p class="text-xs text-slate-300 leading-relaxed">
+            The landmark multi-story glass-facade tower of Techno India University hosting 10+ accredited schools and research centers.
           </p>
           <button class="hero-photo-preview-btn inline-flex items-center gap-2 text-xs font-bold text-amber-400 hover:text-amber-300 pt-1 transition-colors" data-photo="assets/images/hero/tiu-campus-building.jpg" data-title="Techno India University - Sector V Campus Structure" data-desc="The main university building structure in Salt Lake City, Sector V, Kolkata.">
-            <i class="fa-solid fa-expand"></i> <span>Click to View Full Photo</span>
+            <i class="fa-solid fa-expand"></i> <span>View Full Campus Photo</span>
           </button>
         </div>
+
+        <!-- Right Side: Sliding Text Aligned from Left to Right Side with Quote -->
+        <div class="max-w-3xl lg:text-right flex flex-col lg:items-end ml-auto">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/40 mb-3 shadow-sm">
+            <i class="fa-solid fa-building-columns"></i> University Campus Structure • Salt Lake, Sector V
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white lg:text-right">
+            Iconic Campus Tower, <br>
+            <span class="text-amber-400">Salt Lake City, Kolkata</span>
+          </h1>
+          
+          <!-- Inspiring Quote About The Picture -->
+          <div class="mt-4 p-4 rounded-xl bg-slate-900/75 backdrop-blur-md border border-white/15 text-amber-200 text-sm sm:text-base italic font-serif leading-relaxed lg:text-right border-r-4 border-r-amber-400 max-w-2xl shadow-xl">
+            <p class="text-[11px] uppercase font-sans font-bold text-amber-400 not-italic tracking-wider mb-1">
+              <i class="fa-solid fa-quote-right mr-1"></i> Inspiring Thought
+            </p>
+            "Architecture is the learned game, correct and magnificent, of forms assembled in the light — shaping brilliant minds that engineer tomorrow."
+          </div>
+
+          <p class="mt-3 text-sm sm:text-base text-slate-200 leading-relaxed lg:text-right max-w-2xl">
+            State-of-the-art multi-acre university structure in Eastern India's IT capital. Modern computing clusters, high-tech research labs, and expansive student hubs.
+          </p>
+        </div>
+
       </div>
     </div>
 
     <!-- Slide 2: Graduation Night & Annual Convocation -->
     <div class="hero-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0 z-0 flex items-center">
-      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-tiu-navy/85 to-transparent z-10"></div>
+      <div class="absolute inset-0 bg-gradient-to-l from-slate-950/95 via-slate-950/80 to-transparent z-10"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-slate-950/40 z-10"></div>
       <img src="assets/images/hero/tiu-graduation-night.jpg" alt="Techno India University Convocation & Graduation Ceremony" class="hero-bg-img absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-out transform scale-100">
-      <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full flex items-center justify-between gap-10">
-        <div class="max-w-2xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-500/20 text-blue-300 border border-blue-400/40 mb-4">
-            <i class="fa-solid fa-graduation-cap"></i> Annual Convocation & Graduation Night
-          </div>
-          <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
-            Grand Graduation Night, <br>
-            <span class="text-amber-400">Celebrating 2,500+ Degrees</span>
-          </h2>
-          <p class="mt-4 text-base sm:text-lg text-slate-200 leading-relaxed">
-            Moments of pride, flying caps, and academic glory as graduating scholars receive degrees and gold medals in the presence of national dignitaries and industry leaders.
-          </p>
-          <div class="mt-8 flex flex-wrap gap-4">
-            <a href="placements.html" class="btn-tiu-red px-7 py-3.5 rounded-xl font-bold text-white shadow-lg flex items-center gap-2">
-              <span>View Placement Records</span>
-              <i class="fa-solid fa-arrow-right text-xs"></i>
-            </a>
-            <a href="admissions.html" class="px-7 py-3.5 rounded-xl font-bold text-white border-2 border-white/60 hover:bg-white hover:text-slate-900 transition-all">
-              Apply for 2026-27
-            </a>
-          </div>
-        </div>
-
-        <!-- Floating Pop-up Card (Slide 2) -->
-        <div class="hidden lg:flex flex-col gap-3 p-5 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl text-white max-w-sm hero-popup-card transform transition-all duration-700 ease-out translate-y-6 opacity-0 scale-90">
+      <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-28 w-full flex flex-col lg:flex-row items-center justify-between gap-10">
+        
+        <!-- Left Side: Convocation Photo Preview Pill / Card -->
+        <div class="hidden lg:flex flex-col gap-3 p-5 rounded-2xl bg-slate-900/70 backdrop-blur-xl border border-white/20 shadow-2xl text-white max-w-xs hero-popup-card transform transition-all duration-700 ease-out translate-y-6 opacity-0 scale-90">
           <div class="flex items-center gap-3">
             <span class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-300 border border-blue-400/40 flex items-center justify-center text-lg">
               <i class="fa-solid fa-award"></i>
@@ -419,45 +403,49 @@
               <h4 class="text-sm font-bold">Graduation Ceremony</h4>
             </div>
           </div>
-          <p class="text-xs text-slate-200 leading-relaxed">
+          <p class="text-xs text-slate-300 leading-relaxed">
             Over 2,500 graduating scholars conferred degrees and gold medals with prominent guest speakers and dignitaries.
           </p>
           <button class="hero-photo-preview-btn inline-flex items-center gap-2 text-xs font-bold text-amber-400 hover:text-amber-300 pt-1 transition-colors" data-photo="assets/images/hero/tiu-graduation-night.jpg" data-title="Techno India University - Annual Convocation Gala" data-desc="Official graduation night ceremony celebration with degrees conferred, dignitaries, and students tossing caps.">
-            <i class="fa-solid fa-expand"></i> <span>Click to View Full Photo</span>
+            <i class="fa-solid fa-expand"></i> <span>View Full Convocation Photo</span>
           </button>
         </div>
+
+        <!-- Right Side: Sliding Text Aligned from Left to Right Side with Quote -->
+        <div class="max-w-3xl lg:text-right flex flex-col lg:items-end ml-auto">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-500/20 text-blue-300 border border-blue-400/40 mb-3 shadow-sm">
+            <i class="fa-solid fa-graduation-cap"></i> Annual Convocation & Graduation Night
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white lg:text-right">
+            Grand Graduation Night, <br>
+            <span class="text-amber-400">Celebrating 2,500+ Degrees</span>
+          </h2>
+          
+          <!-- Inspiring Quote About The Picture -->
+          <div class="mt-4 p-4 rounded-xl bg-slate-900/75 backdrop-blur-md border border-white/15 text-amber-200 text-sm sm:text-base italic font-serif leading-relaxed lg:text-right border-r-4 border-r-blue-400 max-w-2xl shadow-xl">
+            <p class="text-[11px] uppercase font-sans font-bold text-blue-400 not-italic tracking-wider mb-1">
+              <i class="fa-solid fa-quote-right mr-1"></i> Inspiring Thought
+            </p>
+            "Graduation is not the end of a journey, but the grand ignition of destiny — with flying caps marking minds unbound to lead the nations."
+          </div>
+
+          <p class="mt-3 text-sm sm:text-base text-slate-200 leading-relaxed lg:text-right max-w-2xl">
+            Moments of pride, flying caps, and academic glory as graduating scholars receive degrees and Chancellor's gold medals in the presence of national dignitaries and industry leaders.
+          </p>
+        </div>
+
       </div>
     </div>
 
     <!-- Slide 3: Alumni Meet & Global Network -->
     <div class="hero-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0 z-0 flex items-center">
-      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-tiu-navy/85 to-transparent z-10"></div>
+      <div class="absolute inset-0 bg-gradient-to-l from-slate-950/95 via-slate-950/80 to-transparent z-10"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-slate-950/40 z-10"></div>
       <img src="assets/images/hero/tiu-alumni-meet.png" alt="Techno India University Grand Alumni Meet" class="hero-bg-img absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-out transform scale-100">
-      <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full flex items-center justify-between gap-10">
-        <div class="max-w-2xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 mb-4">
-            <i class="fa-solid fa-handshake"></i> Grand Alumni Reunion & Global Chapters
-          </div>
-          <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
-            Global Alumni Meet, <br>
-            <span class="text-amber-400">50,000+ Alumni Worldwide</span>
-          </h2>
-          <p class="mt-4 text-base sm:text-lg text-slate-200 leading-relaxed">
-            Celebrating the extraordinary global footprint of Techno India alumni. Reconnecting corporate leaders, innovators, and entrepreneurs from Silicon Valley to Singapore.
-          </p>
-          <div class="mt-8 flex flex-wrap gap-4">
-            <a href="placements.html" class="btn-tiu-red px-7 py-3.5 rounded-xl font-bold text-white shadow-lg flex items-center gap-2">
-              <span>Explore Alumni Network</span>
-              <i class="fa-solid fa-arrow-right text-xs"></i>
-            </a>
-            <a href="about.html" class="px-7 py-3.5 rounded-xl font-bold text-white border-2 border-white/60 hover:bg-white hover:text-slate-900 transition-all">
-              About University
-            </a>
-          </div>
-        </div>
-
-        <!-- Floating Pop-up Card (Slide 3) -->
-        <div class="hidden lg:flex flex-col gap-3 p-5 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl text-white max-w-sm hero-popup-card transform transition-all duration-700 ease-out translate-y-6 opacity-0 scale-90">
+      <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-28 w-full flex flex-col lg:flex-row items-center justify-between gap-10">
+        
+        <!-- Left Side: Alumni Photo Preview Pill / Card -->
+        <div class="hidden lg:flex flex-col gap-3 p-5 rounded-2xl bg-slate-900/70 backdrop-blur-xl border border-white/20 shadow-2xl text-white max-w-xs hero-popup-card transform transition-all duration-700 ease-out translate-y-6 opacity-0 scale-90">
           <div class="flex items-center gap-3">
             <span class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 flex items-center justify-center text-lg">
               <i class="fa-solid fa-users"></i>
@@ -467,33 +455,154 @@
               <h4 class="text-sm font-bold">Leadership Reunion</h4>
             </div>
           </div>
-          <p class="text-xs text-slate-200 leading-relaxed">
+          <p class="text-xs text-slate-300 leading-relaxed">
             Chancellor Satyam Roychowdhury with distinguished TIU alumni celebrating global leadership chapters across 40+ countries.
           </p>
           <button class="hero-photo-preview-btn inline-flex items-center gap-2 text-xs font-bold text-amber-400 hover:text-amber-300 pt-1 transition-colors" data-photo="assets/images/hero/tiu-alumni-meet.png" data-title="Techno India University - Grand Alumni Meet" data-desc="Official reunion of Techno India University alumni and university leadership celebrating global milestones.">
-            <i class="fa-solid fa-expand"></i> <span>Click to View Full Photo</span>
+            <i class="fa-solid fa-expand"></i> <span>View Full Alumni Photo</span>
           </button>
         </div>
+
+        <!-- Right Side: Sliding Text Aligned from Left to Right Side with Quote -->
+        <div class="max-w-3xl lg:text-right flex flex-col lg:items-end ml-auto">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 mb-3 shadow-sm">
+            <i class="fa-solid fa-handshake"></i> Grand Alumni Reunion & Global Chapters
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white lg:text-right">
+            Global Alumni Meet, <br>
+            <span class="text-amber-400">50,000+ Alumni Worldwide</span>
+          </h2>
+          
+          <!-- Inspiring Quote About The Picture -->
+          <div class="mt-4 p-4 rounded-xl bg-slate-900/75 backdrop-blur-md border border-white/15 text-amber-200 text-sm sm:text-base italic font-serif leading-relaxed lg:text-right border-r-4 border-r-emerald-400 max-w-2xl shadow-xl">
+            <p class="text-[11px] uppercase font-sans font-bold text-emerald-400 not-italic tracking-wider mb-1">
+              <i class="fa-solid fa-quote-right mr-1"></i> Inspiring Thought
+            </p>
+            "A university's true stature is mirrored in its alumni — spanning continents, transforming industries, and illuminating the world with innovation."
+          </div>
+
+          <p class="mt-3 text-sm sm:text-base text-slate-200 leading-relaxed lg:text-right max-w-2xl">
+            Celebrating the extraordinary global footprint of Techno India alumni. Reconnecting corporate leaders, innovators, and entrepreneurs from Silicon Valley to Singapore.
+          </p>
+        </div>
+
       </div>
     </div>
 
-    <!-- Slider Navigation Buttons & Dots -->
-    <div class="absolute bottom-8 right-8 z-30 flex items-center gap-3">
-      <button id="hero-prev" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/30 backdrop-blur text-white flex items-center justify-center transition-all" aria-label="Previous slide">
+    <!-- Slide 4: Advanced Research Centers & Autonomous Innovation -->
+    <div class="hero-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0 z-0 flex items-center">
+      <div class="absolute inset-0 bg-gradient-to-l from-slate-950/95 via-slate-950/80 to-transparent z-10"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-slate-950/40 z-10"></div>
+      <img src="assets/images/research/tiu-drone-robotics-lab.jpg" alt="Techno India University Autonomous Drone and Robotics Bay" class="hero-bg-img absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-out transform scale-100">
+      <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-28 w-full flex flex-col lg:flex-row items-center justify-between gap-10">
+        
+        <!-- Left Side: Research Lab Photo Preview Pill / Card -->
+        <div class="hidden lg:flex flex-col gap-3 p-5 rounded-2xl bg-slate-900/70 backdrop-blur-xl border border-white/20 shadow-2xl text-white max-w-xs hero-popup-card transform transition-all duration-700 ease-out translate-y-6 opacity-0 scale-90">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-400/40 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-robot"></i>
+            </span>
+            <div>
+              <p class="text-xs uppercase font-bold text-rose-300 tracking-wider">Research Center</p>
+              <h4 class="text-sm font-bold">MeitY NIDAR Drone Bay</h4>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Autonomous UAV prototyping, AI flight controllers, and multi-sensor navigation testbeds operating on campus.
+          </p>
+          <button class="hero-photo-preview-btn inline-flex items-center gap-2 text-xs font-bold text-amber-400 hover:text-amber-300 pt-1 transition-colors" data-photo="assets/images/research/tiu-drone-robotics-lab.jpg" data-title="Techno India University - Autonomous Drone & Robotics Bay" data-desc="Real research lab floor at Techno India University featuring autonomous UAV prototyping, electronics benches, and telemetry analysis.">
+            <i class="fa-solid fa-expand"></i> <span>View Full Research Photo</span>
+          </button>
+        </div>
+
+        <!-- Right Side: Sliding Text Aligned from Left to Right Side with Quote -->
+        <div class="max-w-3xl lg:text-right flex flex-col lg:items-end ml-auto">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-400/40 mb-3 shadow-sm">
+            <i class="fa-solid fa-flask-vial"></i> Centers of Excellence & Sponsored Research
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white lg:text-right">
+            Pioneering Research Centers, <br>
+            <span class="text-amber-400">Autonomous Robotics & Satellite Tech</span>
+          </h2>
+          
+          <!-- Inspiring Quote About The Picture -->
+          <div class="mt-4 p-4 rounded-xl bg-slate-900/75 backdrop-blur-md border border-white/15 text-amber-200 text-sm sm:text-base italic font-serif leading-relaxed lg:text-right border-r-4 border-r-rose-400 max-w-2xl shadow-xl">
+            <p class="text-[11px] uppercase font-sans font-bold text-rose-400 not-italic tracking-wider mb-1">
+              <i class="fa-solid fa-quote-right mr-1"></i> Inspiring Thought
+            </p>
+            "Research is seeing what everybody else has seen, and thinking what nobody else has thought — translating curiosity into national breakthroughs."
+          </div>
+
+          <p class="mt-3 text-sm sm:text-base text-slate-200 leading-relaxed lg:text-right max-w-2xl">
+            MeitY NIDAR Drone Prototyping Bay, ISRO Satellite Earth Receiving Station, and Central Instrumentation Facilities engineering real-world solutions.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Slider Navigation Buttons & Dots (Positioned cleanly above bottom dock) -->
+    <div class="absolute bottom-28 right-8 z-30 hidden sm:flex items-center gap-3">
+      <button id="hero-prev" class="w-10 h-10 rounded-full bg-slate-900/60 hover:bg-slate-900/90 border border-white/20 backdrop-blur text-white flex items-center justify-center transition-all" aria-label="Previous slide">
         <i class="fa-solid fa-chevron-left text-sm"></i>
       </button>
-      <button id="hero-next" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/30 backdrop-blur text-white flex items-center justify-center transition-all" aria-label="Next slide">
+      <button id="hero-next" class="w-10 h-10 rounded-full bg-slate-900/60 hover:bg-slate-900/90 border border-white/20 backdrop-blur text-white flex items-center justify-center transition-all" aria-label="Next slide">
         <i class="fa-solid fa-chevron-right text-sm"></i>
       </button>
     </div>
-    <div id="hero-dots" class="absolute bottom-8 left-8 z-30 flex items-center gap-2"></div>
+    <div id="hero-dots" class="absolute bottom-28 left-8 z-30 flex items-center gap-2"></div>
+
+    <!-- Broadened Home Page Action Buttons Dock (At the Bottom, Permanent & Non-Flickering) -->
+    <div class="relative z-30 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-auto pb-6">
+      <div class="p-3 sm:p-4 rounded-2xl bg-slate-900/85 backdrop-blur-xl border border-white/20 shadow-2xl">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          
+          <!-- Home Button 1: Apply Now -->
+          <a href="admissions.html" class="p-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-gradient-to-r from-[#ED2327] to-[#B11310] hover:brightness-110 shadow-md flex items-center justify-center gap-2 transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 text-center">
+            <i class="fa-solid fa-paper-plane text-xs"></i>
+            <span>Apply Online</span>
+          </a>
+
+          <!-- Home Button 2: Academics -->
+          <a href="academics.html" class="p-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-slate-800/90 hover:bg-slate-700 border border-slate-700 shadow flex items-center justify-center gap-2 transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 text-center">
+            <i class="fa-solid fa-graduation-cap text-amber-400 text-xs"></i>
+            <span>Academics</span>
+          </a>
+
+          <!-- Home Button 3: Placements -->
+          <a href="placements.html" class="p-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-slate-800/90 hover:bg-slate-700 border border-slate-700 shadow flex items-center justify-center gap-2 transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 text-center">
+            <i class="fa-solid fa-briefcase text-emerald-400 text-xs"></i>
+            <span>Placements</span>
+          </a>
+
+          <!-- Home Button 4: Research Centres -->
+          <a href="research.html" class="p-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-slate-800/90 hover:bg-slate-700 border border-slate-700 shadow flex items-center justify-center gap-2 transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 text-center">
+            <i class="fa-solid fa-flask-vial text-blue-400 text-xs"></i>
+            <span>Research Centres</span>
+          </a>
+
+          <!-- Home Button 5: Campus Life -->
+          <a href="campus-life.html" class="p-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-slate-800/90 hover:bg-slate-700 border border-slate-700 shadow flex items-center justify-center gap-2 transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 text-center">
+            <i class="fa-solid fa-building text-purple-400 text-xs"></i>
+            <span>Campus Life</span>
+          </a>
+
+          <!-- Home Button 6: Phone Calling Function -->
+          <a href="tel:1800102030" class="p-3 rounded-xl font-bold text-xs sm:text-sm text-slate-950 bg-amber-400 hover:bg-amber-300 shadow flex items-center justify-center gap-2 transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 text-center">
+            <i class="fa-solid fa-phone text-xs"></i>
+            <span>1800-102-030</span>
+          </a>
+
+        </div>
+      </div>
+    </div>
 
     <!-- Lightbox Pop-up Modal for Real Hero Photos -->
     <div id="hero-photo-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md hidden opacity-0 transition-opacity duration-300">
       <div class="modal-content-box bg-slate-900 border border-slate-700/80 rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl transform scale-95 opacity-0 transition-all duration-300 flex flex-col">
         <div class="p-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
           <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
             <h3 id="hero-modal-title" class="text-sm sm:text-base font-bold text-white"></h3>
           </div>
           <button id="hero-modal-close" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors" aria-label="Close photo preview">
@@ -656,6 +765,260 @@
           </a>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ==================== RESEARCH CENTRES & INNOVATION LABORATORIES SHOWCASE ==================== -->
+  <section class="py-20 bg-[#07162C] text-white border-y border-white/10" id="research-centres-showcase">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 pb-6 border-b border-white/10">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#ED2327]/20 text-[#ED2327] border border-[#ED2327]/30 uppercase tracking-wider mb-3">
+            <i class="fa-solid fa-flask-vial"></i> On-Site Research Centers & Infrastructure
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Advanced Research Centers & Laboratories
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300 mt-2 max-w-2xl leading-relaxed">
+            Photographic documentation of active research facilities, precision analytical instruments, satellite receiving stations, and incubation hubs operating at the Salt Lake campus.
+          </p>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="research.html" class="btn-tiu-red px-6 py-3 rounded-xl font-bold text-white shadow-lg text-xs sm:text-sm flex items-center gap-2 self-start md:self-auto">
+            <span>Explore All Research Domains</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- 6 Real Research Centre Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Lab 1: Drone & Autonomous Robotics -->
+        <div class="bg-slate-800/80 rounded-2xl overflow-hidden border border-slate-700 hover:border-[#ED2327]/60 transition-all shadow-lg hover:shadow-2xl flex flex-col justify-between group">
+          <div>
+            <div class="relative h-56 overflow-hidden">
+              <img src="assets/images/research/tiu-drone-robotics-lab.jpg" alt="TIU Drone Research & Robotics Lab" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-blue-600 text-white shadow">
+                <i class="fa-solid fa-robot mr-1"></i> MeitY NIDAR Drone Bay
+              </span>
+              <button class="hero-photo-preview-btn absolute bottom-3 right-3 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900/80 hover:bg-[#ED2327] text-white shadow flex items-center gap-1.5 transition-colors"
+                      data-photo="assets/images/research/tiu-drone-robotics-lab.jpg"
+                      data-title="Center for AI & Robotics - Drone Prototyping Bay"
+                      data-desc="Real laboratory floor at Techno India University equipped with NVIDIA RTX supercomputing clusters, ROS-powered cobots, and high-altitude quadcopter test rigs under MeitY NIDAR.">
+                <i class="fa-solid fa-magnifying-glass-plus"></i> View Real Photo
+              </button>
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-bold text-white group-hover:text-[#ED2327] transition-colors">
+                Center for AI & Robotics
+              </h3>
+              <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                Equipped with NVIDIA RTX supercomputing clusters, ROS-powered cobots, aerial UAV rigs, and depth sensors for advanced computer vision and robotic reinforcement learning.
+              </p>
+              <div class="mt-4 pt-3 border-t border-slate-700/60 flex items-center justify-between text-xs text-slate-400">
+                <span><i class="fa-solid fa-building-columns text-[#ED2327] mr-1"></i> MeitY NIDAR</span>
+                <span class="font-mono text-slate-300">Salt Lake Campus</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-0">
+            <a href="research.html#coe-facilities" class="w-full py-2 px-3 bg-slate-700/60 hover:bg-[#ED2327] text-slate-200 hover:text-white text-xs font-semibold rounded-xl transition-colors flex items-center justify-center gap-2 text-center">
+              <span>View Technical Facilities</span>
+              <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Lab 2: ISRO Satellite Station -->
+        <div class="bg-slate-800/80 rounded-2xl overflow-hidden border border-slate-700 hover:border-[#ED2327]/60 transition-all shadow-lg hover:shadow-2xl flex flex-col justify-between group">
+          <div>
+            <div class="relative h-56 overflow-hidden">
+              <img src="assets/images/research/tiu-isro-satellite-lab.jpg" alt="TIU Satellite Telemetry Lab" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-amber-600 text-white shadow">
+                <i class="fa-solid fa-satellite-dish mr-1"></i> ISRO Telemetry Station
+              </span>
+              <button class="hero-photo-preview-btn absolute bottom-3 right-3 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900/80 hover:bg-[#ED2327] text-white shadow flex items-center gap-1.5 transition-colors"
+                      data-photo="assets/images/research/tiu-isro-satellite-lab.jpg"
+                      data-title="ISRO Satellite Telemetry & Earth Receiving Station"
+                      data-desc="Real laboratory floor at Techno India University with automated parabolic satellite tracking antenna feed, microwave RF spectrum analyzers, and multi-band space telemetry processing.">
+                <i class="fa-solid fa-magnifying-glass-plus"></i> View Real Photo
+              </button>
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-bold text-white group-hover:text-[#ED2327] transition-colors">
+                IoT & Satellite Communications Lab
+              </h3>
+              <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                Industrial SCADA telemetry, automated satellite parabolic receivers, solar-wind microgrid testbeds, and RF telemetry with ISRO collaborative programs.
+              </p>
+              <div class="mt-4 pt-3 border-t border-slate-700/60 flex items-center justify-between text-xs text-slate-400">
+                <span><i class="fa-solid fa-building-columns text-[#ED2327] mr-1"></i> ISRO Ahmedabad</span>
+                <span class="font-mono text-slate-300">Salt Lake Campus</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-0">
+            <a href="research.html#coe-facilities" class="w-full py-2 px-3 bg-slate-700/60 hover:bg-[#ED2327] text-slate-200 hover:text-white text-xs font-semibold rounded-xl transition-colors flex items-center justify-center gap-2 text-center">
+              <span>View Technical Facilities</span>
+              <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Lab 3: CIF Analytical Suite -->
+        <div class="bg-slate-800/80 rounded-2xl overflow-hidden border border-slate-700 hover:border-[#ED2327]/60 transition-all shadow-lg hover:shadow-2xl flex flex-col justify-between group">
+          <div>
+            <div class="relative h-56 overflow-hidden">
+              <img src="assets/images/research/tiu-cif-analytical-lab.jpg" alt="Central Instrumentation Facility" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-purple-600 text-white shadow">
+                <i class="fa-solid fa-flask-vial mr-1"></i> Central Instrumentation (CIF)
+              </span>
+              <button class="hero-photo-preview-btn absolute bottom-3 right-3 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900/80 hover:bg-[#ED2327] text-white shadow flex items-center gap-1.5 transition-colors"
+                      data-photo="assets/images/research/tiu-cif-analytical-lab.jpg"
+                      data-title="Central Instrumentation Facility (CIF) - Advanced Spectroscopy"
+                      data-desc="Real laboratory floor at Techno India University housing Fourier Transform Infrared (FTIR) spectrometers, Gas Chromatography Mass Spectrometry (GC-MS), and elemental characterization testbeds.">
+                <i class="fa-solid fa-magnifying-glass-plus"></i> View Real Photo
+              </button>
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-bold text-white group-hover:text-[#ED2327] transition-colors">
+                Central Instrumentation Facility (CIF)
+              </h3>
+              <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                Houses sophisticated analytical spectrophotometers, FTIR spectrometers, gas chromatography instruments, and material testing rigs accessible to all university researchers.
+              </p>
+              <div class="mt-4 pt-3 border-t border-slate-700/60 flex items-center justify-between text-xs text-slate-400">
+                <span><i class="fa-solid fa-building-columns text-[#ED2327] mr-1"></i> DST-FIST & TIU</span>
+                <span class="font-mono text-slate-300">Salt Lake Campus</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-0">
+            <a href="research.html#coe-facilities" class="w-full py-2 px-3 bg-slate-700/60 hover:bg-[#ED2327] text-slate-200 hover:text-white text-xs font-semibold rounded-xl transition-colors flex items-center justify-center gap-2 text-center">
+              <span>View Technical Facilities</span>
+              <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Lab 4: Genomics & Drug Discovery -->
+        <div class="bg-slate-800/80 rounded-2xl overflow-hidden border border-slate-700 hover:border-[#ED2327]/60 transition-all shadow-lg hover:shadow-2xl flex flex-col justify-between group">
+          <div>
+            <div class="relative h-56 overflow-hidden">
+              <img src="assets/images/research/tiu-genomics-biotech-lab.jpg" alt="Genomics & Drug Discovery Lab" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-emerald-600 text-white shadow">
+                <i class="fa-solid fa-dna mr-1"></i> DST-SERB Core Cleanroom
+              </span>
+              <button class="hero-photo-preview-btn absolute bottom-3 right-3 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900/80 hover:bg-[#ED2327] text-white shadow flex items-center gap-1.5 transition-colors"
+                      data-photo="assets/images/research/tiu-genomics-biotech-lab.jpg"
+                      data-title="Genomics & Drug Discovery Lab - Cleanroom Suite"
+                      data-desc="Real laboratory floor at Techno India University dedicated to molecular pipetting hoods, real-time qPCR thermal cyclers, high-speed microcentrifuges, and biosafety class II clean benches.">
+                <i class="fa-solid fa-magnifying-glass-plus"></i> View Real Photo
+              </button>
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-bold text-white group-hover:text-[#ED2327] transition-colors">
+                Genomics & Drug Discovery Lab
+              </h3>
+              <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                Pioneering molecular bioinformatics, real-time PCR, high-performance liquid chromatography (HPLC/FPLC), pharmaceutical formulations, and target molecule docking.
+              </p>
+              <div class="mt-4 pt-3 border-t border-slate-700/60 flex items-center justify-between text-xs text-slate-400">
+                <span><i class="fa-solid fa-building-columns text-[#ED2327] mr-1"></i> DST-SERB Grant</span>
+                <span class="font-mono text-slate-300">Salt Lake Campus</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-0">
+            <a href="research.html#coe-facilities" class="w-full py-2 px-3 bg-slate-700/60 hover:bg-[#ED2327] text-slate-200 hover:text-white text-xs font-semibold rounded-xl transition-colors flex items-center justify-center gap-2 text-center">
+              <span>View Technical Facilities</span>
+              <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Lab 5: Cadence VLSI & Semiconductor -->
+        <div class="bg-slate-800/80 rounded-2xl overflow-hidden border border-slate-700 hover:border-[#ED2327]/60 transition-all shadow-lg hover:shadow-2xl flex flex-col justify-between group">
+          <div>
+            <div class="relative h-56 overflow-hidden">
+              <img src="assets/images/research/tiu-vlsi-semiconductor-lab.jpg" alt="Cadence VLSI Lab" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-rose-600 text-white shadow">
+                <i class="fa-solid fa-microchip mr-1"></i> Cadence Silicon Testbeds
+              </span>
+              <button class="hero-photo-preview-btn absolute bottom-3 right-3 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900/80 hover:bg-[#ED2327] text-white shadow flex items-center gap-1.5 transition-colors"
+                      data-photo="assets/images/research/tiu-vlsi-semiconductor-lab.jpg"
+                      data-title="Cadence VLSI & Semiconductor Lab - Silicon Verification Rigs"
+                      data-desc="Real laboratory floor at Techno India University featuring Cadence Virtuoso, Innovus layout suites, Xilinx UltraScale FPGA testbeds, oscilloscopes, and logic analyzer benches for ASIC tape-outs.">
+                <i class="fa-solid fa-magnifying-glass-plus"></i> View Real Photo
+              </button>
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-bold text-white group-hover:text-[#ED2327] transition-colors">
+                Cadence VLSI & Semiconductor Lab
+              </h3>
+              <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                State-of-the-art silicon chip simulation, physical design synthesis, ASIC front-end/back-end verification, and deep-submicron layout verification suites.
+              </p>
+              <div class="mt-4 pt-3 border-t border-slate-700/60 flex items-center justify-between text-xs text-slate-400">
+                <span><i class="fa-solid fa-building-columns text-[#ED2327] mr-1"></i> Cadence University</span>
+                <span class="font-mono text-slate-300">Salt Lake Campus</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-0">
+            <a href="research.html#coe-facilities" class="w-full py-2 px-3 bg-slate-700/60 hover:bg-[#ED2327] text-slate-200 hover:text-white text-xs font-semibold rounded-xl transition-colors flex items-center justify-center gap-2 text-center">
+              <span>View Technical Facilities</span>
+              <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Lab 6: Cyber Forensics & DRDO AI -->
+        <div class="bg-slate-800/80 rounded-2xl overflow-hidden border border-slate-700 hover:border-[#ED2327]/60 transition-all shadow-lg hover:shadow-2xl flex flex-col justify-between group">
+          <div>
+            <div class="relative h-56 overflow-hidden">
+              <img src="assets/images/research/tiu-drdo-ai-surveillance-lab.jpg" alt="DRDO Defense Tech Lab" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-teal-600 text-white shadow">
+                <i class="fa-solid fa-shield-halved mr-1"></i> DRDO DYSL-CT Defense Tech
+              </span>
+              <button class="hero-photo-preview-btn absolute bottom-3 right-3 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900/80 hover:bg-[#ED2327] text-white shadow flex items-center gap-1.5 transition-colors"
+                      data-photo="assets/images/research/tiu-drdo-ai-surveillance-lab.jpg"
+                      data-title="Cyber Forensics & DRDO AI Lab - Defense Tech Hub"
+                      data-desc="Real laboratory floor at Techno India University developing cognitive AI computer vision, thermal bounding detection arrays, isolated sandbox threat simulations, and multi-sensor defense telemetry.">
+                <i class="fa-solid fa-magnifying-glass-plus"></i> View Real Photo
+              </button>
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-bold text-white group-hover:text-[#ED2327] transition-colors">
+                Cyber Forensics & Sandbox Hub
+              </h3>
+              <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                Simulated threat simulation range, live packet inspection frameworks, cryptographic protocol testbeds, and reverse engineering sandbox environments.
+              </p>
+              <div class="mt-4 pt-3 border-t border-slate-700/60 flex items-center justify-between text-xs text-slate-400">
+                <span><i class="fa-solid fa-building-columns text-[#ED2327] mr-1"></i> DRDO DYSL-CT</span>
+                <span class="font-mono text-slate-300">Salt Lake Campus</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-0">
+            <a href="research.html#coe-facilities" class="w-full py-2 px-3 bg-slate-700/60 hover:bg-[#ED2327] text-slate-200 hover:text-white text-xs font-semibold rounded-xl transition-colors flex items-center justify-center gap-2 text-center">
+              <span>View Technical Facilities</span>
+              <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
     </div>
   </section>
 
