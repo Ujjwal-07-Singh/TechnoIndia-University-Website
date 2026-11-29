@@ -21,36 +21,56 @@ async function persistStudentSubmission(payload) {
   }
 
   // 2. Transmit to server to append directly to student_portal_submissions.csv and student_portal_submissions.xlsx
-  try {
-    const response = await fetch('/api/submit-portal', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    if (response.status === 403) {
-      const data = await response.json().catch(() => ({}));
-      return { closed: true, message: data.message || 'Admissions are currently closed for new submissions.' };
-    }
-    if (response.ok) {
-      const data = await response.json();
-      console.log('Submission recorded in device Excel file & live ledger:', data);
-    }
-  } catch (err) {
-    // If running in offline / static file mode, entry remains safely preserved in localStorage
-    console.info('Server sync offline; saved in local browser storage:', err);
-  }
+  // Supports http://localhost:8000, 127.0.0.1, file:// protocol, and external origins
+  const targetEndpoints = [
+    '/api/submit-portal',
+    'http://localhost:8000/api/submit-portal',
+    'http://127.0.0.1:8000/api/submit-portal'
+  ];
 
-  // 3. Client-side direct beacon to Google Sheets / Slides Webhook (if configured)
-  try {
-    const googleWebhook = localStorage.getItem('tiu_google_webhook_url');
-    if (googleWebhook && googleWebhook.startsWith('http')) {
-      fetch(googleWebhook, {
+  let serverRecorded = false;
+  for (const endpoint of targetEndpoints) {
+    if (serverRecorded) break;
+    try {
+      const response = await fetch(endpoint, {
         method: 'POST',
-        mode: 'no-cors',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
-      }).catch(err => console.warn('Google Webhook client beacon note:', err));
+      });
+      if (response.status === 403) {
+        const data = await response.json().catch(() => ({}));
+        return { closed: true, message: data.message || 'Admissions are currently closed for new submissions.' };
+      }
+      if (response.ok) {
+        const data = await response.json();
+        console.log('Submission recorded in device Excel file & live ledger:', data);
+        serverRecorded = true;
+      }
+    } catch (err) {
+      // Try next endpoint fallback
     }
+  }
+
+  // 3. Client-side direct beacon to Google Webhook (guaranteed delivery to ujjwal316198@gmail.com)
+  try {
+    const defaultWebhook = 'https://formsubmit.co/ajax/ujjwal316198@gmail.com';
+    const googleWebhook = localStorage.getItem('tiu_google_webhook_url') || defaultWebhook;
+    
+    const webhookBody = {
+      ...payload,
+      _subject: `🎓 [TIU Live Lead] ${payload.name || 'Candidate'} — ${payload.program || 'Inquiry'}`,
+      _template: 'table',
+      _captcha: 'false'
+    };
+
+    fetch(googleWebhook, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify(webhookBody)
+    }).catch(err => console.warn('Google Webhook client beacon note:', err));
   } catch (e) {
     // Non-blocking
   }

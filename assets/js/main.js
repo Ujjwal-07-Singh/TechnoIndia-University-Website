@@ -448,22 +448,37 @@ function initCallWidget() {
     callbackPhone.classList.remove('border-rose-500');
 
     // Transmit callback request to Excel recording backend
-    try {
-      fetch('/api/submit-portal', {
+    const callbackPayload = {
+      type: 'Helpline Callback Request',
+      refId: 'TIU-CALL-' + Math.floor(100000 + Math.random() * 900000),
+      phone: phone,
+      name: 'Prospective Candidate',
+      message: 'Requested urgent phone callback from admissions counselor.',
+      timestamp: new Date().toISOString()
+    };
+
+    const endpoints = ['/api/submit-portal', 'http://localhost:8000/api/submit-portal'];
+    endpoints.forEach(ep => {
+      fetch(ep, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(callbackPayload)
+      }).catch(() => {});
+    });
+
+    // Also dispatch to Google Webhook
+    try {
+      fetch('https://formsubmit.co/ajax/ujjwal316198@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
-          type: 'Helpline Callback Request',
-          refId: 'TIU-CALL-' + Math.floor(100000 + Math.random() * 900000),
-          phone: phone,
-          name: 'Prospective Candidate',
-          message: 'Requested urgent phone callback from admissions counselor.',
-          timestamp: new Date().toISOString()
+          ...callbackPayload,
+          _subject: `📞 [TIU Helpline Callback] Candidate: ${phone}`,
+          _template: 'table',
+          _captcha: 'false'
         })
-      });
-    } catch {
-      // Offline fallback
-    }
+      }).catch(() => {});
+    } catch {}
 
     callbackMsg.classList.remove('hidden');
     callbackPhone.value = '';
