@@ -278,13 +278,26 @@ def forward_to_google_webhook(payload):
 
     def _send():
         try:
+            clean_payload = dict(payload)
+            headers = {"Content-Type": "application/json"}
+            if "formsubmit.co" in webhook_url:
+                clean_payload["_subject"] = f"🎓 [TIU New Lead] {payload.get('name', 'Student')} — {payload.get('program', 'Inquiry')}"
+                clean_payload["_template"] = "table"
+                clean_payload["_captcha"] = "false"
+                headers.update({
+                    "Accept": "application/json",
+                    "Origin": "http://localhost:8000",
+                    "Referer": "http://localhost:8000/",
+                    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)"
+                })
+
             req = urllib.request.Request(
                 webhook_url,
-                data=json.dumps(payload).encode("utf-8"),
-                headers={"Content-Type": "application/json"}
+                data=json.dumps(clean_payload).encode("utf-8"),
+                headers=headers
             )
-            with urllib.request.urlopen(req, timeout=10) as resp:
-                print(f"[GOOGLE SYNC] Dispatched lead to Google Webhook ({cfg.get('google_id')}): status {resp.status}")
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                print(f"[GOOGLE SYNC] Dispatched lead to Webhook ({cfg.get('google_id')}): status {resp.status}")
         except Exception as e:
             print(f"[GOOGLE SYNC NOTE] {e}")
 
