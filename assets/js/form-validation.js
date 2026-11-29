@@ -20,19 +20,11 @@ async function persistStudentSubmission(payload) {
     console.warn('LocalStorage error:', err);
   }
 
-  // 2. Transmit to server to append directly to student_portal_submissions.csv and student_portal_submissions.xlsx
-  // Supports http://localhost:8000, 127.0.0.1, file:// protocol, and external origins
-  const targetEndpoints = [
-    '/api/submit-portal',
-    'http://localhost:8000/api/submit-portal',
-    'http://127.0.0.1:8000/api/submit-portal'
-  ];
-
-  let serverRecorded = false;
-  for (const endpoint of targetEndpoints) {
-    if (serverRecorded) break;
+  // 2. Transmit to server if running in local environment
+  const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  if (isLocal) {
     try {
-      const response = await fetch(endpoint, {
+      const response = await fetch('/api/submit-portal', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -44,14 +36,14 @@ async function persistStudentSubmission(payload) {
       if (response.ok) {
         const data = await response.json();
         console.log('Submission recorded in device Excel file & live ledger:', data);
-        serverRecorded = true;
       }
     } catch (err) {
-      // Try next endpoint fallback
+      console.info('Local server offline; proceeding with cloud webhook:', err);
     }
   }
 
-  // 3. Client-side direct beacon to Google Webhook (guaranteed delivery to ujjwal316198@gmail.com)
+  // 3. Guaranteed 24/7 Cloud Delivery: Sends real-time notification to ujjwal316198@gmail.com
+  // Works from ANY public website, phone, tablet, or external computer without needing localhost
   try {
     const defaultWebhook = 'https://formsubmit.co/ajax/ujjwal316198@gmail.com';
     const googleWebhook = localStorage.getItem('tiu_google_webhook_url') || defaultWebhook;
@@ -63,16 +55,17 @@ async function persistStudentSubmission(payload) {
       _captcha: 'false'
     };
 
-    fetch(googleWebhook, {
+    await fetch(googleWebhook, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json'
       },
       body: JSON.stringify(webhookBody)
-    }).catch(err => console.warn('Google Webhook client beacon note:', err));
+    });
+    console.log('Public cloud webhook dispatched to ujjwal316198@gmail.com');
   } catch (e) {
-    // Non-blocking
+    console.warn('Cloud webhook note:', e);
   }
 }
 
