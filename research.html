@@ -122,60 +122,538 @@
   <!-- Banner -->
   <section class="bg-gradient-to-r from-slate-900 via-tiu-navy to-slate-900 text-white py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <span class="text-xs font-bold uppercase tracking-wider text-amber-400 bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/20">Discovery & Impact</span>
+      <span class="text-xs font-bold uppercase tracking-wider text-amber-400 bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/20">Discovery, Patents & Impact</span>
       <h1 class="text-3xl sm:text-5xl font-extrabold mt-3">Research & Innovation</h1>
-      <p class="text-slate-300 text-base max-w-2xl mt-3">Fostering high-impact scientific inquiry, patentable technologies, and multidisciplinary doctoral research supported by central research grants.</p>
+      <p class="text-slate-300 text-base max-w-3xl mt-3">
+        Fostering breakthrough scientific inquiry, funded government projects (ISRO, DST-SERB), registered international journals, and doctoral research excellence across multidisciplinary schools.
+      </p>
+
+      <!-- Key Research Metrics Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10 pt-8 border-t border-white/10 text-center sm:text-left">
+        <div>
+          <span class="block text-2xl sm:text-3xl font-extrabold text-amber-400">₹12.5+ Cr</span>
+          <span class="text-xs text-slate-300 uppercase tracking-wider mt-0.5 block">Active Extramural Grants</span>
+        </div>
+        <div>
+          <span class="block text-2xl sm:text-3xl font-extrabold text-white">1,800+</span>
+          <span class="text-xs text-slate-300 uppercase tracking-wider mt-0.5 block">Peer-Reviewed Papers</span>
+        </div>
+        <div>
+          <span class="block text-2xl sm:text-3xl font-extrabold text-amber-400">45+</span>
+          <span class="text-xs text-slate-300 uppercase tracking-wider mt-0.5 block">Filed & Published Patents</span>
+        </div>
+        <div>
+          <span class="block text-2xl sm:text-3xl font-extrabold text-white">2 Journals</span>
+          <span class="text-xs text-slate-300 uppercase tracking-wider mt-0.5 block">In-House TTIC & TTHS</span>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Centers of Excellence -->
-  <section class="py-16 bg-white">
+  <!-- Research Fields & Ecosystem Interactive Tabs Section -->
+  <section class="py-14 bg-slate-50 min-h-[680px]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full">Specialized Facilities</span>
-        <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Centers of Excellence</h2>
-        <p class="text-slate-600 text-sm mt-2">Dedicated research hubs equipped with supercomputing facilities, specialized hardware, and collaborative research labs.</p>
+      
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-100/60 px-3 py-1 rounded-full border border-blue-200">
+          Academic Research Directory
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3">Explore Research at Techno India University</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2">
+          Discover our specialized thrust areas, national grant projects, in-house journals, patents, and Ph.D. fellowship opportunities.
+        </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
-          <div class="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center text-xl mb-4">
-            <i class="fa-solid fa-robot"></i>
-          </div>
-          <h3 class="text-xl font-bold text-slate-900">Center for AI & Robotics</h3>
-          <p class="text-sm text-slate-600 mt-2">Research in deep reinforcement learning, autonomous UAVs, computer vision, and cognitive robotic assistants.</p>
-        </div>
+      <!-- Tab Navigation Buttons Bar -->
+      <div class="flex items-center justify-start lg:justify-center gap-2 overflow-x-auto pb-4 mb-8 no-scrollbar scroll-smooth" id="research-tabs-nav" role="tablist">
+        <button class="research-tab-btn active px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 flex items-center gap-2 bg-blue-700 text-white shadow-md cursor-pointer" data-target="thrust-domains" role="tab" aria-selected="true">
+          <i class="fa-solid fa-microscope text-xs"></i>
+          <span>Thrust Domains</span>
+        </button>
 
-        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
-          <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xl mb-4">
-            <i class="fa-solid fa-dna"></i>
-          </div>
-          <h3 class="text-xl font-bold text-slate-900">Genomics & Drug Discovery Lab</h3>
-          <p class="text-sm text-slate-600 mt-2">Pioneering molecular bioinformatics, pharmacological formulation, and therapeutic drug modeling.</p>
-        </div>
+        <button class="research-tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 flex items-center gap-2 bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer shadow-sm" data-target="funded-projects" role="tab" aria-selected="false">
+          <i class="fa-solid fa-hand-holding-dollar text-xs"></i>
+          <span>Funded Projects (ISRO & DST)</span>
+        </button>
 
-        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
-          <div class="w-12 h-12 rounded-xl bg-amber-500 text-white flex items-center justify-center text-xl mb-4">
-            <i class="fa-solid fa-network-wired"></i>
-          </div>
-          <h3 class="text-xl font-bold text-slate-900">IoT & Smart Grid Innovation</h3>
-          <p class="text-sm text-slate-600 mt-2">Prototyping sensor networks, industrial automation protocols, and energy-efficient renewable smart grids.</p>
-        </div>
+        <button class="research-tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 flex items-center gap-2 bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer shadow-sm" data-target="coe-facilities" role="tab" aria-selected="false">
+          <i class="fa-solid fa-server text-xs"></i>
+          <span>Centers of Excellence</span>
+        </button>
+
+        <button class="research-tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 flex items-center gap-2 bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer shadow-sm" data-target="journals-publications" role="tab" aria-selected="false">
+          <i class="fa-solid fa-book-journal-whills text-xs"></i>
+          <span>Journals & ICCECE</span>
+        </button>
+
+        <button class="research-tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 flex items-center gap-2 bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer shadow-sm" data-target="patents-ipr" role="tab" aria-selected="false">
+          <i class="fa-solid fa-certificate text-xs"></i>
+          <span>Patents & Incubation (TBI)</span>
+        </button>
+
+        <button class="research-tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 flex items-center gap-2 bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer shadow-sm" data-target="phd-fellowships" role="tab" aria-selected="false">
+          <i class="fa-solid fa-user-graduate text-xs"></i>
+          <span>Ph.D. Fellowships & RET</span>
+        </button>
       </div>
-    </div>
-  </section>
 
-  <!-- PhD Programs Callout -->
-  <section class="py-16 bg-slate-50 border-t border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-8">
-      <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full">Doctoral Admissions</span>
-        <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Pursue a Ph.D. at Techno India University</h2>
-        <p class="text-slate-600 text-sm mt-2 max-w-xl">Applications are invited for doctoral candidates in Engineering, Sciences, Management, and Humanities. Fellowships and conference travel grants available.</p>
+      <!-- Tab Content Panels Container -->
+      <div id="research-tab-panels" class="relative">
+
+        <!-- ==================== TAB 1: THRUST DOMAINS ==================== -->
+        <div id="panel-thrust-domains" class="research-tab-panel block transition-opacity duration-300">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- Domain 1: AI, ML & Robotics -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+              <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-brain"></i>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900">AI, Deep Learning & Autonomous Robotics</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                Pioneering research in deep reinforcement learning, natural language processing (NLP), multi-spectral computer vision, UAV drone navigation, and human-assistive cognitive robotics.
+              </p>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700">Deep Learning</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700">Computer Vision</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700">UAV Autonomy</span>
+              </div>
+            </div>
+
+            <!-- Domain 2: Cloud Computing, Big Data & Cyber Security -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+              <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900">Cloud Systems & Cyber Security</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                Distributed computing clusters, scalable big data pipelines, quantum-resistant cryptographic algorithms, malware sandbox telemetry, and enterprise cloud protection architecture.
+              </p>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700">Cryptography</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700">Cloud Defense</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700">Big Data Pipelines</span>
+              </div>
+            </div>
+
+            <!-- Domain 3: Biotechnology, Genomics & Drug Discovery -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+              <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-dna"></i>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900">Biotechnology & Therapeutic Biology</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                Investigating disease biology, in-vitro plant tissue propagation under environmental salinity stress, herbal phytochemistry formulations, and structural bioinformatics for drug modeling.
+              </p>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700">Genomics</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700">Salinity Stress</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700">Phytomedicine</span>
+              </div>
+            </div>
+
+            <!-- Domain 4: IoT, Smart Grids & Clean Energy -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+              <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900">IoT, Smart Grids & Renewable Power</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                Sensor node orchestration, industrial SCADA automation, solar-wind hybrid microgrids, high-capacity battery management systems, and energy-conserving distributed architectures.
+              </p>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700">Smart Grids</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700">IoT Protocols</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700">Clean Tech</span>
+              </div>
+            </div>
+
+            <!-- Domain 5: Earth Sciences, Oceanography & Remote Sensing -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+              <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-satellite"></i>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900">Oceanography & Satellite Remote Sensing</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                Collaborative research with ISRO and DST on satellite earth observation, coastal cyclone modeling, ocean wave parameter tele-connections, and climate-induced disaster adaptation.
+              </p>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700">ISRO Collaboration</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700">Ocean Waves</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700">Remote Sensing</span>
+              </div>
+            </div>
+
+            <!-- Domain 6: Management, Policy & Sustainable Architecture -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+              <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-building-columns"></i>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900">Business Analytics & Green Architecture</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                Empirical econometric evaluation, AI algorithmic marketing, sustainable corporate supply chains, and low-carbon architectural urban design for rapid urbanization.
+              </p>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700">Econometrics</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700">Green Architecture</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700">IPR Law</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ==================== TAB 2: FUNDED PROJECTS & GRANTS ==================== -->
+        <div id="panel-funded-projects" class="research-tab-panel hidden transition-opacity duration-300">
+          <div class="space-y-6">
+            
+            <div class="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+              <div class="flex items-start gap-4">
+                <div class="w-14 h-14 rounded-2xl bg-orange-100 text-orange-700 flex items-center justify-center text-2xl shrink-0">
+                  <i class="fa-solid fa-rocket"></i>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded text-[11px] font-bold bg-orange-100 text-orange-800 uppercase">ISRO Sponsored</span>
+                    <span class="text-xs text-slate-500 font-mono">SAC, Ahmedabad</span>
+                  </div>
+                  <h3 class="text-lg font-extrabold text-slate-900 mt-1">Disaster Management using Data Adaptive Approaches</h3>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl leading-relaxed">
+                    National satellite analytics initiative leveraging Indian Space Research Organisation (ISRO) remote-sensing feeds for automated prediction of flood inundated zones, cyclone tracks, and real-time civil defense allocation.
+                  </p>
+                </div>
+              </div>
+              <div class="shrink-0 bg-slate-50 px-4 py-3 rounded-xl border border-slate-200 text-right">
+                <span class="text-[10px] uppercase font-bold text-slate-500 block">Sponsoring Body</span>
+                <span class="text-sm font-extrabold text-slate-900">ISRO, Govt. of India</span>
+              </div>
+            </div>
+
+            <div class="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+              <div class="flex items-start gap-4">
+                <div class="w-14 h-14 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-2xl shrink-0">
+                  <i class="fa-solid fa-water"></i>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800 uppercase">DST-SERB Grant</span>
+                    <span class="text-xs text-slate-500 font-mono">Govt. of India</span>
+                  </div>
+                  <h3 class="text-lg font-extrabold text-slate-900 mt-1">Adaptive Ocean Wave Parameters & Tele-connections</h3>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl leading-relaxed">
+                    Extramural scientific study sponsored by the Science and Engineering Research Board (SERB), Ministry of Science & Technology, computing empirical wave indices, tele-connection correlation, and sea-surface atmospheric impacts.
+                  </p>
+                </div>
+              </div>
+              <div class="shrink-0 bg-slate-50 px-4 py-3 rounded-xl border border-slate-200 text-right">
+                <span class="text-[10px] uppercase font-bold text-slate-500 block">Sponsoring Body</span>
+                <span class="text-sm font-extrabold text-slate-900">DST-SERB, New Delhi</span>
+              </div>
+            </div>
+
+            <div class="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+              <div class="flex items-start gap-4">
+                <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl shrink-0">
+                  <i class="fa-solid fa-seedling"></i>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded text-[11px] font-bold bg-emerald-100 text-emerald-800 uppercase">SERB TARE Fellowship</span>
+                    <span class="text-xs text-slate-500 font-mono">In Collaboration with SINP</span>
+                  </div>
+                  <h3 class="text-lg font-extrabold text-slate-900 mt-1">In-Vitro Crop Propagation under Environmental Salinity Stress</h3>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl leading-relaxed">
+                    Teacher Associateship for Research Excellence (TARE) project investigating micropropagation of salinity-tolerant botanical varieties in collaboration with premier national scientists from Saha Institute of Nuclear Physics (SINP).
+                  </p>
+                </div>
+              </div>
+              <div class="shrink-0 bg-slate-50 px-4 py-3 rounded-xl border border-slate-200 text-right">
+                <span class="text-[10px] uppercase font-bold text-slate-500 block">Collaborating Body</span>
+                <span class="text-sm font-extrabold text-slate-900">SINP & DST-SERB</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ==================== TAB 3: CENTERS OF EXCELLENCE ==================== -->
+        <div id="panel-coe-facilities" class="research-tab-panel hidden transition-opacity duration-300">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-robot"></i>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900">Center for AI & Robotics</h3>
+              <p class="text-sm text-slate-600 mt-2">
+                Equipped with NVIDIA RTX supercomputing clusters, ROS-powered cobots, aerial UAV rigs, and depth sensors for advanced computer vision and robotic reinforcement learning.
+              </p>
+              <ul class="mt-4 space-y-1.5 text-xs text-slate-500">
+                <li><i class="fa-solid fa-check text-blue-600 mr-1.5"></i> High-Throughput GPU Compute Clusters</li>
+                <li><i class="fa-solid fa-check text-blue-600 mr-1.5"></i> Autonomous Drone Prototyping Bay</li>
+              </ul>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-dna"></i>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900">Genomics & Drug Discovery Lab</h3>
+              <p class="text-sm text-slate-600 mt-2">
+                Pioneering molecular bioinformatics, real-time PCR, high-performance liquid chromatography (HPLC/FPLC), pharmaceutical formulations, and target molecule docking.
+              </p>
+              <ul class="mt-4 space-y-1.5 text-xs text-slate-500">
+                <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i> Real-Time PCR (qPCR) Gene Analyzers</li>
+                <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i> Animal Cell Culture Cleanroom Suite</li>
+              </ul>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="w-12 h-12 rounded-xl bg-amber-500 text-white flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-network-wired"></i>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900">IoT & Smart Grid Innovation</h3>
+              <p class="text-sm text-slate-600 mt-2">
+                Industrial SCADA telemetry, solar-wind microgrid testbeds, embedded hardware synthesis using Cadence & Xilinx FPGA kits, and automated green power distribution.
+              </p>
+              <ul class="mt-4 space-y-1.5 text-xs text-slate-500">
+                <li><i class="fa-solid fa-check text-amber-600 mr-1.5"></i> Cadence & Xilinx UltraScale FPGA Labs</li>
+                <li><i class="fa-solid fa-check text-amber-600 mr-1.5"></i> Smart Microgrid Telemetry Sandboxes</li>
+              </ul>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="w-12 h-12 rounded-xl bg-purple-600 text-white flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-flask-vial"></i>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900">Central Instrumentation Facility (CIF)</h3>
+              <p class="text-sm text-slate-600 mt-2">
+                Houses sophisticated analytical spectrophotometers, FTIR spectrometers, gas chromatography instruments, and material testing rigs accessible to all university researchers.
+              </p>
+              <ul class="mt-4 space-y-1.5 text-xs text-slate-500">
+                <li><i class="fa-solid fa-check text-purple-600 mr-1.5"></i> Fourier Transform Infrared (FTIR)</li>
+                <li><i class="fa-solid fa-check text-purple-600 mr-1.5"></i> Gas Chromatography Mass Spectrometry (GC-MS)</li>
+              </ul>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="w-12 h-12 rounded-xl bg-rose-600 text-white flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-microchip"></i>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900">Cadence VLSI & Semiconductor Lab</h3>
+              <p class="text-sm text-slate-600 mt-2">
+                State-of-the-art silicon chip simulation, physical design synthesis, ASIC front-end/back-end verification, and deep-submicron layout verification suites.
+              </p>
+              <ul class="mt-4 space-y-1.5 text-xs text-slate-500">
+                <li><i class="fa-solid fa-check text-rose-600 mr-1.5"></i> Cadence University Bundle Suite</li>
+                <li><i class="fa-solid fa-check text-rose-600 mr-1.5"></i> ASIC Physical Verification Workstations</li>
+              </ul>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="w-12 h-12 rounded-xl bg-teal-600 text-white flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-laptop-code"></i>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900">Cyber Forensics & Sandbox Hub</h3>
+              <p class="text-sm text-slate-600 mt-2">
+                Simulated threat simulation range, live packet inspection frameworks, cryptographic protocol testbeds, and reverse engineering sandbox environments.
+              </p>
+              <ul class="mt-4 space-y-1.5 text-xs text-slate-500">
+                <li><i class="fa-solid fa-check text-teal-600 mr-1.5"></i> Isolated Malware Reverse Engineering Bay</li>
+                <li><i class="fa-solid fa-check text-teal-600 mr-1.5"></i> High-Speed Packet Telemetry Capture</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ==================== TAB 4: JOURNALS & ICCECE ==================== -->
+        <div id="panel-journals-publications" class="research-tab-panel hidden transition-opacity duration-300">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+            
+            <!-- Journal 1: TTIC -->
+            <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-4 mb-3">
+                  <span class="px-2.5 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-800 uppercase">Govt. Registered Journal</span>
+                  <span class="text-xs text-slate-500 font-mono">ISSN: 2582-5879</span>
+                </div>
+                <h3 class="text-xl font-extrabold text-slate-900">TIU Transactions on Intelligent Computing (TTIC)</h3>
+                <p class="text-xs text-slate-500 mt-1 font-mono">RNI Reg. No. WBENG/2017/77591</p>
+                <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
+                  An official international peer-reviewed research journal published by Techno India University. Focuses on concurrent innovations across intelligent algorithms, distributed high-performance computing, neural networks, computer graphics, and cognitive systems.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                <span>Frequency: Bi-Annual</span>
+                <span class="font-bold text-blue-700">Open Access & Peer-Reviewed</span>
+              </div>
+            </div>
+
+            <!-- Journal 2: TTHS -->
+            <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-4 mb-3">
+                  <span class="px-2.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 uppercase">International Journal</span>
+                  <span class="text-xs text-slate-500 font-mono">ISSN: 3048-4901</span>
+                </div>
+                <h3 class="text-xl font-extrabold text-slate-900">TIU Transactions on Human Sciences (TTHS)</h3>
+                <p class="text-xs text-slate-500 mt-1 font-mono">Interdisciplinary Research Journal</p>
+                <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
+                  Multidisciplinary international research publication covering biotechnology, molecular oncology, pharmacological formulation, clinical biochemistry, microbiology, neuroscience, environmental interactions, and human wellness.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                <span>Frequency: Bi-Annual</span>
+                <span class="font-bold text-emerald-700">Open Access & Peer-Reviewed</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ICCECE Conference Banner Box -->
+          <div class="p-8 bg-gradient-to-r from-blue-900 via-tiu-navy to-slate-900 text-white rounded-3xl shadow-xl flex flex-col lg:flex-row items-center justify-between gap-8">
+            <div class="max-w-2xl">
+              <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-400 text-slate-950 inline-block mb-3">
+                Flagship IEEE International Conference
+              </span>
+              <h3 class="text-2xl sm:text-3xl font-extrabold">ICCECE — International Conference on Computer, Electrical & Communication Engineering</h3>
+              <p class="text-slate-300 text-xs sm:text-sm mt-3 leading-relaxed">
+                Organized annually by Techno India University with technical co-sponsorship from IEEE Kolkata Section. Accepted and presented papers are archived in the globally indexed <strong>IEEE Xplore Digital Library</strong> (Scopus indexed).
+              </p>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center gap-4 shrink-0">
+              <a href="https://ieeexplore.ieee.org" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl font-bold bg-amber-400 hover:bg-amber-500 text-slate-950 transition-all shadow-md text-xs sm:text-sm flex items-center gap-2">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Explore IEEE Xplore Papers
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 5: PATENTS & INCUBATION (TBI) ==================== -->
+        <div id="panel-patents-ipr" class="research-tab-panel hidden transition-opacity duration-300">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm text-center">
+              <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl mx-auto mb-3">
+                <i class="fa-solid fa-lightbulb"></i>
+              </div>
+              <h4 class="text-3xl font-extrabold text-slate-900">45+</h4>
+              <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mt-1">Patents Filed & Published</p>
+              <p class="text-xs text-slate-600 mt-2">Indian Patent Office (IPO) and PCT international publications in AI diagnostics, IoT meters, and biochemical formulas.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm text-center">
+              <div class="w-14 h-14 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-2xl mx-auto mb-3">
+                <i class="fa-solid fa-award"></i>
+              </div>
+              <h4 class="text-3xl font-extrabold text-slate-900">4-Star</h4>
+              <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mt-1">IIC Rating (MoE, Govt. of India)</p>
+              <p class="text-xs text-slate-600 mt-2">Awarded by Ministry of Education Innovation Cell (MIC) for superior campus entrepreneurial ecosystem.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm text-center">
+              <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mx-auto mb-3">
+                <i class="fa-solid fa-rocket"></i>
+              </div>
+              <h4 class="text-3xl font-extrabold text-slate-900">28+</h4>
+              <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mt-1">Student & Faculty Startups Incubated</p>
+              <p class="text-xs text-slate-600 mt-2">Technology Business Incubator (TBI) providing seed-capital assistance, prototyping workspace, and legal incorporation.</p>
+            </div>
+
+          </div>
+
+          <!-- IPR Facilitation Cell Details -->
+          <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+            <h3 class="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-scale-balanced text-blue-700"></i> Institutional Intellectual Property Rights (IPR) Cell
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed max-w-3xl">
+              Techno India University has an institutional IPR policy designed to safeguard intellectual creations of students, research scholars, and faculty members. The cell provides 100% financial reimbursement for official filing fees, professional patent attorneys for drafting claims, and fast-track prior-art search assistance.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-4 text-xs font-semibold text-slate-700">
+              <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> Free Prior-Art Search Facility</span>
+              <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> Full Patent Drafting & Filing Subsidies</span>
+              <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> Technology Commercialization Support</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 6: PHD FELLOWSHIPS & RET ==================== -->
+        <div id="panel-phd-fellowships" class="research-tab-panel hidden transition-opacity duration-300">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <div class="lg:col-span-7 bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+              <span class="px-2.5 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800 uppercase">TIU-RET Admissions</span>
+              <h3 class="text-2xl font-extrabold text-slate-900 mt-2">Doctor of Philosophy (Ph.D.) Programs</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                Techno India University invites applications for doctoral admission across six accredited research faculties. Doctoral scholars are mentored by distinguished emeritus professors and scientists from leading national laboratories.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <h4 class="font-bold text-xs text-slate-900">Ph.D. in Engineering & Tech</h4>
+                  <p class="text-[11px] text-slate-500 mt-1">CSE, AI/ML, ECE, Electrical, Civil, Mechanical, Biotech</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <h4 class="font-bold text-xs text-slate-900">Ph.D. in Basic & Applied Sciences</h4>
+                  <p class="text-[11px] text-slate-500 mt-1">Physics, Chemistry, Mathematics, Microbiology, Genomics</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <h4 class="font-bold text-xs text-slate-900">Ph.D. in Management Studies</h4>
+                  <p class="text-[11px] text-slate-500 mt-1">Sustainable Finance, Econometrics, AI Marketing, Operations</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <h4 class="font-bold text-xs text-slate-900">Ph.D. in Pharmaceutical Sciences</h4>
+                  <p class="text-[11px] text-slate-500 mt-1">Pharmaceutics, Pharmacology, Pharmacognosy (PCI Approved)</p>
+                </div>
+              </div>
+
+              <div class="mt-6 pt-6 border-t border-slate-100 flex items-center justify-between">
+                <div>
+                  <span class="text-xs font-bold text-slate-700 block">Entrance Exam:</span>
+                  <span class="text-xs text-slate-500">TIU Research Entrance Test (TIU-RET)</span>
+                </div>
+                <a href="admissions.html?program=PhD" class="px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-blue-700 hover:bg-blue-800 transition-all shadow">
+                  Apply for Ph.D. <i class="fa-solid fa-arrow-right text-[10px] ml-1"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-6">
+              <div class="bg-amber-50/70 p-6 rounded-2xl border border-amber-200">
+                <h4 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                  <i class="fa-solid fa-medal text-amber-600"></i> Fellowships & Financial Support
+                </h4>
+                <ul class="mt-3 space-y-2.5 text-xs text-slate-700">
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-check text-amber-600 mt-0.5"></i>
+                    <span><strong>University Research Fellowships:</strong> Monthly stipend for full-time meritorious research scholars.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-check text-amber-600 mt-0.5"></i>
+                    <span><strong>National Fellowship Portals:</strong> DST-INSPIRE, CSIR-UGC NET JRF, and Maulana Azad National Fellowships.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-check text-amber-600 mt-0.5"></i>
+                    <span><strong>International Travel Grants:</strong> Financial reimbursement for scholars presenting accepted papers at overseas IEEE / ACM conferences.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <h4 class="font-bold text-slate-900 text-sm">Direct Interview Exemption</h4>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                  Candidates with valid scores in UGC-NET (including JRF), CSIR-NET, GATE, GPAT, or teacher fellowships are exempted from the written TIU-RET examination and can directly appear for the doctoral interview.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
       </div>
-      <a href="admissions.html?program=PhD" class="px-7 py-3.5 rounded-xl font-bold text-white bg-blue-700 hover:bg-blue-800 transition-all shadow-md shrink-0">
-        Apply for Ph.D. (TIU-RET)
-      </a>
+
     </div>
   </section>
 
@@ -206,5 +684,56 @@
   </footer>
 
   <script src="assets/js/main.js"></script>
+  <script>
+    // Interactive Research Tabs Switcher with URL Hash Support
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabBtns = document.querySelectorAll('.research-tab-btn');
+      const tabPanels = document.querySelectorAll('.research-tab-panel');
+
+      function switchTab(targetId) {
+        // Update Buttons
+        tabBtns.forEach(btn => {
+          const isTarget = btn.getAttribute('data-target') === targetId;
+          btn.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+          if (isTarget) {
+            btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200', 'hover:bg-slate-100');
+            btn.classList.add('bg-blue-700', 'text-white', 'shadow-md', 'active');
+          } else {
+            btn.classList.remove('bg-blue-700', 'text-white', 'shadow-md', 'active');
+            btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200', 'hover:bg-slate-100');
+          }
+        });
+
+        // Update Panels
+        tabPanels.forEach(panel => {
+          if (panel.id === `panel-${targetId}`) {
+            panel.classList.remove('hidden');
+            panel.classList.add('block');
+          } else {
+            panel.classList.add('hidden');
+            panel.classList.remove('block');
+          }
+        });
+
+        // Update Hash
+        if (history.replaceState) {
+          history.replaceState(null, null, `#${targetId}`);
+        }
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-target');
+          if (target) switchTab(target);
+        });
+      });
+
+      // Handle Initial Hash
+      const initialHash = window.location.hash.replace('#', '');
+      if (initialHash && document.getElementById(`panel-${initialHash}`)) {
+        switchTab(initialHash);
+      }
+    });
+  </script>
 </body>
 </html>
