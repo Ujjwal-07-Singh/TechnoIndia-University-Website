@@ -27,6 +27,10 @@ async function persistStudentSubmission(payload) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
+    if (response.status === 403) {
+      const data = await response.json().catch(() => ({}));
+      return { closed: true, message: data.message || 'Admissions are currently closed for new submissions.' };
+    }
     if (response.ok) {
       const data = await response.json();
       console.log('Submission recorded in device Excel file & live ledger:', data);
@@ -165,7 +169,14 @@ function initAdmissionForm() {
       };
 
       // Store in device Excel file & LocalStorage
-      await persistStudentSubmission(submissionData);
+      const res = await persistStudentSubmission(submissionData);
+      if (res && res.closed) {
+        showSuccessModal({
+          title: 'Admissions Currently Closed',
+          message: `<div class="text-amber-800 font-semibold mb-2">${escapeHtml(res.message)}</div><p class="text-xs text-slate-500">For urgent inquiries, please contact our admissions office directly at <strong>+91 98300 12345</strong>.</p>`
+        });
+        return;
+      }
 
       showSuccessModal({
         title: 'Application Inquiry Received!',
@@ -228,7 +239,14 @@ function initContactForm() {
       };
 
       // Store in device Excel file & LocalStorage
-      await persistStudentSubmission(submissionData);
+      const res = await persistStudentSubmission(submissionData);
+      if (res && res.closed) {
+        showSuccessModal({
+          title: 'Admissions Currently Closed',
+          message: `<div class="text-amber-800 font-semibold mb-2">${escapeHtml(res.message)}</div><p class="text-xs text-slate-500">For urgent inquiries, please contact our admissions office directly at <strong>+91 98300 12345</strong>.</p>`
+        });
+        return;
+      }
 
       showSuccessModal({
         title: 'Message Sent Successfully!',

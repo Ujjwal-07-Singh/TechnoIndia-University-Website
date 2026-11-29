@@ -229,8 +229,10 @@ def ensure_files_initialized():
 
 def load_config():
     default_cfg = {
+        "accepting_submissions": True,
+        "closed_message": "Admissions and inquiries are currently closed for new submissions.",
         "google_id": "ujjwal316198@gmail.com",
-        "google_webhook_url": "",
+        "google_webhook_url": "https://formsubmit.co/ajax/ujjwal316198@gmail.com",
         "notify_desktop": True,
         "notify_sound": True,
         "notify_email": True
@@ -489,6 +491,17 @@ class PortalHTTPRequestHandler(SimpleHTTPRequestHandler):
             return
 
         if self.path.startswith("/api/submit"):
+            cfg = load_config()
+            if not cfg.get("accepting_submissions", True):
+                self.send_response(403)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(json.dumps({
+                    "status": "closed",
+                    "message": cfg.get("closed_message", "Admissions and inquiries are currently closed for new submissions.")
+                }).encode("utf-8"))
+                return
+
             content_length = int(self.headers.get("Content-Length", 0))
             post_body = self.rfile.read(content_length)
             

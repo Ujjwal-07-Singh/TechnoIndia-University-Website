@@ -1,4 +1,6 @@
 {
+  "accepting_submissions": true,
+  "closed_message": "Admissions and inquiries are currently closed for new submissions.",
   "google_id": "ujjwal316198@gmail.com",
   "google_webhook_url": "https://formsubmit.co/ajax/ujjwal316198@gmail.com",
   "notify_desktop": true,

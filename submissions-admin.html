@@ -60,6 +60,11 @@
       </div>
       
       <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Close / Open Inquiries Toggle Button -->
+        <button id="toggle-accepting-btn" title="Click to open or close student submissions" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 hover:bg-emerald-500/30">
+          <i class="fa-solid fa-door-open text-xs" id="accepting-icon"></i>
+          <span id="accepting-label">Responses: OPEN</span>
+        </button>
         <button id="toggle-google-modal-btn" class="px-3 py-1.5 rounded-xl text-xs font-bold text-amber-300 bg-amber-500/20 border border-amber-400/30 hover:bg-amber-500/30 transition-all flex items-center gap-1.5">
           <i class="fa-brands fa-google text-amber-400"></i>
           <span class="hidden md:inline">Google Sync & Slides</span>
@@ -768,15 +773,56 @@
       if (e.target === modal) closeModal();
     });
 
-    // Load saved webhook URL
+    // Load saved config & accepting state
+    let isAcceptingSubmissions = true;
+    const toggleAcceptingBtn = document.getElementById('toggle-accepting-btn');
+    const acceptingIcon = document.getElementById('accepting-icon');
+    const acceptingLabel = document.getElementById('accepting-label');
+
+    function updateAcceptingUI(isOpen) {
+      isAcceptingSubmissions = isOpen;
+      if (isOpen) {
+        toggleAcceptingBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 hover:bg-emerald-500/30';
+        acceptingIcon.className = 'fa-solid fa-door-open text-xs';
+        acceptingLabel.textContent = 'Responses: OPEN';
+      } else {
+        toggleAcceptingBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 bg-rose-500/20 text-rose-300 border border-rose-400/30 hover:bg-rose-500/30';
+        acceptingIcon.className = 'fa-solid fa-door-closed text-xs';
+        acceptingLabel.textContent = 'Responses: CLOSED';
+      }
+    }
+
+    toggleAcceptingBtn?.addEventListener('click', async () => {
+      const newState = !isAcceptingSubmissions;
+      try {
+        const res = await fetch('/api/config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ accepting_submissions: newState })
+        });
+        if (res.ok) {
+          updateAcceptingUI(newState);
+          showToast(
+            newState ? '🟢 Submissions Open' : '🔴 Submissions Closed',
+            newState ? 'The website is now accepting student inquiries.' : 'New responses are paused. Forms will display the closed notice.'
+          );
+        }
+      } catch (err) {
+        alert('Could not update response status: ' + err);
+      }
+    });
+
     async function loadConfig() {
       try {
         const res = await fetch('/api/config');
         if (res.ok) {
           const cfg = await res.json();
+          if (cfg.accepting_submissions !== undefined) {
+            updateAcceptingUI(cfg.accepting_submissions);
+          }
           if (cfg.google_webhook_url) {
             webhookInput.value = cfg.google_webhook_url;
-            webhookStatusMsg.textContent = '✅ Connected to Google Webhook URL';
+            webhookStatusMsg.textContent = '✅ Connected to Webhook URL';
             webhookStatusMsg.className = 'text-[11px] text-emerald-600 font-bold';
             localStorage.setItem('tiu_google_webhook_url', cfg.google_webhook_url);
           }
