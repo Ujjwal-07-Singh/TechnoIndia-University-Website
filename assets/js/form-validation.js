@@ -20,7 +20,7 @@ async function persistStudentSubmission(payload) {
     console.warn('LocalStorage error:', err);
   }
 
-  // 2. Transmit to server to append directly to student_portal_submissions.csv
+  // 2. Transmit to server to append directly to student_portal_submissions.csv and student_portal_submissions.xlsx
   try {
     const response = await fetch('/api/submit-portal', {
       method: 'POST',
@@ -29,11 +29,26 @@ async function persistStudentSubmission(payload) {
     });
     if (response.ok) {
       const data = await response.json();
-      console.log('Submission recorded in device Excel file:', data);
+      console.log('Submission recorded in device Excel file & live ledger:', data);
     }
   } catch (err) {
     // If running in offline / static file mode, entry remains safely preserved in localStorage
     console.info('Server sync offline; saved in local browser storage:', err);
+  }
+
+  // 3. Client-side direct beacon to Google Sheets / Slides Webhook (if configured)
+  try {
+    const googleWebhook = localStorage.getItem('tiu_google_webhook_url');
+    if (googleWebhook && googleWebhook.startsWith('http')) {
+      fetch(googleWebhook, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).catch(err => console.warn('Google Webhook client beacon note:', err));
+    }
+  } catch (e) {
+    // Non-blocking
   }
 }
 

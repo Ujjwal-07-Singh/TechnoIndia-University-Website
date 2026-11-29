@@ -11,6 +11,9 @@ import json
 import csv
 import io
 import zipfile
+import subprocess
+import threading
+import urllib.request
 from datetime import datetime
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 
@@ -18,6 +21,7 @@ PORT = 8000
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CSV_FILE = os.path.join(BASE_DIR, "student_portal_submissions.csv")
 XLSX_FILE = os.path.join(BASE_DIR, "student_portal_submissions.xlsx")
+CONFIG_FILE = os.path.join(BASE_DIR, "portal_config.json")
 
 CSV_HEADERS = [
     "Timestamp",
@@ -223,6 +227,69 @@ def ensure_files_initialized():
                 ])
     generate_xlsx_from_csv()
 
+def load_config():
+    default_cfg = {
+        "google_id": "ujjwal316198@gmail.com",
+        "google_webhook_url": "",
+        "notify_desktop": True,
+        "notify_sound": True,
+        "notify_email": True
+    }
+    if os.path.exists(CONFIG_FILE):
+        try:
+            with open(CONFIG_FILE, "r", encoding="utf-8") as f:
+                saved = json.load(f)
+                default_cfg.update(saved)
+        except Exception:
+            pass
+    return default_cfg
+
+def save_config(new_cfg):
+    cfg = load_config()
+    cfg.update(new_cfg)
+    try:
+        with open(CONFIG_FILE, "w", encoding="utf-8") as f:
+            json.dump(cfg, f, indent=2)
+    except Exception as e:
+        print(f"Error saving config: {e}")
+    return cfg
+
+def send_desktop_notification(title, message):
+    cfg = load_config()
+    if not cfg.get("notify_desktop", True):
+        return
+
+    def _notify():
+        try:
+            clean_title = str(title).replace('"', '\\"')
+            clean_msg = str(message).replace('"', '\\"')
+            script = f'display notification "{clean_msg}" with title "{clean_title}" sound name "Glass"'
+            subprocess.run(["osascript", "-e", script], capture_output=True, timeout=5)
+        except Exception as e:
+            print(f"[DESKTOP NOTIFICATION NOTE] {e}")
+
+    threading.Thread(target=_notify, daemon=True).start()
+
+def forward_to_google_webhook(payload):
+    cfg = load_config()
+    webhook_url = cfg.get("google_webhook_url", "").strip()
+    if not webhook_url:
+        return
+
+    def _send():
+        try:
+            req = urllib.request.Request(
+                webhook_url,
+                data=json.dumps(payload).encode("utf-8"),
+                headers={"Content-Type": "application/json"}
+            )
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                print(f"[GOOGLE SYNC] Dispatched lead to Google Webhook ({cfg.get('google_id')}): status {resp.status}")
+        except Exception as e:
+            print(f"[GOOGLE SYNC NOTE] {e}")
+
+    threading.Thread(target=_send, daemon=True).start()
+
 def append_submission_to_sheets(entry):
     ensure_files_initialized()
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -241,6 +308,16 @@ def append_submission_to_sheets(entry):
         writer = csv.writer(f)
         writer.writerow(row)
     generate_xlsx_from_csv()
+
+    # Trigger instant real-time notifications
+    lead_name = entry.get("name", "New Candidate")
+    lead_prog = entry.get("program") or entry.get("type", "Admission Inquiry")
+    send_desktop_notification(
+        title="🎓 New TIU Lead Received!",
+        message=f"{lead_name} ({entry.get('phone', 'No Phone')}) - {lead_prog}"
+    )
+    forward_to_google_webhook(entry)
+
     return row
 
 class PortalHTTPRequestHandler(SimpleHTTPRequestHandler):
@@ -314,6 +391,16 @@ class PortalHTTPRequestHandler(SimpleHTTPRequestHandler):
                 self.send_error(500, f"Error reading CSV submissions: {e}")
                 return
 
+        # Config API (Google Sync & Notification Settings)
+        if clean_path == "/api/config":
+            cfg = load_config()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
+            self.end_headers()
+            self.wfile.write(json.dumps(cfg).encode("utf-8"))
+            return
+
         # JSON API for front-end live display
         if clean_path == "/api/submissions":
             ensure_files_initialized()
@@ -325,6 +412,8 @@ class PortalHTTPRequestHandler(SimpleHTTPRequestHandler):
                         rows.append(r)
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json")
+                self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
+                self.send_header("Pragma", "no-cache")
                 self.end_headers()
                 self.wfile.write(json.dumps(rows).encode("utf-8"))
                 return
@@ -335,6 +424,57 @@ class PortalHTTPRequestHandler(SimpleHTTPRequestHandler):
         super().do_GET()
 
     def do_POST(self):
+        clean_path = self.path.split("?")[0]
+
+        # Save Config (Google Sync URL / Notification Preferences)
+        if clean_path == "/api/config":
+            content_length = int(self.headers.get("Content-Length", 0))
+            post_body = self.rfile.read(content_length)
+            try:
+                data = json.loads(post_body.decode("utf-8")) if post_body else {}
+                updated = save_config(data)
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(json.dumps({"status": "success", "config": updated}).encode("utf-8"))
+            except Exception as e:
+                self.send_response(500)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(json.dumps({"status": "error", "message": str(e)}).encode("utf-8"))
+            return
+
+        # Trigger Test Notification
+        if clean_path == "/api/test-notification":
+            content_length = int(self.headers.get("Content-Length", 0))
+            post_body = self.rfile.read(content_length)
+            try:
+                data = json.loads(post_body.decode("utf-8")) if post_body else {}
+                test_name = data.get("name", "Test Lead (Aarav Banerjee)")
+                test_prog = data.get("program", "B.Tech Computer Science & Engineering")
+                test_lead = {
+                    "type": "Live Notification Test",
+                    "refId": f"TIU-TEST-{datetime.now().strftime('%H%M%S')}",
+                    "name": test_name,
+                    "email": "student.test@technoindiaeducation.com",
+                    "phone": "+91 98300 00000",
+                    "program": test_prog,
+                    "city": "Kolkata, WB",
+                    "message": "Real-time webhook & desktop push notification test from Admin Dashboard."
+                }
+                send_desktop_notification("🔔 TIU Notification Test", f"Real-time alerts active for {test_name}")
+                forward_to_google_webhook(test_lead)
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(json.dumps({"status": "success", "message": "Notification dispatched", "testLead": test_lead}).encode("utf-8"))
+            except Exception as e:
+                self.send_response(500)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(json.dumps({"status": "error", "message": str(e)}).encode("utf-8"))
+            return
+
         if self.path.startswith("/api/submit"):
             content_length = int(self.headers.get("Content-Length", 0))
             post_body = self.rfile.read(content_length)

@@ -231,6 +231,23 @@ function initWhatsAppWidget() {
   quickForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const text = (inputMsg.value || '').trim() || 'Hello, I have an admission inquiry regarding Techno India University.';
+    
+    // Log WhatsApp inquiry into real-time Excel ledger & notify
+    try {
+      fetch('/api/submit-portal', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'WhatsApp Chat Inquiry',
+          refId: 'TIU-WA-' + Math.floor(100000 + Math.random() * 900000),
+          phone: '',
+          name: 'WhatsApp Candidate',
+          message: text,
+          timestamp: new Date().toISOString()
+        })
+      }).catch(() => {});
+    } catch {}
+
     const encoded = encodeURIComponent(text);
     window.open(`https://wa.me/919876543210?text=${encoded}`, '_blank');
     inputMsg.value = '';
