@@ -39,13 +39,6 @@
         }
       }
     }
-          },
-          fontFamily: {
-            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-          }
-        }
-      }
-    }
   </script>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -589,90 +582,258 @@
 
         <!-- ==================== TAB 3: CENTERS OF EXCELLENCE ==================== -->
         <div id="panel-coe-facilities" class="research-tab-panel hidden transition-opacity duration-300">
+          <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-xl border border-slate-200">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-microscope text-[#ED2327]"></i> Specialized Advanced Research Laboratories
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">Explore active research equipment, precision instrumentation, and sponsored incubation cells on campus.</p>
+            </div>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 text-slate-600 border border-slate-200 self-start sm:self-auto">
+              <i class="fa-solid fa-check-circle text-emerald-600 mr-1"></i> 6 Live Facilities
+            </span>
+          </div>
+
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             
-            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-              <div class="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center text-xl mb-4">
-                <i class="fa-solid fa-robot"></i>
+            <!-- COE 1: AI & Robotics -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow">
+              <div>
+                <div class="relative h-48 overflow-hidden group cursor-pointer research-photo-trigger"
+                     data-img="assets/images/research/tiu-drone-robotics-lab.jpg"
+                     data-title="Center for AI & Robotics - Drone Prototyping Bay"
+                     data-desc="Equipped with NVIDIA RTX supercomputing clusters, ROS-powered cobots, and high-altitude quadcopter test rigs under MeitY NIDAR."
+                     data-badge="MeitY NIDAR Drone Bay">
+                  <img src="assets/images/research/tiu-drone-robotics-lab.jpg" alt="TIU AI & Robotics Center" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                  <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent"></div>
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-blue-600/90 backdrop-blur-sm text-white text-[11px] font-bold uppercase tracking-wider">
+                    <i class="fa-solid fa-robot mr-1"></i> MeitY NIDAR Drone Bay
+                  </span>
+                  <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity text-white font-medium text-xs gap-1.5">
+                    <i class="fa-solid fa-magnifying-glass-plus text-sm"></i> Inspect Facility Photo
+                  </div>
+                </div>
+                <div class="p-6 pb-2">
+                  <h3 class="text-xl font-bold text-slate-900">Center for AI & Robotics</h3>
+                  <p class="text-sm text-slate-600 mt-2">
+                    Equipped with NVIDIA RTX supercomputing clusters, ROS-powered cobots, aerial UAV rigs, and depth sensors for advanced computer vision and robotic reinforcement learning.
+                  </p>
+                  <ul class="mt-4 space-y-1.5 text-xs text-slate-500">
+                    <li><i class="fa-solid fa-check text-blue-600 mr-1.5"></i> High-Throughput GPU Compute Clusters</li>
+                    <li><i class="fa-solid fa-check text-blue-600 mr-1.5"></i> Autonomous Drone Prototyping Bay</li>
+                    <li><i class="fa-solid fa-check text-blue-600 mr-1.5"></i> ROS2 Multi-Agent Simulation Cells</li>
+                  </ul>
+                </div>
               </div>
-              <h3 class="text-xl font-bold text-slate-900">Center for AI & Robotics</h3>
-              <p class="text-sm text-slate-600 mt-2">
-                Equipped with NVIDIA RTX supercomputing clusters, ROS-powered cobots, aerial UAV rigs, and depth sensors for advanced computer vision and robotic reinforcement learning.
-              </p>
-              <ul class="mt-4 space-y-1.5 text-xs text-slate-500">
-                <li><i class="fa-solid fa-check text-blue-600 mr-1.5"></i> High-Throughput GPU Compute Clusters</li>
-                <li><i class="fa-solid fa-check text-blue-600 mr-1.5"></i> Autonomous Drone Prototyping Bay</li>
-              </ul>
+              <div class="p-6 pt-4 border-t border-slate-100 mt-4">
+                <button type="button" class="research-photo-trigger w-full py-2 px-3 bg-slate-100 hover:bg-blue-600 hover:text-white text-slate-700 text-xs font-semibold rounded-xl transition-colors flex items-center justify-center gap-2"
+                        data-img="assets/images/research/tiu-drone-robotics-lab.jpg"
+                        data-title="Center for AI & Robotics - Drone Prototyping Bay"
+                        data-desc="Equipped with NVIDIA RTX supercomputing clusters, ROS-powered cobots, and high-altitude quadcopter test rigs under MeitY NIDAR."
+                        data-badge="MeitY NIDAR Drone Bay">
+                  <i class="fa-solid fa-expand"></i> Inspect Facility Photo
+                </button>
+              </div>
             </div>
 
-            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-              <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xl mb-4">
-                <i class="fa-solid fa-dna"></i>
+            <!-- COE 2: Genomics & Drug Discovery -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow">
+              <div>
+                <div class="relative h-48 overflow-hidden group cursor-pointer research-photo-trigger"
+                     data-img="assets/images/research/tiu-genomics-biotech-lab.jpg"
+                     data-title="Genomics & Drug Discovery Lab - Cleanroom Facility"
+                     data-desc="Pioneering molecular bioinformatics, real-time PCR, HPLC/FPLC pharmaceutical formulations, and target molecule docking under DST-SERB."
+                     data-badge="DST-SERB Core Cleanroom">
+                  <img src="assets/images/research/tiu-genomics-biotech-lab.jpg" alt="TIU Genomics & Drug Discovery Lab" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                  <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent"></div>
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-emerald-600/90 backdrop-blur-sm text-white text-[11px] font-bold uppercase tracking-wider">
+                    <i class="fa-solid fa-dna mr-1"></i> DST-SERB Core Cleanroom
+                  </span>
+                  <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity text-white font-medium text-xs gap-1.5">
+                    <i class="fa-solid fa-magnifying-glass-plus text-sm"></i> Inspect Facility Photo
+                  </div>
+                </div>
+                <div class="p-6 pb-2">
+                  <h3 class="text-xl font-bold text-slate-900">Genomics & Drug Discovery Lab</h3>
+                  <p class="text-sm text-slate-600 mt-2">
+                    Pioneering molecular bioinformatics, real-time PCR, high-performance liquid chromatography (HPLC/FPLC), pharmaceutical formulations, and target molecule docking.
+                  </p>
+                  <ul class="mt-4 space-y-1.5 text-xs text-slate-500">
+                    <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i> Real-Time PCR (qPCR) Gene Analyzers</li>
+                    <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i> Animal Cell Culture Cleanroom Suite</li>
+                    <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i> HPLC/FPLC Chromatography Rigs</li>
+                  </ul>
+                </div>
               </div>
-              <h3 class="text-xl font-bold text-slate-900">Genomics & Drug Discovery Lab</h3>
-              <p class="text-sm text-slate-600 mt-2">
-                Pioneering molecular bioinformatics, real-time PCR, high-performance liquid chromatography (HPLC/FPLC), pharmaceutical formulations, and target molecule docking.
-              </p>
-              <ul class="mt-4 space-y-1.5 text-xs text-slate-500">
-                <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i> Real-Time PCR (qPCR) Gene Analyzers</li>
-                <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i> Animal Cell Culture Cleanroom Suite</li>
-              </ul>
+              <div class="p-6 pt-4 border-t border-slate-100 mt-4">
+                <button type="button" class="research-photo-trigger w-full py-2 px-3 bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-700 text-xs font-semibold rounded-xl transition-colors flex items-center justify-center gap-2"
+                        data-img="assets/images/research/tiu-genomics-biotech-lab.jpg"
+                        data-title="Genomics & Drug Discovery Lab - Cleanroom Facility"
+                        data-desc="Pioneering molecular bioinformatics, real-time PCR, HPLC/FPLC pharmaceutical formulations, and target molecule docking under DST-SERB."
+                        data-badge="DST-SERB Core Cleanroom">
+                  <i class="fa-solid fa-expand"></i> Inspect Facility Photo
+                </button>
+              </div>
             </div>
 
-            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-              <div class="w-12 h-12 rounded-xl bg-amber-500 text-white flex items-center justify-center text-xl mb-4">
-                <i class="fa-solid fa-network-wired"></i>
+            <!-- COE 3: IoT & Satellite Communications -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow">
+              <div>
+                <div class="relative h-48 overflow-hidden group cursor-pointer research-photo-trigger"
+                     data-img="assets/images/research/tiu-isro-satellite-lab.jpg"
+                     data-title="IoT & Satellite Ground Station - Telemetry Lab"
+                     data-desc="Industrial SCADA telemetry, automated satellite parabolic receivers, solar-wind microgrid testbeds, and RF telemetry with ISRO collaborative programs."
+                     data-badge="ISRO Telemetry Ground Station">
+                  <img src="assets/images/research/tiu-isro-satellite-lab.jpg" alt="TIU Satellite Telemetry Lab" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                  <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent"></div>
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-amber-600/90 backdrop-blur-sm text-white text-[11px] font-bold uppercase tracking-wider">
+                    <i class="fa-solid fa-satellite-dish mr-1"></i> ISRO Telemetry Ground Station
+                  </span>
+                  <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity text-white font-medium text-xs gap-1.5">
+                    <i class="fa-solid fa-magnifying-glass-plus text-sm"></i> Inspect Facility Photo
+                  </div>
+                </div>
+                <div class="p-6 pb-2">
+                  <h3 class="text-xl font-bold text-slate-900">IoT & Satellite Telemetry Lab</h3>
+                  <p class="text-sm text-slate-600 mt-2">
+                    Industrial SCADA telemetry, solar-wind microgrid testbeds, automated satellite parabolic ground receiving stations, and embedded RF hardware synthesis.
+                  </p>
+                  <ul class="mt-4 space-y-1.5 text-xs text-slate-500">
+                    <li><i class="fa-solid fa-check text-amber-600 mr-1.5"></i> ISRO Telemetry Ground Station Rigs</li>
+                    <li><i class="fa-solid fa-check text-amber-600 mr-1.5"></i> Cadence & Xilinx UltraScale FPGA Labs</li>
+                    <li><i class="fa-solid fa-check text-amber-600 mr-1.5"></i> Smart Microgrid Telemetry Sandboxes</li>
+                  </ul>
+                </div>
               </div>
-              <h3 class="text-xl font-bold text-slate-900">IoT & Smart Grid Innovation</h3>
-              <p class="text-sm text-slate-600 mt-2">
-                Industrial SCADA telemetry, solar-wind microgrid testbeds, embedded hardware synthesis using Cadence & Xilinx FPGA kits, and automated green power distribution.
-              </p>
-              <ul class="mt-4 space-y-1.5 text-xs text-slate-500">
-                <li><i class="fa-solid fa-check text-amber-600 mr-1.5"></i> Cadence & Xilinx UltraScale FPGA Labs</li>
-                <li><i class="fa-solid fa-check text-amber-600 mr-1.5"></i> Smart Microgrid Telemetry Sandboxes</li>
-              </ul>
+              <div class="p-6 pt-4 border-t border-slate-100 mt-4">
+                <button type="button" class="research-photo-trigger w-full py-2 px-3 bg-slate-100 hover:bg-amber-600 hover:text-white text-slate-700 text-xs font-semibold rounded-xl transition-colors flex items-center justify-center gap-2"
+                        data-img="assets/images/research/tiu-isro-satellite-lab.jpg"
+                        data-title="IoT & Satellite Ground Station - Telemetry Lab"
+                        data-desc="Industrial SCADA telemetry, automated satellite parabolic receivers, solar-wind microgrid testbeds, and RF telemetry with ISRO collaborative programs."
+                        data-badge="ISRO Telemetry Ground Station">
+                  <i class="fa-solid fa-expand"></i> Inspect Facility Photo
+                </button>
+              </div>
             </div>
 
-            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-              <div class="w-12 h-12 rounded-xl bg-purple-600 text-white flex items-center justify-center text-xl mb-4">
-                <i class="fa-solid fa-flask-vial"></i>
+            <!-- COE 4: Central Instrumentation Facility (CIF) -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow">
+              <div>
+                <div class="relative h-48 overflow-hidden group cursor-pointer research-photo-trigger"
+                     data-img="assets/images/research/tiu-cif-analytical-lab.jpg"
+                     data-title="Central Instrumentation Facility (CIF) - Advanced Analytical Suite"
+                     data-desc="High-precision analytical spectrophotometers, FTIR spectrometers, gas chromatography systems, and material characterization testbeds."
+                     data-badge="High-Precision CIF Analytical Suite">
+                  <img src="assets/images/research/tiu-cif-analytical-lab.jpg" alt="TIU Central Instrumentation Facility" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                  <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent"></div>
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-purple-600/90 backdrop-blur-sm text-white text-[11px] font-bold uppercase tracking-wider">
+                    <i class="fa-solid fa-flask-vial mr-1"></i> High-Precision CIF Analytical Suite
+                  </span>
+                  <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity text-white font-medium text-xs gap-1.5">
+                    <i class="fa-solid fa-magnifying-glass-plus text-sm"></i> Inspect Facility Photo
+                  </div>
+                </div>
+                <div class="p-6 pb-2">
+                  <h3 class="text-xl font-bold text-slate-900">Central Instrumentation Facility</h3>
+                  <p class="text-sm text-slate-600 mt-2">
+                    Houses sophisticated analytical spectrophotometers, FTIR spectrometers, gas chromatography instruments, and material testing rigs accessible to all university researchers.
+                  </p>
+                  <ul class="mt-4 space-y-1.5 text-xs text-slate-500">
+                    <li><i class="fa-solid fa-check text-purple-600 mr-1.5"></i> Fourier Transform Infrared (FTIR)</li>
+                    <li><i class="fa-solid fa-check text-purple-600 mr-1.5"></i> Gas Chromatography Mass Spectrometry (GC-MS)</li>
+                    <li><i class="fa-solid fa-check text-purple-600 mr-1.5"></i> UV-Vis Double Beam Spectrophotometer</li>
+                  </ul>
+                </div>
               </div>
-              <h3 class="text-xl font-bold text-slate-900">Central Instrumentation Facility (CIF)</h3>
-              <p class="text-sm text-slate-600 mt-2">
-                Houses sophisticated analytical spectrophotometers, FTIR spectrometers, gas chromatography instruments, and material testing rigs accessible to all university researchers.
-              </p>
-              <ul class="mt-4 space-y-1.5 text-xs text-slate-500">
-                <li><i class="fa-solid fa-check text-purple-600 mr-1.5"></i> Fourier Transform Infrared (FTIR)</li>
-                <li><i class="fa-solid fa-check text-purple-600 mr-1.5"></i> Gas Chromatography Mass Spectrometry (GC-MS)</li>
-              </ul>
+              <div class="p-6 pt-4 border-t border-slate-100 mt-4">
+                <button type="button" class="research-photo-trigger w-full py-2 px-3 bg-slate-100 hover:bg-purple-600 hover:text-white text-slate-700 text-xs font-semibold rounded-xl transition-colors flex items-center justify-center gap-2"
+                        data-img="assets/images/research/tiu-cif-analytical-lab.jpg"
+                        data-title="Central Instrumentation Facility (CIF) - Advanced Analytical Suite"
+                        data-desc="High-precision analytical spectrophotometers, FTIR spectrometers, gas chromatography systems, and material characterization testbeds."
+                        data-badge="High-Precision CIF Analytical Suite">
+                  <i class="fa-solid fa-expand"></i> Inspect Facility Photo
+                </button>
+              </div>
             </div>
 
-            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-              <div class="w-12 h-12 rounded-xl bg-rose-600 text-white flex items-center justify-center text-xl mb-4">
-                <i class="fa-solid fa-microchip"></i>
+            <!-- COE 5: Cadence VLSI & Semiconductor Lab -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow">
+              <div>
+                <div class="relative h-48 overflow-hidden group cursor-pointer research-photo-trigger"
+                     data-img="assets/images/research/tiu-vlsi-semiconductor-lab.jpg"
+                     data-title="Cadence VLSI & Semiconductor Lab - Silicon Verification Rigs"
+                     data-desc="State-of-the-art silicon chip simulation, physical design synthesis, ASIC front-end/back-end verification, and microelectronics clean testbeds."
+                     data-badge="Cadence & Xilinx Silicon Testbeds">
+                  <img src="assets/images/research/tiu-vlsi-semiconductor-lab.jpg" alt="TIU Cadence VLSI Lab" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                  <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent"></div>
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-rose-600/90 backdrop-blur-sm text-white text-[11px] font-bold uppercase tracking-wider">
+                    <i class="fa-solid fa-microchip mr-1"></i> Cadence & Xilinx Silicon Testbeds
+                  </span>
+                  <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity text-white font-medium text-xs gap-1.5">
+                    <i class="fa-solid fa-magnifying-glass-plus text-sm"></i> Inspect Facility Photo
+                  </div>
+                </div>
+                <div class="p-6 pb-2">
+                  <h3 class="text-xl font-bold text-slate-900">Cadence VLSI & Semiconductor Lab</h3>
+                  <p class="text-sm text-slate-600 mt-2">
+                    State-of-the-art silicon chip simulation, physical design synthesis, ASIC front-end/back-end verification, and deep-submicron layout verification suites.
+                  </p>
+                  <ul class="mt-4 space-y-1.5 text-xs text-slate-500">
+                    <li><i class="fa-solid fa-check text-rose-600 mr-1.5"></i> Cadence University Bundle Suite</li>
+                    <li><i class="fa-solid fa-check text-rose-600 mr-1.5"></i> ASIC Physical Verification Workstations</li>
+                    <li><i class="fa-solid fa-check text-rose-600 mr-1.5"></i> 28nm/7nm Physical Synthesis Toolchains</li>
+                  </ul>
+                </div>
               </div>
-              <h3 class="text-xl font-bold text-slate-900">Cadence VLSI & Semiconductor Lab</h3>
-              <p class="text-sm text-slate-600 mt-2">
-                State-of-the-art silicon chip simulation, physical design synthesis, ASIC front-end/back-end verification, and deep-submicron layout verification suites.
-              </p>
-              <ul class="mt-4 space-y-1.5 text-xs text-slate-500">
-                <li><i class="fa-solid fa-check text-rose-600 mr-1.5"></i> Cadence University Bundle Suite</li>
-                <li><i class="fa-solid fa-check text-rose-600 mr-1.5"></i> ASIC Physical Verification Workstations</li>
-              </ul>
+              <div class="p-6 pt-4 border-t border-slate-100 mt-4">
+                <button type="button" class="research-photo-trigger w-full py-2 px-3 bg-slate-100 hover:bg-rose-600 hover:text-white text-slate-700 text-xs font-semibold rounded-xl transition-colors flex items-center justify-center gap-2"
+                        data-img="assets/images/research/tiu-vlsi-semiconductor-lab.jpg"
+                        data-title="Cadence VLSI & Semiconductor Lab - Silicon Verification Rigs"
+                        data-desc="State-of-the-art silicon chip simulation, physical design synthesis, ASIC front-end/back-end verification, and microelectronics clean testbeds."
+                        data-badge="Cadence & Xilinx Silicon Testbeds">
+                  <i class="fa-solid fa-expand"></i> Inspect Facility Photo
+                </button>
+              </div>
             </div>
 
-            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-              <div class="w-12 h-12 rounded-xl bg-teal-600 text-white flex items-center justify-center text-xl mb-4">
-                <i class="fa-solid fa-laptop-code"></i>
+            <!-- COE 6: Cyber Forensics & DRDO AI Hub -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow">
+              <div>
+                <div class="relative h-48 overflow-hidden group cursor-pointer research-photo-trigger"
+                     data-img="assets/images/research/tiu-drdo-ai-surveillance-lab.jpg"
+                     data-title="Cyber Forensics & DRDO AI Lab - Defense Tech Hub"
+                     data-desc="Simulated cyber threat ranges, packet telemetry inspection, DRDO DYSL-CT cognitive defense vision systems, and autonomous sandbox testbeds."
+                     data-badge="DRDO DYSL-CT Cognitive Defense Tech">
+                  <img src="assets/images/research/tiu-drdo-ai-surveillance-lab.jpg" alt="TIU Cyber Forensics & Defense Tech Lab" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                  <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent"></div>
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-teal-600/90 backdrop-blur-sm text-white text-[11px] font-bold uppercase tracking-wider">
+                    <i class="fa-solid fa-shield-halved mr-1"></i> DRDO DYSL-CT Defense Tech
+                  </span>
+                  <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity text-white font-medium text-xs gap-1.5">
+                    <i class="fa-solid fa-magnifying-glass-plus text-sm"></i> Inspect Facility Photo
+                  </div>
+                </div>
+                <div class="p-6 pb-2">
+                  <h3 class="text-xl font-bold text-slate-900">Cyber Forensics & Sandbox Hub</h3>
+                  <p class="text-sm text-slate-600 mt-2">
+                    Simulated threat simulation range, live packet inspection frameworks, cryptographic protocol testbeds, and reverse engineering sandbox environments.
+                  </p>
+                  <ul class="mt-4 space-y-1.5 text-xs text-slate-500">
+                    <li><i class="fa-solid fa-check text-teal-600 mr-1.5"></i> Isolated Malware Reverse Engineering Bay</li>
+                    <li><i class="fa-solid fa-check text-teal-600 mr-1.5"></i> High-Speed Packet Telemetry Capture</li>
+                    <li><i class="fa-solid fa-check text-teal-600 mr-1.5"></i> DRDO Cognitive AI Vision Processing</li>
+                  </ul>
+                </div>
               </div>
-              <h3 class="text-xl font-bold text-slate-900">Cyber Forensics & Sandbox Hub</h3>
-              <p class="text-sm text-slate-600 mt-2">
-                Simulated threat simulation range, live packet inspection frameworks, cryptographic protocol testbeds, and reverse engineering sandbox environments.
-              </p>
-              <ul class="mt-4 space-y-1.5 text-xs text-slate-500">
-                <li><i class="fa-solid fa-check text-teal-600 mr-1.5"></i> Isolated Malware Reverse Engineering Bay</li>
-                <li><i class="fa-solid fa-check text-teal-600 mr-1.5"></i> High-Speed Packet Telemetry Capture</li>
-              </ul>
+              <div class="p-6 pt-4 border-t border-slate-100 mt-4">
+                <button type="button" class="research-photo-trigger w-full py-2 px-3 bg-slate-100 hover:bg-teal-600 hover:text-white text-slate-700 text-xs font-semibold rounded-xl transition-colors flex items-center justify-center gap-2"
+                        data-img="assets/images/research/tiu-drdo-ai-surveillance-lab.jpg"
+                        data-title="Cyber Forensics & DRDO AI Lab - Defense Tech Hub"
+                        data-desc="Simulated cyber threat ranges, packet telemetry inspection, DRDO DYSL-CT cognitive defense vision systems, and autonomous sandbox testbeds."
+                        data-badge="DRDO DYSL-CT Cognitive Defense Tech">
+                  <i class="fa-solid fa-expand"></i> Inspect Facility Photo
+                </button>
+              </div>
             </div>
 
           </div>
@@ -868,6 +1029,276 @@
     </div>
   </section>
 
+  <!-- ==================== ON-SITE RESEARCH LABORATORIES SHOWCASE ==================== -->
+  <section class="py-16 bg-[#07162C] text-white border-t border-slate-800" id="site-facilities">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-6 border-b border-white/10 gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#ED2327]/20 text-[#ED2327] border border-[#ED2327]/30 uppercase tracking-wider mb-3">
+            <i class="fa-solid fa-camera"></i> Live Campus Site Work & Infrastructure
+          </span>
+          <h2 class="text-3xl font-extrabold text-white tracking-tight">On-Site Research Centers & Advanced Laboratories</h2>
+          <p class="text-sm text-slate-300 mt-2 max-w-2xl leading-relaxed">
+            Photographic documentation of active research facilities, precision analytical instruments, satellite receiving stations, and incubation hubs operating at the Salt Lake campus.
+          </p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-xs text-slate-400"><i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i> 6 Certified Centers of Excellence</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Lab 1: AI & Robotics -->
+        <div class="group bg-slate-800/80 rounded-2xl overflow-hidden border border-slate-700/80 hover:border-[#ED2327]/60 transition-all shadow-lg hover:shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="relative h-56 overflow-hidden cursor-pointer research-photo-trigger"
+                 data-img="assets/images/research/tiu-drone-robotics-lab.jpg"
+                 data-title="Center for AI & Robotics - Drone Prototyping Bay"
+                 data-desc="Equipped with NVIDIA RTX supercomputing clusters, ROS-powered cobots, and high-altitude quadcopter test rigs under MeitY NIDAR."
+                 data-badge="MeitY NIDAR Drone Bay">
+              <img src="assets/images/research/tiu-drone-robotics-lab.jpg" alt="Autonomous Robotics & Drone Bay" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#07162C] via-transparent to-transparent opacity-80"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-blue-600 text-white shadow">
+                <i class="fa-solid fa-robot mr-1"></i> Robotics & UAV
+              </span>
+              <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity text-white font-medium text-xs gap-1.5">
+                <i class="fa-solid fa-magnifying-glass-plus text-base"></i> Click to Enlarge
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-bold text-white group-hover:text-[#ED2327] transition-colors">
+                Autonomous Robotics & Drone Testing Bay
+              </h3>
+              <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                Active prototyping floor where researchers assemble UAV carbon airframes, calibrate flight controllers, and train neural autopilot models.
+              </p>
+              <div class="mt-4 pt-4 border-t border-slate-700/60 flex items-center justify-between text-xs text-slate-400">
+                <span><i class="fa-solid fa-building-columns text-[#ED2327] mr-1.5"></i> MeitY NIDAR</span>
+                <span class="font-mono text-slate-300">Salt Lake Campus</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-0">
+            <button type="button" class="research-photo-trigger w-full py-2 px-3 bg-slate-700/60 hover:bg-[#ED2327] text-slate-200 hover:text-white text-xs font-semibold rounded-xl transition-colors flex items-center justify-center gap-2"
+                    data-img="assets/images/research/tiu-drone-robotics-lab.jpg"
+                    data-title="Center for AI & Robotics - Drone Prototyping Bay"
+                    data-desc="Equipped with NVIDIA RTX supercomputing clusters, ROS-powered cobots, and high-altitude quadcopter test rigs under MeitY NIDAR."
+                    data-badge="MeitY NIDAR Drone Bay">
+              <i class="fa-solid fa-expand"></i> View Full Resolution
+            </button>
+          </div>
+        </div>
+
+        <!-- Lab 2: ISRO Satellite Station -->
+        <div class="group bg-slate-800/80 rounded-2xl overflow-hidden border border-slate-700/80 hover:border-[#ED2327]/60 transition-all shadow-lg hover:shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="relative h-56 overflow-hidden cursor-pointer research-photo-trigger"
+                 data-img="assets/images/research/tiu-isro-satellite-lab.jpg"
+                 data-title="ISRO Satellite Telemetry & Earth Receiving Station"
+                 data-desc="Automated parabolic satellite tracking antenna feed, microwave RF spectrum analyzers, and multi-band space telemetry processing."
+                 data-badge="ISRO Telemetry Ground Station">
+              <img src="assets/images/research/tiu-isro-satellite-lab.jpg" alt="ISRO Satellite Telemetry Lab" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#07162C] via-transparent to-transparent opacity-80"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-amber-600 text-white shadow">
+                <i class="fa-solid fa-satellite-dish mr-1"></i> Space Telemetry
+              </span>
+              <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity text-white font-medium text-xs gap-1.5">
+                <i class="fa-solid fa-magnifying-glass-plus text-base"></i> Click to Enlarge
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-bold text-white group-hover:text-[#ED2327] transition-colors">
+                ISRO Satellite Telemetry & Earth Station
+              </h3>
+              <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                Direct downlink receiving ground station capturing real-time meteorological feeds and low-earth orbit satellite passes.
+              </p>
+              <div class="mt-4 pt-4 border-t border-slate-700/60 flex items-center justify-between text-xs text-slate-400">
+                <span><i class="fa-solid fa-building-columns text-[#ED2327] mr-1.5"></i> ISRO Ahmedabad</span>
+                <span class="font-mono text-slate-300">Salt Lake Campus</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-0">
+            <button type="button" class="research-photo-trigger w-full py-2 px-3 bg-slate-700/60 hover:bg-[#ED2327] text-slate-200 hover:text-white text-xs font-semibold rounded-xl transition-colors flex items-center justify-center gap-2"
+                    data-img="assets/images/research/tiu-isro-satellite-lab.jpg"
+                    data-title="ISRO Satellite Telemetry & Earth Receiving Station"
+                    data-desc="Automated parabolic satellite tracking antenna feed, microwave RF spectrum analyzers, and multi-band space telemetry processing."
+                    data-badge="ISRO Telemetry Ground Station">
+              <i class="fa-solid fa-expand"></i> View Full Resolution
+            </button>
+          </div>
+        </div>
+
+        <!-- Lab 3: CIF Analytical Suite -->
+        <div class="group bg-slate-800/80 rounded-2xl overflow-hidden border border-slate-700/80 hover:border-[#ED2327]/60 transition-all shadow-lg hover:shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="relative h-56 overflow-hidden cursor-pointer research-photo-trigger"
+                 data-img="assets/images/research/tiu-cif-analytical-lab.jpg"
+                 data-title="Central Instrumentation Facility (CIF) - Advanced Spectroscopy"
+                 data-desc="Fourier Transform Infrared (FTIR) spectrometers, Gas Chromatography Mass Spectrometry (GC-MS), and elemental characterization testbeds."
+                 data-badge="High-Precision CIF Analytical Suite">
+              <img src="assets/images/research/tiu-cif-analytical-lab.jpg" alt="Central Instrumentation Facility" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#07162C] via-transparent to-transparent opacity-80"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-purple-600 text-white shadow">
+                <i class="fa-solid fa-flask-vial mr-1"></i> CIF Instrumentation
+              </span>
+              <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity text-white font-medium text-xs gap-1.5">
+                <i class="fa-solid fa-magnifying-glass-plus text-base"></i> Click to Enlarge
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-bold text-white group-hover:text-[#ED2327] transition-colors">
+                Central Analytical Instrumentation Suite
+              </h3>
+              <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                Central facility housing precision spectrophotometry and chromatography rigs accessible to faculty, scholars, and industry partners.
+              </p>
+              <div class="mt-4 pt-4 border-t border-slate-700/60 flex items-center justify-between text-xs text-slate-400">
+                <span><i class="fa-solid fa-building-columns text-[#ED2327] mr-1.5"></i> DST-FIST & TIU</span>
+                <span class="font-mono text-slate-300">Salt Lake Campus</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-0">
+            <button type="button" class="research-photo-trigger w-full py-2 px-3 bg-slate-700/60 hover:bg-[#ED2327] text-slate-200 hover:text-white text-xs font-semibold rounded-xl transition-colors flex items-center justify-center gap-2"
+                    data-img="assets/images/research/tiu-cif-analytical-lab.jpg"
+                    data-title="Central Instrumentation Facility (CIF) - Advanced Spectroscopy"
+                    data-desc="Fourier Transform Infrared (FTIR) spectrometers, Gas Chromatography Mass Spectrometry (GC-MS), and elemental characterization testbeds."
+                    data-badge="High-Precision CIF Analytical Suite">
+              <i class="fa-solid fa-expand"></i> View Full Resolution
+            </button>
+          </div>
+        </div>
+
+        <!-- Lab 4: Genomics & Biotech Cleanroom -->
+        <div class="group bg-slate-800/80 rounded-2xl overflow-hidden border border-slate-700/80 hover:border-[#ED2327]/60 transition-all shadow-lg hover:shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="relative h-56 overflow-hidden cursor-pointer research-photo-trigger"
+                 data-img="assets/images/research/tiu-genomics-biotech-lab.jpg"
+                 data-title="Genomics & Drug Discovery Lab - Cleanroom Suite"
+                 data-desc="Molecular pipetting hoods, real-time qPCR thermal cyclers, high-speed microcentrifuges, and biosafety class II clean benches."
+                 data-badge="DST-SERB Core Cleanroom">
+              <img src="assets/images/research/tiu-genomics-biotech-lab.jpg" alt="Genomics & Drug Discovery Lab" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#07162C] via-transparent to-transparent opacity-80"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-emerald-600 text-white shadow">
+                <i class="fa-solid fa-dna mr-1"></i> Bio-Cleanroom
+              </span>
+              <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity text-white font-medium text-xs gap-1.5">
+                <i class="fa-solid fa-magnifying-glass-plus text-base"></i> Click to Enlarge
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-bold text-white group-hover:text-[#ED2327] transition-colors">
+                Genomics & Molecular Cleanroom
+              </h3>
+              <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                Sterile biosafety suite dedicated to DNA sequence amplification, target drug docking validation, and plant/microbial extracts analysis.
+              </p>
+              <div class="mt-4 pt-4 border-t border-slate-700/60 flex items-center justify-between text-xs text-slate-400">
+                <span><i class="fa-solid fa-building-columns text-[#ED2327] mr-1.5"></i> DST-SERB Grant</span>
+                <span class="font-mono text-slate-300">Salt Lake Campus</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-0">
+            <button type="button" class="research-photo-trigger w-full py-2 px-3 bg-slate-700/60 hover:bg-[#ED2327] text-slate-200 hover:text-white text-xs font-semibold rounded-xl transition-colors flex items-center justify-center gap-2"
+                    data-img="assets/images/research/tiu-genomics-biotech-lab.jpg"
+                    data-title="Genomics & Drug Discovery Lab - Cleanroom Suite"
+                    data-desc="Molecular pipetting hoods, real-time qPCR thermal cyclers, high-speed microcentrifuges, and biosafety class II clean benches."
+                    data-badge="DST-SERB Core Cleanroom">
+              <i class="fa-solid fa-expand"></i> View Full Resolution
+            </button>
+          </div>
+        </div>
+
+        <!-- Lab 5: Cadence VLSI & Semiconductor -->
+        <div class="group bg-slate-800/80 rounded-2xl overflow-hidden border border-slate-700/80 hover:border-[#ED2327]/60 transition-all shadow-lg hover:shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="relative h-56 overflow-hidden cursor-pointer research-photo-trigger"
+                 data-img="assets/images/research/tiu-vlsi-semiconductor-lab.jpg"
+                 data-title="Cadence VLSI & Semiconductor Lab - Silicon Verification Rigs"
+                 data-desc="Cadence Virtuoso, Innovus layout suites, Xilinx UltraScale FPGA testbeds, oscilloscopes, and logic analyzer benches for ASIC tape-outs."
+                 data-badge="Cadence & Xilinx Silicon Testbeds">
+              <img src="assets/images/research/tiu-vlsi-semiconductor-lab.jpg" alt="Cadence VLSI Lab" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#07162C] via-transparent to-transparent opacity-80"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-rose-600 text-white shadow">
+                <i class="fa-solid fa-microchip mr-1"></i> VLSI & Silicon
+              </span>
+              <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity text-white font-medium text-xs gap-1.5">
+                <i class="fa-solid fa-magnifying-glass-plus text-base"></i> Click to Enlarge
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-bold text-white group-hover:text-[#ED2327] transition-colors">
+                Cadence VLSI & Semiconductor Lab
+              </h3>
+              <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                Silicon layout design workstations and hardware-in-the-loop FPGA emulation suites training tomorrow's semiconductor micro-architects.
+              </p>
+              <div class="mt-4 pt-4 border-t border-slate-700/60 flex items-center justify-between text-xs text-slate-400">
+                <span><i class="fa-solid fa-building-columns text-[#ED2327] mr-1.5"></i> Cadence University</span>
+                <span class="font-mono text-slate-300">Salt Lake Campus</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-0">
+            <button type="button" class="research-photo-trigger w-full py-2 px-3 bg-slate-700/60 hover:bg-[#ED2327] text-slate-200 hover:text-white text-xs font-semibold rounded-xl transition-colors flex items-center justify-center gap-2"
+                    data-img="assets/images/research/tiu-vlsi-semiconductor-lab.jpg"
+                    data-title="Cadence VLSI & Semiconductor Lab - Silicon Verification Rigs"
+                    data-desc="Cadence Virtuoso, Innovus layout suites, Xilinx UltraScale FPGA testbeds, oscilloscopes, and logic analyzer benches for ASIC tape-outs."
+                    data-badge="Cadence & Xilinx Silicon Testbeds">
+              <i class="fa-solid fa-expand"></i> View Full Resolution
+            </button>
+          </div>
+        </div>
+
+        <!-- Lab 6: DRDO Defense Tech & AI -->
+        <div class="group bg-slate-800/80 rounded-2xl overflow-hidden border border-slate-700/80 hover:border-[#ED2327]/60 transition-all shadow-lg hover:shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="relative h-56 overflow-hidden cursor-pointer research-photo-trigger"
+                 data-img="assets/images/research/tiu-drdo-ai-surveillance-lab.jpg"
+                 data-title="Cyber Forensics & DRDO AI Lab - Defense Tech Hub"
+                 data-desc="Cognitive AI computer vision, thermal bounding detection arrays, isolated sandbox threat simulations, and multi-sensor defense telemetry."
+                 data-badge="DRDO DYSL-CT Cognitive Defense Tech">
+              <img src="assets/images/research/tiu-drdo-ai-surveillance-lab.jpg" alt="DRDO Defense Tech Lab" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#07162C] via-transparent to-transparent opacity-80"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-teal-600 text-white shadow">
+                <i class="fa-solid fa-shield-halved mr-1"></i> Defense AI Hub
+              </span>
+              <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity text-white font-medium text-xs gap-1.5">
+                <i class="fa-solid fa-magnifying-glass-plus text-base"></i> Click to Enlarge
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-bold text-white group-hover:text-[#ED2327] transition-colors">
+                Cyber Forensics & DRDO AI Lab
+              </h3>
+              <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                National security research lab developing real-time edge computer vision, thermal object detection algorithms, and reverse-malware sandboxes.
+              </p>
+              <div class="mt-4 pt-4 border-t border-slate-700/60 flex items-center justify-between text-xs text-slate-400">
+                <span><i class="fa-solid fa-building-columns text-[#ED2327] mr-1.5"></i> DRDO DYSL-CT</span>
+                <span class="font-mono text-slate-300">Salt Lake Campus</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-0">
+            <button type="button" class="research-photo-trigger w-full py-2 px-3 bg-slate-700/60 hover:bg-[#ED2327] text-slate-200 hover:text-white text-xs font-semibold rounded-xl transition-colors flex items-center justify-center gap-2"
+                    data-img="assets/images/research/tiu-drdo-ai-surveillance-lab.jpg"
+                    data-title="Cyber Forensics & DRDO AI Lab - Defense Tech Hub"
+                    data-desc="Cognitive AI computer vision, thermal bounding detection arrays, isolated sandbox threat simulations, and multi-sensor defense telemetry."
+                    data-badge="DRDO DYSL-CT Cognitive Defense Tech">
+              <i class="fa-solid fa-expand"></i> View Full Resolution
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
   <!-- Global Footer -->
   <footer class="bg-slate-950 text-slate-400 text-sm py-12 border-t border-slate-900">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -893,6 +1324,33 @@
       </div>
     </div>
   </footer>
+
+  <!-- Research Facility Image Modal / Lightbox -->
+  <div id="research-photo-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4 transition-all duration-300" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="relative max-w-4xl w-full bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden shadow-2xl">
+      <button id="modal-close-btn" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-slate-800/80 hover:bg-red-600 text-white flex items-center justify-center transition-colors shadow-lg" aria-label="Close Preview">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+      <div class="max-h-[68vh] bg-black flex items-center justify-center overflow-hidden">
+        <img id="modal-img" src="" alt="Research Facility Photo" class="w-full h-auto max-h-[68vh] object-contain">
+      </div>
+      <div class="p-5 sm:p-6 bg-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-slate-800">
+        <div>
+          <span id="modal-badge" class="inline-block px-2.5 py-0.5 rounded text-[11px] font-semibold bg-[#ED2327] text-white uppercase tracking-wider mb-1">
+            Site Facility
+          </span>
+          <h3 id="modal-title" class="text-base sm:text-lg font-bold text-white">Facility Name</h3>
+          <p id="modal-desc" class="text-xs text-slate-300 mt-1 max-w-xl">Facility details</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-xs text-slate-400 hidden sm:inline"><i class="fa-solid fa-location-dot text-[#ED2327] mr-1"></i> Salt Lake Campus</span>
+          <button id="modal-dismiss-btn" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-lg transition-colors">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="assets/js/main.js"></script>
   <script>
@@ -944,6 +1402,58 @@
       if (initialHash && document.getElementById(`panel-${initialHash}`)) {
         switchTab(initialHash);
       }
+
+      // Research Facility Lightbox Modal Logic
+      const photoModal = document.getElementById('research-photo-modal');
+      const modalImg = document.getElementById('modal-img');
+      const modalTitle = document.getElementById('modal-title');
+      const modalDesc = document.getElementById('modal-desc');
+      const modalBadge = document.getElementById('modal-badge');
+      const closeBtn = document.getElementById('modal-close-btn');
+      const dismissBtn = document.getElementById('modal-dismiss-btn');
+
+      function openPhotoModal(src, title, desc, badge) {
+        if (!photoModal || !modalImg) return;
+        modalImg.src = src;
+        modalImg.alt = title || 'Techno India University Research Facility';
+        if (modalTitle) modalTitle.textContent = title || 'Research Facility';
+        if (modalDesc) modalDesc.textContent = desc || '';
+        if (modalBadge) modalBadge.textContent = badge || 'Site Facility';
+        photoModal.classList.remove('hidden');
+        photoModal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+      }
+
+      function closePhotoModal() {
+        if (!photoModal) return;
+        photoModal.classList.add('hidden');
+        photoModal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      document.querySelectorAll('.research-photo-trigger').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const src = el.getAttribute('data-img');
+          const title = el.getAttribute('data-title');
+          const desc = el.getAttribute('data-desc');
+          const badge = el.getAttribute('data-badge');
+          if (src) openPhotoModal(src, title, desc, badge);
+        });
+      });
+
+      if (closeBtn) closeBtn.addEventListener('click', closePhotoModal);
+      if (dismissBtn) dismissBtn.addEventListener('click', closePhotoModal);
+      if (photoModal) {
+        photoModal.addEventListener('click', (e) => {
+          if (e.target === photoModal) closePhotoModal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && photoModal && !photoModal.classList.contains('hidden')) {
+          closePhotoModal();
+        }
+      });
     });
   </script>
 </body>
