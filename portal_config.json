@@ -2,7 +2,7 @@
   "accepting_submissions": true,
   "closed_message": "Admissions and inquiries are currently closed for new submissions.",
   "google_id": "ujjwal316198@gmail.com",
-  "google_webhook_url": "https://formsubmit.co/ajax/ujjwal316198@gmail.com",
+  "google_webhook_url": "https://script.google.com/macros/s/AKfycbzMbK0q5saMPhAwL79A216jVCk0FRy_8xU8uo0F51wH5qsr-bpWTttOhn4ylmpYB9Mf/exec",
   "notify_desktop": true,
   "notify_sound": true,
   "notify_email": true

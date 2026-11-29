@@ -44,34 +44,31 @@ async function persistStudentSubmission(payload) {
 
   // 3. Google Apps Script Web App & Public Cloud Dispatch (Guaranteed 24/7 delivery to Google Sheet)
   try {
-    const defaultWebhook = 'https://formsubmit.co/ajax/ujjwal316198@gmail.com';
-    const googleWebhook = localStorage.getItem('tiu_google_webhook_url') || defaultWebhook;
+    const googleScriptUrl = localStorage.getItem('tiu_google_webhook_url') || 'https://script.google.com/macros/s/AKfycbzMbK0q5saMPhAwL79A216jVCk0FRy_8xU8uo0F51wH5qsr-bpWTttOhn4ylmpYB9Mf/exec';
     
-    if (googleWebhook.includes('script.google.com')) {
-      // Google Apps Script endpoint: dispatch with no-cors to prevent browser redirect block
-      fetch(googleWebhook, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      }).catch(err => console.warn('Google Script dispatch note:', err));
-    } else {
-      // Standard cloud webhook fallback
-      const webhookBody = {
-        ...payload,
-        _subject: `🎓 [TIU Live Lead] ${payload.name || 'Candidate'} — ${payload.program || 'Inquiry'}`,
-        _template: 'table',
-        _captcha: 'false'
-      };
-      fetch(googleWebhook, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify(webhookBody)
-      }).catch(err => console.warn('Cloud webhook note:', err));
-    }
+    // Direct dispatch to Google Apps Script / Google Sheets
+    fetch(googleScriptUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).catch(err => console.warn('Google Script dispatch note:', err));
+
+    // Also dispatch to email notification relay
+    const webhookBody = {
+      ...payload,
+      _subject: `🎓 [TIU Live Lead] ${payload.name || 'Candidate'} — ${payload.program || 'Inquiry'}`,
+      _template: 'table',
+      _captcha: 'false'
+    };
+    fetch('https://formsubmit.co/ajax/ujjwal316198@gmail.com', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify(webhookBody)
+    }).catch(() => {});
   } catch (e) {
     console.warn('Cloud webhook dispatch error:', e);
   }
