@@ -9,8 +9,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initStatsCounters();
   initNotificationTicker();
   initWhatsAppWidget();
-  initApplyNowWidget();
   initCallWidget();
+  initHomeHeroButtonReveal();
 });
 
 // Mobile Navigation Drawer
@@ -114,11 +114,14 @@ function initNotificationTicker() {
   }
 }
 
-// WhatsApp Floating Badge & 5-Second Automated Pop-Up Window
+// WhatsApp Floating Badge & Automated Pop-Up Window
 function initWhatsAppWidget() {
+  const isHomeHero = Boolean(document.querySelector('.hero-slide'));
   const container = document.createElement('div');
   container.id = 'whatsapp-widget-container';
-  container.className = 'fixed bottom-6 right-6 z-50 flex flex-col items-end font-sans';
+  container.className = `fixed bottom-6 right-6 z-50 flex flex-col items-end font-sans transition-all duration-700 ease-out ${
+    isHomeHero ? 'translate-x-24 opacity-0 pointer-events-none' : ''
+  }`;
 
   container.innerHTML = `
     <!-- WhatsApp Pop-up Chat Window -->
@@ -200,6 +203,11 @@ function initWhatsAppWidget() {
   const badgeCount = document.getElementById('whatsapp-badge-count');
 
   function openPopup() {
+    const helplineModal = document.getElementById('helpline-modal');
+    if (helplineModal && !helplineModal.classList.contains('hidden')) {
+      helplineModal.classList.remove('scale-100', 'opacity-100');
+      helplineModal.classList.add('scale-95', 'opacity-0', 'hidden');
+    }
     popup.classList.remove('hidden');
     requestAnimationFrame(() => {
       popup.classList.remove('scale-95', 'opacity-0');
@@ -255,53 +263,18 @@ function initWhatsAppWidget() {
   });
 }
 
-// Floating "Apply Now" Action Badge in Left Bottom Area
-function initApplyNowWidget() {
-  const container = document.createElement('div');
-  container.id = 'apply-now-widget-container';
-  container.className = 'fixed bottom-6 left-6 z-50 flex items-center font-sans';
-
-  container.innerHTML = `
-    <div class="relative group">
-      <!-- Tooltip -->
-      <span class="absolute left-full ml-3 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-800 bg-white shadow-xl border border-slate-100 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none hidden sm:block">
-        🎓 Apply for 2026 Admissions (TNJEE)
-      </span>
-
-      <!-- Floating Action Button -->
-      <a href="admissions.html" id="apply-now-floating-btn" class="flex items-center gap-2.5 px-4 sm:px-5 py-3 rounded-full bg-gradient-to-r from-[#ED2327] via-[#D32F2F] to-[#B11310] text-white font-extrabold shadow-2xl hover:shadow-red-500/50 hover:-translate-y-0.5 active:translate-y-0 transition-transform duration-200 border-2 border-white" aria-label="Apply Now for 2026 Admissions">
-        
-        <!-- Graduation Cap Icon -->
-        <span class="w-8 h-8 rounded-full bg-white text-[#ED2327] flex items-center justify-center text-sm shadow-md shrink-0">
-          <i class="fa-solid fa-graduation-cap"></i>
-        </span>
-
-        <!-- Button Label -->
-        <span class="text-xs sm:text-sm font-black tracking-wide uppercase pr-1 text-white flex items-center gap-1.5 whitespace-nowrap">
-          Apply Now
-          <i class="fa-solid fa-arrow-right text-[11px]"></i>
-        </span>
-
-        <!-- Admissions Notification Pill -->
-        <span class="absolute -top-2 -right-1 px-2 py-0.5 bg-amber-400 text-slate-900 text-[9px] font-black rounded-full shadow border border-white uppercase tracking-wider">
-          2026 Open
-        </span>
-      </a>
-    </div>
-  `;
-
-  document.body.appendChild(container);
-}
-
-// Floating Phone Helpline Calling Widget & Modal
+// Floating Phone Helpline Calling Widget & Modal (Positioned above WhatsApp on Right Bottom)
 function initCallWidget() {
+  const isHomeHero = Boolean(document.querySelector('.hero-slide'));
   const container = document.createElement('div');
   container.id = 'call-widget-container';
-  container.className = 'fixed bottom-24 left-6 z-40 flex flex-col items-start font-sans';
+  container.className = `fixed bottom-24 right-6 z-40 flex flex-col items-end font-sans transition-all duration-700 ease-out ${
+    isHomeHero ? 'translate-x-24 opacity-0 pointer-events-none' : ''
+  }`;
 
   container.innerHTML = `
     <!-- Helpline Calling Modal / Dialog -->
-    <div id="helpline-modal" class="hidden mb-4 w-80 sm:w-96 max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden transform transition-all duration-300 ease-out origin-bottom-left scale-95 opacity-0">
+    <div id="helpline-modal" class="hidden mb-4 w-80 sm:w-96 max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden transform transition-all duration-300 ease-out origin-bottom-right scale-95 opacity-0">
       
       <!-- Modal Header -->
       <div class="bg-gradient-to-r from-blue-800 to-[#0A2540] text-white p-4 flex items-center justify-between">
@@ -391,7 +364,7 @@ function initCallWidget() {
     <!-- Floating Phone Helpline Badge -->
     <div class="relative group">
       <!-- Tooltip -->
-      <span class="absolute left-full ml-3 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-800 bg-white shadow-xl border border-slate-100 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none hidden sm:block">
+      <span class="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-800 bg-white shadow-xl border border-slate-100 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none hidden sm:block">
         📞 University Helplines
       </span>
 
@@ -412,6 +385,11 @@ function initCallWidget() {
   const callbackMsg = document.getElementById('callback-msg');
 
   function openModal() {
+    const whatsappPopup = document.getElementById('whatsapp-popup');
+    if (whatsappPopup && !whatsappPopup.classList.contains('hidden')) {
+      whatsappPopup.classList.remove('scale-100', 'opacity-100');
+      whatsappPopup.classList.add('scale-95', 'opacity-0', 'hidden');
+    }
     modal.classList.remove('hidden');
     requestAnimationFrame(() => {
       modal.classList.remove('scale-95', 'opacity-0');
@@ -497,4 +475,25 @@ function initCallWidget() {
       closeModal();
     }, 2500);
   });
+}
+
+// Reveal hero action buttons & floating corner controls cleanly after 7 seconds on the home slide
+function initHomeHeroButtonReveal() {
+  if (!document.querySelector('.hero-slide')) return;
+
+  setTimeout(() => {
+    const dock = document.getElementById('hero-action-dock');
+    if (dock) {
+      dock.classList.remove('translate-y-10', 'opacity-0', 'pointer-events-none');
+      dock.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+    }
+
+    ['call-widget-container', 'whatsapp-widget-container'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.remove('translate-x-24', 'opacity-0', 'pointer-events-none');
+        el.classList.add('translate-x-0', 'opacity-100', 'pointer-events-auto');
+      }
+    });
+  }, 7000);
 }

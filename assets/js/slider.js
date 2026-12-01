@@ -89,7 +89,7 @@ function initHeroSlider() {
   }
 
   function startAutoPlay() {
-    autoTimer = setInterval(nextSlide, 6000);
+    autoTimer = setInterval(nextSlide, 8000);
   }
 
   function resetAutoPlay() {
