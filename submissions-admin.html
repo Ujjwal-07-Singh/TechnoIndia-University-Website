@@ -298,7 +298,7 @@
             <span class="w-6 h-6 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center shrink-0 text-xs">1</span>
             <div class="space-y-1">
               <p class="font-semibold text-slate-800">Copy the Google Apps Script Webhook code</p>
-              <p class="text-slate-500">We have pre-configured the script for <code class="text-blue-700">ujjwal316198@gmail.com</code> in <code class="font-mono bg-slate-200 px-1 rounded">google-slides-sync.gs</code>.</p>
+              <p class="text-slate-500">We have pre-configured the script for <code class="text-blue-700">ujjwal316198@gmail.com</code> in <code class="font-mono bg-slate-200 px-1 rounded">google-sheets-sync.gs</code>.</p>
               <button id="copy-script-btn" class="mt-1 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-colors flex items-center gap-1.5 shadow-sm">
                 <i class="fa-solid fa-copy text-xs"></i>
                 <span id="copy-script-text">Copy Google Apps Script</span>
@@ -400,6 +400,15 @@
       }
     }
 
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     // --- Toast Notification Banner ---
     function showToast(title, body) {
       const container = document.getElementById('toast-container');
@@ -410,8 +419,8 @@
           <i class="fa-solid fa-bell"></i>
         </div>
         <div class="flex-1 min-w-0">
-          <div class="font-bold text-xs text-amber-300">${title}</div>
-          <div class="text-[11px] text-slate-300 truncate mt-0.5">${body}</div>
+          <div class="font-bold text-xs text-amber-300">${escapeHtml(title)}</div>
+          <div class="text-[11px] text-slate-300 truncate mt-0.5">${escapeHtml(body)}</div>
         </div>
       `;
       container.appendChild(toast);
@@ -560,35 +569,36 @@
       tbody.innerHTML = data.slice().reverse().map(r => {
         const isScholarship = (r.message || '').toLowerCase().includes('scholarship');
         const rType = r.type || 'Admission Inquiry';
+        const phoneHref = (r.phone || '').replace(/[^\d+]/g, '');
+        const emailText = escapeHtml(r.email);
+        const phoneText = escapeHtml(r.phone);
         return `
           <tr class="hover:bg-slate-50/80 transition-colors">
-            <td class="py-3 px-4 font-mono text-[11px] text-slate-500 whitespace-nowrap">${r.timestamp || '-'}</td>
+            <td class="py-3 px-4 font-mono text-[11px] text-slate-500 whitespace-nowrap">${escapeHtml(r.timestamp || '-')}</td>
             <td class="py-3 px-4 whitespace-nowrap">
               <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
                 rType.includes('Admission') ? 'bg-blue-100 text-blue-800' :
                 rType.includes('Callback') ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-800'
               }">
-                ${rType}
+                ${escapeHtml(rType)}
               </span>
             </td>
-            <td class="py-3 px-4 font-mono font-bold text-blue-700 whitespace-nowrap">${r.refId}</td>
+            <td class="py-3 px-4 font-mono font-bold text-blue-700 whitespace-nowrap">${escapeHtml(r.refId || '-')}</td>
             <td class="py-3 px-4 font-bold text-slate-900 whitespace-nowrap">
-              ${r.name}
+              ${escapeHtml(r.name || '-')}
               ${isScholarship ? '<span class="ml-1 text-[9px] bg-amber-100 text-amber-800 px-1.5 py-0.2 rounded font-bold">SCHOLARSHIP</span>' : ''}
             </td>
             <td class="py-3 px-4 font-mono font-semibold">
-              ${r.phone ? `<a href="tel:${r.phone}" class="hover:underline text-emerald-700 flex items-center gap-1"><i class="fa-solid fa-phone text-[9px]"></i> ${r.phone}</a>` : '-'}
+              ${phoneHref ? `<a href="tel:${phoneHref}" class="hover:underline text-emerald-700 flex items-center gap-1"><i class="fa-solid fa-phone text-[9px]"></i> ${phoneText}</a>` : '-'}
             </td>
             <td class="py-3 px-4 text-slate-600">
-              ${r.email ? `<a href="mailto:${r.email}" class="hover:underline text-blue-600 flex items-center gap-1"><i class="fa-regular fa-envelope text-[9px]"></i> ${r.email}</a>` : '-'}
+              ${r.email ? `<a href="mailto:${encodeURIComponent(r.email)}" class="hover:underline text-blue-600 flex items-center gap-1"><i class="fa-regular fa-envelope text-[9px]"></i> ${emailText}</a>` : '-'}
             </td>
-            <td class="py-3 px-4 text-slate-700 font-medium max-w-xs truncate" title="${r.program}">${r.program || '-'}</td>
-            <td class="py-3 px-4 text-slate-500 whitespace-nowrap">${r.city || '-'}</td>
-            <td class="py-3 px-4 text-slate-600 max-w-sm text-[11px] truncate" title="${r.message}">${r.message || '-'}</td>
+            <td class="py-3 px-4 text-slate-700 font-medium max-w-xs truncate" title="${escapeHtml(r.program)}">${escapeHtml(r.program || '-')}</td>
+            <td class="py-3 px-4 text-slate-500 whitespace-nowrap">${escapeHtml(r.city || '-')}</td>
+            <td class="py-3 px-4 text-slate-600 max-w-sm text-[11px] truncate" title="${escapeHtml(r.message)}">${escapeHtml(r.message || '-')}</td>
             <td class="py-3 px-4 text-center whitespace-nowrap">
-              <a href="tel:${r.phone}" class="px-2 py-1 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded text-[11px] font-bold transition-colors inline-flex items-center gap-1" title="Call candidate">
-                <i class="fa-solid fa-phone text-[10px]"></i> Call
-              </a>
+              ${phoneHref ? `<a href="tel:${phoneHref}" class="px-2 py-1 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded text-[11px] font-bold transition-colors inline-flex items-center gap-1" title="Call candidate"><i class="fa-solid fa-phone text-[10px]"></i> Call</a>` : '<span class="text-slate-300">—</span>'}
             </td>
           </tr>
         `;
@@ -604,43 +614,46 @@
         return;
       }
 
-      grid.innerHTML = data.slice().reverse().map((r, idx) => `
+      grid.innerHTML = data.slice().reverse().map((r, idx) => {
+        const phoneHref = (r.phone || '').replace(/[^\d+]/g, '');
+        return `
         <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-2xl p-5 border border-slate-700/80 shadow-lg relative overflow-hidden flex flex-col justify-between aspect-[16/10]">
           <div class="space-y-2">
             <div class="flex items-center justify-between border-b border-slate-700/60 pb-2">
               <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded-full border border-amber-400/20">
-                Slide #${idx + 1} • ${r.type || 'Admission Inquiry'}
+                Slide #${idx + 1} • ${escapeHtml(r.type || 'Admission Inquiry')}
               </span>
-              <span class="font-mono text-[10px] text-slate-400">${r.timestamp || '-'}</span>
+              <span class="font-mono text-[10px] text-slate-400">${escapeHtml(r.timestamp || '-')}</span>
             </div>
             
             <div>
-              <div class="font-mono text-[11px] text-blue-400 font-semibold">${r.refId}</div>
-              <h4 class="text-base font-extrabold text-white mt-0.5">${r.name}</h4>
-              <p class="text-xs text-amber-300 font-medium mt-0.5">${r.program || 'General Inquiry'}</p>
+              <div class="font-mono text-[11px] text-blue-400 font-semibold">${escapeHtml(r.refId || '-')}</div>
+              <h4 class="text-base font-extrabold text-white mt-0.5">${escapeHtml(r.name || '-')}</h4>
+              <p class="text-xs text-amber-300 font-medium mt-0.5">${escapeHtml(r.program || 'General Inquiry')}</p>
             </div>
 
             <div class="space-y-1 text-xs text-slate-300 pt-1">
               <div class="flex items-center gap-2">
                 <i class="fa-solid fa-phone text-emerald-400 text-[10px] w-3"></i>
-                <a href="tel:${r.phone}" class="hover:underline font-mono">${r.phone || 'N/A'}</a>
+                ${phoneHref ? `<a href="tel:${phoneHref}" class="hover:underline font-mono">${escapeHtml(r.phone)}</a>` : '<span>N/A</span>'}
               </div>
               <div class="flex items-center gap-2">
                 <i class="fa-regular fa-envelope text-blue-400 text-[10px] w-3"></i>
-                <a href="mailto:${r.email}" class="hover:underline truncate">${r.email || 'N/A'}</a>
+                ${r.email ? `<a href="mailto:${encodeURIComponent(r.email)}" class="hover:underline truncate">${escapeHtml(r.email)}</a>` : '<span>N/A</span>'}
               </div>
               <div class="flex items-center gap-2">
                 <i class="fa-solid fa-location-dot text-rose-400 text-[10px] w-3"></i>
-                <span>${r.city || 'Location unspecified'}</span>
+                <span>${escapeHtml(r.city || 'Location unspecified')}</span>
               </div>
             </div>
           </div>
 
           <div class="pt-2 border-t border-slate-700/60 mt-2">
-            <p class="text-[11px] text-slate-400 line-clamp-2 italic">"${r.message || 'No additional note'}"</p>
+            <p class="text-[11px] text-slate-400 line-clamp-2 italic">"${escapeHtml(r.message || 'No additional note')}"</p>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     // --- Search Input Listener (Zero Refresh) ---

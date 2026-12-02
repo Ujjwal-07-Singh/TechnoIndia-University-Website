@@ -70,17 +70,25 @@ function doPost(e) {
     var city = data.city || data["inquiry-city"] || "";
     var message = data.message || data["contact-message"] || data["inquiry-scholarship"] || "";
     
+    function sanitizeCell(v) {
+      var s = String(v == null ? "" : v);
+      if (s && (/^[=@\t\r]/.test(s) || (/^[+-]/.test(s) && !/^\+\d[\d\s-]*$/.test(s)))) {
+        return "'" + s;
+      }
+      return s;
+    }
+
     // 3. Append row into Google Sheet
     sheet.appendRow([
       timestamp,
-      type,
-      refId,
-      name,
-      email,
-      phone,
-      program,
-      city,
-      message
+      sanitizeCell(type),
+      sanitizeCell(refId),
+      sanitizeCell(name),
+      sanitizeCell(email),
+      sanitizeCell(phone),
+      sanitizeCell(program),
+      sanitizeCell(city),
+      sanitizeCell(message)
     ]);
     
     // 4. Send email alert to ujjwal316198@gmail.com

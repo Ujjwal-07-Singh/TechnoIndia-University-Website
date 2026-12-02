@@ -7,21 +7,27 @@ Excel CSV (student_portal_submissions.csv) and Native Excel Workbook (student_po
 
 import sys
 import os
+import re
 import json
 import csv
 import io
+import posixpath
 import zipfile
 import subprocess
 import threading
+import urllib.parse
 import urllib.request
 from datetime import datetime
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 
 PORT = 8000
+MAX_POST_BYTES = 1_048_576
+FILE_LOCK = threading.Lock()
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CSV_FILE = os.path.join(BASE_DIR, "student_portal_submissions.csv")
 XLSX_FILE = os.path.join(BASE_DIR, "student_portal_submissions.xlsx")
 CONFIG_FILE = os.path.join(BASE_DIR, "portal_config.json")
+PRIVATE_FILES = {"/server.py", "/portal_config.json"}
 
 CSV_HEADERS = [
     "Timestamp",
@@ -95,6 +101,13 @@ SAMPLE_SUBMISSIONS = [
 
 def escape_xml(s):
     return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+def sanitize_cell(val):
+    """Neutralize spreadsheet formula injection while preserving phone numbers like +91 ..."""
+    s = str("" if val is None else val)
+    if s and (s[0] in ("=", "@", "\t", "\r") or (s[0] in ("+", "-") and not re.match(r"^\+\d[\d\s-]*$", s))):
+        return "'" + s
+    return s
 
 def col_letter(col_idx):
     result = ""
@@ -184,7 +197,7 @@ def generate_xlsx_from_csv():
         r_cells = []
         for col_idx, val in enumerate(r, start=1):
             ref = f"{col_letter(col_idx)}{row_idx}"
-            r_cells.append(f"""<c r="{ref}" t="inlineStr"><is><t>{escape_xml(val)}</t></is></c>""")
+            r_cells.append(f"""<c r="{ref}" t="inlineStr"><is><t>{escape_xml(sanitize_cell(val))}</t></is></c>""")
         sheet_rows.append(f"""<row r="{row_idx}">{"".join(r_cells)}</row>""")
 
     sheet = f"""<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -203,29 +216,33 @@ def generate_xlsx_from_csv():
         z.writestr("xl/styles.xml", styles)
         z.writestr("xl/worksheets/sheet1.xml", sheet)
 
-    with open(XLSX_FILE, "wb") as f:
+    tmp_xlsx = XLSX_FILE + ".tmp"
+    with open(tmp_xlsx, "wb") as f:
         f.write(buf.getvalue())
+    os.replace(tmp_xlsx, XLSX_FILE)
 
 def ensure_files_initialized():
     """Initializes CSV and XLSX with header and sample student entries if empty."""
-    is_new = not os.path.exists(CSV_FILE) or os.path.getsize(CSV_FILE) < 50
-    if is_new:
-        with open(CSV_FILE, "w", newline="", encoding="utf-8-sig") as f:
-            writer = csv.writer(f)
-            writer.writerow(CSV_HEADERS)
-            for s in SAMPLE_SUBMISSIONS:
-                writer.writerow([
-                    s["time"],
-                    s["type"],
-                    s["refId"],
-                    s["name"],
-                    s["email"],
-                    s["phone"],
-                    s["program"],
-                    s["city"],
-                    s["message"]
-                ])
-    generate_xlsx_from_csv()
+    with FILE_LOCK:
+        is_new = not os.path.exists(CSV_FILE) or os.path.getsize(CSV_FILE) < 50
+        if is_new:
+            with open(CSV_FILE, "w", newline="", encoding="utf-8-sig") as f:
+                writer = csv.writer(f)
+                writer.writerow(CSV_HEADERS)
+                for s in SAMPLE_SUBMISSIONS:
+                    writer.writerow([
+                        s["time"],
+                        s["type"],
+                        s["refId"],
+                        s["name"],
+                        s["email"],
+                        s["phone"],
+                        s["program"],
+                        s["city"],
+                        s["message"]
+                    ])
+        if is_new or not os.path.exists(XLSX_FILE):
+            generate_xlsx_from_csv()
 
 def load_config():
     default_cfg = {
@@ -247,14 +264,17 @@ def load_config():
     return default_cfg
 
 def save_config(new_cfg):
-    cfg = load_config()
-    cfg.update(new_cfg)
-    try:
-        with open(CONFIG_FILE, "w", encoding="utf-8") as f:
-            json.dump(cfg, f, indent=2)
-    except Exception as e:
-        print(f"Error saving config: {e}")
-    return cfg
+    with FILE_LOCK:
+        cfg = load_config()
+        cfg.update(new_cfg)
+        try:
+            tmp_cfg = CONFIG_FILE + ".tmp"
+            with open(tmp_cfg, "w", encoding="utf-8") as f:
+                json.dump(cfg, f, indent=2)
+            os.replace(tmp_cfg, CONFIG_FILE)
+        except Exception as e:
+            print(f"Error saving config: {e}")
+        return cfg
 
 def send_desktop_notification(title, message):
     cfg = load_config()
@@ -310,19 +330,20 @@ def append_submission_to_sheets(entry):
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     row = [
         timestamp,
-        entry.get("type", "Admission Inquiry"),
-        entry.get("refId", f"TIU-{datetime.now().strftime('%y%m%d%H%M')}"),
-        entry.get("name", "Student"),
-        entry.get("email", ""),
-        entry.get("phone", ""),
-        entry.get("program", ""),
-        entry.get("city", ""),
-        entry.get("message", "")
+        sanitize_cell(entry.get("type", "Admission Inquiry")),
+        sanitize_cell(entry.get("refId", f"TIU-{datetime.now().strftime('%y%m%d%H%M')}")),
+        sanitize_cell(entry.get("name", "Student")),
+        sanitize_cell(entry.get("email", "")),
+        sanitize_cell(entry.get("phone", "")),
+        sanitize_cell(entry.get("program", "")),
+        sanitize_cell(entry.get("city", "")),
+        sanitize_cell(entry.get("message", ""))
     ]
-    with open(CSV_FILE, "a", newline="", encoding="utf-8-sig") as f:
-        writer = csv.writer(f)
-        writer.writerow(row)
-    generate_xlsx_from_csv()
+    with FILE_LOCK:
+        with open(CSV_FILE, "a", newline="", encoding="utf-8-sig") as f:
+            writer = csv.writer(f)
+            writer.writerow(row)
+        generate_xlsx_from_csv()
 
     # Trigger instant real-time notifications
     lead_name = entry.get("name", "New Candidate")
@@ -336,6 +357,43 @@ def append_submission_to_sheets(entry):
     return row
 
 class PortalHTTPRequestHandler(SimpleHTTPRequestHandler):
+    def _is_private_path(self, clean_path):
+        decoded = urllib.parse.unquote(clean_path)
+        norm = posixpath.normpath(decoded)
+        parts = [p for p in norm.split("/") if p]
+        return any(p.startswith(".") for p in parts) or norm in PRIVATE_FILES
+
+    def _send_json(self, status_code, payload):
+        body = json.dumps(payload).encode("utf-8")
+        self.send_response(status_code)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _read_json_body(self):
+        raw_len = self.headers.get("Content-Length", "0")
+        try:
+            content_length = int(raw_len)
+        except ValueError:
+            self._send_json(400, {"status": "error", "message": "Invalid Content-Length header"})
+            return None
+        if content_length < 0 or content_length > MAX_POST_BYTES:
+            self._send_json(413, {"status": "error", "message": "Request body too large or invalid"})
+            return None
+        post_body = self.rfile.read(content_length) if content_length else b""
+        if not post_body:
+            return {}
+        try:
+            data = json.loads(post_body.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            self._send_json(400, {"status": "error", "message": "Malformed JSON payload"})
+            return None
+        if not isinstance(data, dict):
+            self._send_json(400, {"status": "error", "message": "JSON payload must be an object"})
+            return None
+        return data
+
     def end_headers(self):
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
@@ -348,9 +406,13 @@ class PortalHTTPRequestHandler(SimpleHTTPRequestHandler):
 
     def do_HEAD(self):
         clean_path = self.path.split("?")[0]
+        if self._is_private_path(clean_path):
+            self.send_error(403, "Forbidden")
+            return
         if clean_path in ["/api/export-submissions-xlsx", "/api/export-submissions.xlsx"]:
             ensure_files_initialized()
-            file_len = os.path.getsize(XLSX_FILE) if os.path.exists(XLSX_FILE) else 0
+            with FILE_LOCK:
+                file_len = os.path.getsize(XLSX_FILE) if os.path.exists(XLSX_FILE) else 0
             self.send_response(200)
             self.send_header("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
             self.send_header("Content-Disposition", 'attachment; filename="student_portal_submissions.xlsx"')
@@ -360,7 +422,8 @@ class PortalHTTPRequestHandler(SimpleHTTPRequestHandler):
 
         if clean_path in ["/api/export-submissions", "/api/export-submissions-csv", "/api/export-submissions.csv"]:
             ensure_files_initialized()
-            file_len = os.path.getsize(CSV_FILE) if os.path.exists(CSV_FILE) else 0
+            with FILE_LOCK:
+                file_len = os.path.getsize(CSV_FILE) if os.path.exists(CSV_FILE) else 0
             self.send_response(200)
             self.send_header("Content-Type", "text/csv; charset=utf-8")
             self.send_header("Content-Disposition", 'attachment; filename="student_portal_submissions.csv"')
@@ -371,13 +434,17 @@ class PortalHTTPRequestHandler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         clean_path = self.path.split("?")[0]
+        if self._is_private_path(clean_path):
+            self.send_error(403, "Forbidden")
+            return
         
         # Native Excel .XLSX download
         if clean_path in ["/api/export-submissions-xlsx", "/api/export-submissions.xlsx"]:
             ensure_files_initialized()
             try:
-                with open(XLSX_FILE, "rb") as f:
-                    content = f.read()
+                with FILE_LOCK:
+                    with open(XLSX_FILE, "rb") as f:
+                        content = f.read()
                 self.send_response(200)
                 self.send_header("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
                 self.send_header("Content-Disposition", 'attachment; filename="student_portal_submissions.xlsx"')
@@ -393,8 +460,9 @@ class PortalHTTPRequestHandler(SimpleHTTPRequestHandler):
         if clean_path in ["/api/export-submissions", "/api/export-submissions-csv", "/api/export-submissions.csv"]:
             ensure_files_initialized()
             try:
-                with open(CSV_FILE, "rb") as f:
-                    content = f.read()
+                with FILE_LOCK:
+                    with open(CSV_FILE, "rb") as f:
+                        content = f.read()
                 self.send_response(200)
                 self.send_header("Content-Type", "text/csv; charset=utf-8")
                 self.send_header("Content-Disposition", 'attachment; filename="student_portal_submissions.csv"')
@@ -421,10 +489,11 @@ class PortalHTTPRequestHandler(SimpleHTTPRequestHandler):
             ensure_files_initialized()
             rows = []
             try:
-                with open(CSV_FILE, "r", encoding="utf-8-sig") as f:
-                    reader = csv.DictReader(f)
-                    for r in reader:
-                        rows.append(r)
+                with FILE_LOCK:
+                    with open(CSV_FILE, "r", encoding="utf-8-sig") as f:
+                        reader = csv.DictReader(f)
+                        for r in reader:
+                            rows.append(r)
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json")
                 self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
@@ -443,28 +512,22 @@ class PortalHTTPRequestHandler(SimpleHTTPRequestHandler):
 
         # Save Config (Google Sync URL / Notification Preferences)
         if clean_path == "/api/config":
-            content_length = int(self.headers.get("Content-Length", 0))
-            post_body = self.rfile.read(content_length)
+            data = self._read_json_body()
+            if data is None:
+                return
             try:
-                data = json.loads(post_body.decode("utf-8")) if post_body else {}
                 updated = save_config(data)
-                self.send_response(200)
-                self.send_header("Content-Type", "application/json")
-                self.end_headers()
-                self.wfile.write(json.dumps({"status": "success", "config": updated}).encode("utf-8"))
+                self._send_json(200, {"status": "success", "config": updated})
             except Exception as e:
-                self.send_response(500)
-                self.send_header("Content-Type", "application/json")
-                self.end_headers()
-                self.wfile.write(json.dumps({"status": "error", "message": str(e)}).encode("utf-8"))
+                self._send_json(500, {"status": "error", "message": str(e)})
             return
 
         # Trigger Test Notification
         if clean_path == "/api/test-notification":
-            content_length = int(self.headers.get("Content-Length", 0))
-            post_body = self.rfile.read(content_length)
+            data = self._read_json_body()
+            if data is None:
+                return
             try:
-                data = json.loads(post_body.decode("utf-8")) if post_body else {}
                 test_name = data.get("name", "Test Lead (Aarav Banerjee)")
                 test_prog = data.get("program", "B.Tech Computer Science & Engineering")
                 test_lead = {
@@ -479,36 +542,25 @@ class PortalHTTPRequestHandler(SimpleHTTPRequestHandler):
                 }
                 send_desktop_notification("🔔 TIU Notification Test", f"Real-time alerts active for {test_name}")
                 forward_to_google_webhook(test_lead)
-                self.send_response(200)
-                self.send_header("Content-Type", "application/json")
-                self.end_headers()
-                self.wfile.write(json.dumps({"status": "success", "message": "Notification dispatched", "testLead": test_lead}).encode("utf-8"))
+                self._send_json(200, {"status": "success", "message": "Notification dispatched", "testLead": test_lead})
             except Exception as e:
-                self.send_response(500)
-                self.send_header("Content-Type", "application/json")
-                self.end_headers()
-                self.wfile.write(json.dumps({"status": "error", "message": str(e)}).encode("utf-8"))
+                self._send_json(500, {"status": "error", "message": str(e)})
             return
 
-        if self.path.startswith("/api/submit"):
+        if clean_path.startswith("/api/submit"):
             cfg = load_config()
             if not cfg.get("accepting_submissions", True):
-                self.send_response(403)
-                self.send_header("Content-Type", "application/json")
-                self.end_headers()
-                self.wfile.write(json.dumps({
+                self._send_json(403, {
                     "status": "closed",
                     "message": cfg.get("closed_message", "Admissions and inquiries are currently closed for new submissions.")
-                }).encode("utf-8"))
+                })
                 return
 
-            content_length = int(self.headers.get("Content-Length", 0))
-            post_body = self.rfile.read(content_length)
-            
+            data = self._read_json_body()
+            if data is None:
+                return
             try:
-                data = json.loads(post_body.decode("utf-8")) if post_body else {}
                 saved_row = append_submission_to_sheets(data)
-                
                 response_data = {
                     "status": "success",
                     "message": "Student details automatically stored in Excel sheet",
@@ -517,17 +569,10 @@ class PortalHTTPRequestHandler(SimpleHTTPRequestHandler):
                     "csvFile": "student_portal_submissions.csv",
                     "savedRow": saved_row
                 }
-                
-                self.send_response(200)
-                self.send_header("Content-Type", "application/json")
-                self.end_headers()
-                self.wfile.write(json.dumps(response_data).encode("utf-8"))
+                self._send_json(200, response_data)
                 print(f"[EXCEL RECORDED] {data.get('type')}: {data.get('name')} ({data.get('phone')}) -> XLSX & CSV")
             except Exception as e:
-                self.send_response(500)
-                self.send_header("Content-Type", "application/json")
-                self.end_headers()
-                self.wfile.write(json.dumps({"status": "error", "message": str(e)}).encode("utf-8"))
+                self._send_json(500, {"status": "error", "message": str(e)})
             return
 
         self.send_error(404, "Endpoint Not Found")

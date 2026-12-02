@@ -3,6 +3,51 @@
  * Handles Mobile Menu, Sticky Navigation, and Number Counter Animations
  */
 
+const DEFAULT_GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzMbK0q5saMPhAwL79A216jVCk0FRy_8xU8uo0F51wH5qsr-bpWTttOhn4ylmpYB9Mf/exec';
+
+// Shared helper for floating widget leads (respects 403 closed lock, avoids duplicate local/cloud writes)
+async function submitWidgetLead(payload, emailSubject) {
+  const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  let localSaved = false;
+
+  if (isLocal) {
+    try {
+      const res = await fetch('/api/submit-portal', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (res.status === 403) {
+        const data = await res.json().catch(() => ({}));
+        return { closed: true, message: data.message || 'Admissions and inquiries are currently closed.' };
+      }
+      if (res.ok) localSaved = true;
+    } catch {}
+  }
+
+  if (!localSaved) {
+    const googleScript = localStorage.getItem('tiu_google_webhook_url') || DEFAULT_GOOGLE_SCRIPT_URL;
+    fetch(googleScript, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).catch(() => {});
+
+    fetch('https://formsubmit.co/ajax/ujjwal316198@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        ...payload,
+        _subject: emailSubject,
+        _template: 'table',
+        _captcha: 'false'
+      })
+    }).catch(() => {});
+  }
+  return { closed: false };
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
   initStickyHeader();
@@ -236,25 +281,23 @@ function initWhatsAppWidget() {
   badgeBtn.addEventListener('click', togglePopup);
   closeBtn.addEventListener('click', closePopup);
 
-  quickForm.addEventListener('submit', (e) => {
+  quickForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const text = (inputMsg.value || '').trim() || 'Hello, I have an admission inquiry regarding Techno India University.';
-    
-    // Log WhatsApp inquiry into real-time Excel ledger & notify
-    try {
-      fetch('/api/submit-portal', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'WhatsApp Chat Inquiry',
-          refId: 'TIU-WA-' + Math.floor(100000 + Math.random() * 900000),
-          phone: '',
-          name: 'WhatsApp Candidate',
-          message: text,
-          timestamp: new Date().toISOString()
-        })
-      }).catch(() => {});
-    } catch {}
+
+    const res = await submitWidgetLead({
+      type: 'WhatsApp Chat Inquiry',
+      refId: 'TIU-WA-' + Math.floor(100000 + Math.random() * 900000),
+      phone: '',
+      name: 'WhatsApp Candidate',
+      message: text,
+      timestamp: new Date().toISOString()
+    }, '💬 [TIU WhatsApp Inquiry] Prospective Candidate');
+
+    if (res.closed) {
+      alert(res.message);
+      return;
+    }
 
     const encoded = encodeURIComponent(text);
     window.open(`https://wa.me/919876543210?text=${encoded}`, '_blank');
@@ -415,7 +458,7 @@ function initCallWidget() {
 
   closeBtn.addEventListener('click', closeModal);
 
-  callbackForm.addEventListener('submit', (e) => {
+  callbackForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const phone = (callbackPhone.value || '').trim().replace(/^(\+91|0)/, '').replace(/[\s-]/g, '');
     const phoneRegex = /^[6-9]\d{9}$/;
@@ -425,7 +468,6 @@ function initCallWidget() {
     }
     callbackPhone.classList.remove('border-rose-500');
 
-    // Transmit callback request to Excel recording backend
     const callbackPayload = {
       type: 'Helpline Callback Request',
       refId: 'TIU-CALL-' + Math.floor(100000 + Math.random() * 900000),
@@ -435,39 +477,16 @@ function initCallWidget() {
       timestamp: new Date().toISOString()
     };
 
-    const endpoints = ['/api/submit-portal', 'http://localhost:8000/api/submit-portal'];
-    endpoints.forEach(ep => {
-      fetch(ep, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(callbackPayload)
-      }).catch(() => {});
-    });
+    const res = await submitWidgetLead(callbackPayload, `📞 [TIU Helpline Callback] Candidate: ${phone}`);
+    if (res.closed) {
+      callbackMsg.textContent = res.message;
+      callbackMsg.className = 'text-[11px] text-rose-600 font-semibold mt-1';
+      callbackMsg.classList.remove('hidden');
+      return;
+    }
 
-    // Also dispatch to Google Sheets / Webhook
-    try {
-      const googleScript = localStorage.getItem('tiu_google_webhook_url');
-      if (googleScript && googleScript.includes('script.google.com')) {
-        fetch(googleScript, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(callbackPayload)
-        }).catch(() => {});
-      } else {
-        fetch('https://formsubmit.co/ajax/ujjwal316198@gmail.com', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            ...callbackPayload,
-            _subject: `📞 [TIU Helpline Callback] Candidate: ${phone}`,
-            _template: 'table',
-            _captcha: 'false'
-          })
-        }).catch(() => {});
-      }
-    } catch {}
-
+    callbackMsg.textContent = '✓ Callback requested! Counselor will call you shortly.';
+    callbackMsg.className = 'text-[11px] text-emerald-600 font-semibold mt-1';
     callbackMsg.classList.remove('hidden');
     callbackPhone.value = '';
     setTimeout(() => {

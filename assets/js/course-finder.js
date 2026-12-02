@@ -116,7 +116,27 @@ const FALLBACK_PROGRAMS = [
   }
 ];
 
+const HASH_TO_SCHOOL = {
+  engineering: 'engineering',
+  cs: 'computer-applications',
+  management: 'management',
+  pharmacy: 'pharmacy',
+  law: 'law',
+  nursing: 'allied-health',
+  health: 'allied-health',
+  science: 'sciences',
+  architecture: 'architecture',
+  humanities: 'sciences',
+  commerce: 'commerce',
+  design: 'design'
+};
+
 let allPrograms = [];
+
+function getHashSchoolFilter() {
+  const hash = window.location.hash.replace('#', '').toLowerCase();
+  return HASH_TO_SCHOOL[hash] || '';
+}
 
 async function loadPrograms() {
   try {
@@ -126,7 +146,6 @@ async function loadPrograms() {
   } catch (err) {
     allPrograms = FALLBACK_PROGRAMS;
   }
-  renderPrograms(allPrograms);
   setupFilters();
 }
 
@@ -197,18 +216,20 @@ function setupFilters() {
   const searchInput = document.getElementById('course-search');
   const levelButtons = document.querySelectorAll('.filter-level-btn');
   let currentLevel = 'all';
+  let currentSchool = getHashSchoolFilter();
 
   function applyFilters() {
     const query = (searchInput?.value || '').toLowerCase().trim();
     const cleanQuery = query.replace(/[^a-z0-9]/g, '');
     const filtered = allPrograms.filter(prog => {
       const matchesLevel = (currentLevel === 'all') || (prog.degreeLevel === currentLevel);
+      const matchesSchool = !currentSchool || (prog.schoolId === currentSchool);
       const cleanName = prog.name.toLowerCase().replace(/[^a-z0-9]/g, '');
       const matchesQuery = !cleanQuery ||
         cleanName.includes(cleanQuery) ||
         prog.school.toLowerCase().includes(query) ||
         (prog.specializations && prog.specializations.some(s => s.toLowerCase().replace(/[^a-z0-9]/g, '').includes(cleanQuery)));
-      return matchesLevel && matchesQuery;
+      return matchesLevel && matchesSchool && matchesQuery;
     });
     renderPrograms(filtered);
   }
@@ -216,6 +237,11 @@ function setupFilters() {
   if (searchInput) {
     searchInput.addEventListener('input', applyFilters);
   }
+
+  window.addEventListener('hashchange', () => {
+    currentSchool = getHashSchoolFilter();
+    applyFilters();
+  });
 
   levelButtons.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -227,9 +253,17 @@ function setupFilters() {
       btn.classList.remove('bg-white', 'text-slate-700', 'border');
 
       currentLevel = btn.getAttribute('data-level');
+      if (currentLevel === 'all') {
+        currentSchool = '';
+        if (window.location.hash && history.replaceState) {
+          history.replaceState(null, null, window.location.pathname);
+        }
+      }
       applyFilters();
     });
   });
+
+  applyFilters();
 }
 
 document.addEventListener('DOMContentLoaded', loadPrograms);
