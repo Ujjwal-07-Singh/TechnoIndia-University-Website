@@ -181,15 +181,15 @@ function initWhatsAppWidget() {
         💬 Chat on WhatsApp
       </span>
 
-      <!-- Badge Notification Counter -->
-      <span id="whatsapp-badge-count" class="absolute -top-1 -right-1 w-5 h-5 bg-rose-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow">
-        1
-      </span>
-
       <!-- Button -->
-      <button id="whatsapp-badge-btn" class="w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white shadow-2xl flex items-center justify-center text-3xl transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-4 focus:ring-emerald-300" aria-label="Open WhatsApp admission chat">
+      <button id="whatsapp-badge-btn" class="relative z-10 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white shadow-2xl flex items-center justify-center text-3xl transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-4 focus:ring-emerald-300" aria-label="Open WhatsApp admission chat">
         <i class="fa-brands fa-whatsapp"></i>
       </button>
+
+      <!-- Badge Notification Counter (in front of button) -->
+      <span id="whatsapp-badge-count" class="absolute -top-1 -right-1 z-20 pointer-events-none w-5 h-5 bg-rose-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow-md ring-2 ring-white">
+        1
+      </span>
     </div>
   `;
 
