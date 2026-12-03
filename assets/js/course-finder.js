@@ -241,6 +241,9 @@ function setupFilters() {
   window.addEventListener('hashchange', () => {
     currentSchool = getHashSchoolFilter();
     applyFilters();
+    if (currentSchool) {
+      document.getElementById('courses-grid')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   });
 
   levelButtons.forEach(btn => {
@@ -264,6 +267,11 @@ function setupFilters() {
   });
 
   applyFilters();
+  if (currentSchool) {
+    setTimeout(() => {
+      document.getElementById('courses-grid')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+  }
 }
 
 document.addEventListener('DOMContentLoaded', loadPrograms);

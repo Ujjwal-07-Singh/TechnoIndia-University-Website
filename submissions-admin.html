@@ -310,7 +310,7 @@
             <span class="w-6 h-6 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center shrink-0 text-xs">2</span>
             <div class="space-y-1">
               <p class="font-semibold text-slate-800">Deploy as Web App in your Google Account</p>
-              <p class="text-slate-500">Go to <a href="https://script.google.com/" target="_blank" class="text-blue-600 underline font-bold">script.google.com</a> (or in Google Sheets -> Extensions -> Apps Script). Paste the code, click <strong>Deploy -> New deployment -> Web app -> Anyone</strong>, and copy the Web App URL.</p>
+              <p class="text-slate-500">Go to <a href="https://script.google.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline font-bold">script.google.com</a> (or in Google Sheets -> Extensions -> Apps Script). Paste the code, click <strong>Deploy -> New deployment -> Web app -> Anyone</strong>, and copy the Web App URL.</p>
             </div>
           </div>
 
@@ -337,10 +337,10 @@
         </div>
 
         <div class="flex items-center justify-between pt-2 border-t border-slate-200">
-          <a href="https://sheets.new" target="_blank" class="text-slate-600 hover:text-blue-700 font-semibold flex items-center gap-1">
+          <a href="https://sheets.new" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-blue-700 font-semibold flex items-center gap-1">
             <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> Open Blank Google Sheet
           </a>
-          <a href="https://slides.new" target="_blank" class="text-slate-600 hover:text-amber-700 font-semibold flex items-center gap-1">
+          <a href="https://slides.new" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-amber-700 font-semibold flex items-center gap-1">
             <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> Open Blank Google Slides
           </a>
         </div>
@@ -453,52 +453,75 @@
     }
 
     // --- Core Data Fetch & Real-Time Sync Loop ---
+    function normalizeRecord(r) {
+      return {
+        timestamp: r['Timestamp'] || r.timestamp || '',
+        type: r['Submission Type'] || r.type || 'Admission Inquiry',
+        refId: r['Reference ID'] || r.refId || '',
+        name: r['Full Name'] || r.name || '',
+        email: r['Email Address'] || r.email || '',
+        phone: r['Phone Number'] || r.phone || '',
+        program: r['Program of Interest'] || r.program || '',
+        city: r['City / State'] || r.city || '',
+        message: r['Subject / Message'] || r.message || ''
+      };
+    }
+
+    function loadStaticCacheMode(reason) {
+      clearInterval(pollInterval);
+      isLivePolling = false;
+      liveIndicator.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-300 bg-amber-950/80 px-2.5 py-0.5 rounded-full border border-amber-500/30';
+      liveText.textContent = 'Browser Cache Mode (Static)';
+      try {
+        const cached = JSON.parse(localStorage.getItem('tiu_portal_submissions') || '[]');
+        allRecords = Array.isArray(cached) ? cached.map(normalizeRecord) : [];
+      } catch {
+        allRecords = [];
+      }
+      isInitialLoad = false;
+      updateMetrics();
+      applyFilterAndSearch();
+      document.getElementById('last-sync-time').textContent = reason || 'Local server offline • Showing browser cache';
+    }
+
     async function fetchSubmissions() {
       try {
         const res = await fetch('/api/submissions', { cache: 'no-store' });
-        if (res.ok) {
-          const list = await res.json();
-          if (Array.isArray(list)) {
-            const parsed = list.map(r => ({
-              timestamp: r['Timestamp'] || r.timestamp || '',
-              type: r['Submission Type'] || r.type || 'Admission Inquiry',
-              refId: r['Reference ID'] || r.refId || '',
-              name: r['Full Name'] || r.name || '',
-              email: r['Email Address'] || r.email || '',
-              phone: r['Phone Number'] || r.phone || '',
-              program: r['Program of Interest'] || r.program || '',
-              city: r['City / State'] || r.city || '',
-              message: r['Subject / Message'] || r.message || ''
-            }));
+        if (!res.ok) {
+          loadStaticCacheMode('Static host • Viewing browser cache');
+          return;
+        }
+        const list = await res.json();
+        if (Array.isArray(list)) {
+          const parsed = list.map(normalizeRecord);
 
-            // Detect newly arrived submissions
-            const newLeads = [];
-            parsed.forEach(row => {
-              if (row.refId && !knownRefIds.has(row.refId)) {
-                if (!isInitialLoad) {
-                  newLeads.push(row);
-                }
-                knownRefIds.add(row.refId);
+          const newLeads = [];
+          parsed.forEach(row => {
+            if (row.refId && !knownRefIds.has(row.refId)) {
+              if (!isInitialLoad) {
+                newLeads.push(row);
               }
-            });
-
-            allRecords = parsed;
-
-            if (newLeads.length > 0) {
-              const latest = newLeads[newLeads.length - 1];
-              playChimeSound();
-              showToast('🚨 New Lead Received!', `${latest.name} — ${latest.program || latest.type}`);
-              triggerDesktopNotification(latest.name, latest.program || latest.type);
+              knownRefIds.add(row.refId);
             }
+          });
 
-            isInitialLoad = false;
-            updateMetrics();
-            applyFilterAndSearch();
-            document.getElementById('last-sync-time').textContent = 'Synced: ' + new Date().toLocaleTimeString();
+          allRecords = parsed;
+
+          if (newLeads.length > 0) {
+            const latest = newLeads[newLeads.length - 1];
+            playChimeSound();
+            showToast('🚨 New Lead Received!', `${latest.name} — ${latest.program || latest.type}`);
+            triggerDesktopNotification(latest.name, latest.program || latest.type);
           }
+
+          isInitialLoad = false;
+          updateMetrics();
+          applyFilterAndSearch();
+          document.getElementById('last-sync-time').textContent = 'Synced: ' + new Date().toLocaleTimeString();
         }
       } catch (err) {
         console.warn('Real-time sync polling notice:', err);
+        if (isInitialLoad) loadStaticCacheMode('Server offline • Viewing browser cache');
       }
     }
 
@@ -821,6 +844,8 @@
             newState ? '🟢 Submissions Open' : '🔴 Submissions Closed',
             newState ? 'The website is now accepting student inquiries.' : 'New responses are paused. Forms will display the closed notice.'
           );
+        } else {
+          showToast('⚠️ Local Server Required', 'Use server.py (localhost) or edit portal_config.json to toggle live closed state.');
         }
       } catch (err) {
         alert('Could not update response status: ' + err);
@@ -868,7 +893,6 @@
           webhookStatusMsg.textContent = '✅ Saved! Sending test lead to your Google Account...';
           webhookStatusMsg.className = 'text-[11px] text-emerald-600 font-bold';
           
-          // Test dispatch
           await fetch('/api/test-notification', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -877,6 +901,11 @@
           
           showToast('✅ Google Webhook Connected', 'Test lead sent to ujjwal316198@gmail.com!');
           setTimeout(() => closeModal(), 1800);
+        } else {
+          localStorage.setItem('tiu_google_webhook_url', url);
+          webhookStatusMsg.textContent = '✅ Saved to browser cache (static host).';
+          webhookStatusMsg.className = 'text-[11px] text-emerald-600 font-bold';
+          showToast('✅ Saved in Browser', 'Forms on this browser will post to your Google Webhook URL.');
         }
       } catch (e) {
         alert('Error saving webhook: ' + e);
@@ -901,6 +930,35 @@
         alert('You can also find the script file in your workspace: google-sheets-sync.gs');
       }
     });
+
+    // Fallback export links when on static host (Vercel / GitHub Pages)
+    if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+      document.querySelectorAll('a[href^="/api/export-submissions"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          if (!allRecords.length) {
+            alert('No cached student records in this browser yet.');
+            return;
+          }
+          const escCsv = (v) => {
+            let s = String(v ?? '');
+            if (s && (/^[=@\t\r]/.test(s) || (/^[+-]/.test(s) && !/^\+\d[\d\s-]*$/.test(s)))) s = "'" + s;
+            return '"' + s.replace(/"/g, '""') + '"';
+          };
+          const headers = ['Timestamp', 'Submission Type', 'Reference ID', 'Full Name', 'Email Address', 'Phone Number', 'Program of Interest', 'City / State', 'Subject / Message'];
+          const rows = allRecords.map(r => [r.timestamp, r.type, r.refId, r.name, r.email, r.phone, r.program, r.city, r.message].map(escCsv).join(','));
+          const blob = new Blob(['\uFEFF' + [headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'student_portal_submissions.csv';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+      });
+    }
 
     // Initial Start
     document.addEventListener('DOMContentLoaded', () => {

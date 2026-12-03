@@ -7,22 +7,26 @@
 document.addEventListener('DOMContentLoaded', () => {
   initAdmissionForm();
   initContactForm();
+  initStaticExportLinks();
 });
 
-// Helper: Save submission to local storage and submit to backend Excel recording endpoint
-async function persistStudentSubmission(payload) {
-  // 1. Client-side LocalStorage cache
-  try {
-    const existing = JSON.parse(localStorage.getItem('tiu_portal_submissions') || '[]');
-    existing.push(payload);
-    localStorage.setItem('tiu_portal_submissions', JSON.stringify(existing));
-  } catch (err) {
-    console.warn('LocalStorage error:', err);
-  }
+// Intercept /api/export-submissions* links on static hosts (Vercel / GitHub Pages) to avoid 404
+function initStaticExportLinks() {
+  const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  if (isLocal) return;
+  document.querySelectorAll('a[href^="/api/export-submissions"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      downloadSubmissionsAsExcel();
+    });
+  });
+}
 
-  // 2. Transmit to server if running in local environment
+// Helper: Check closed status, save to LocalStorage & backend Excel, and forward to Google Sheet/email
+async function persistStudentSubmission(payload) {
   const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
   let localSaved = false;
+
   if (isLocal) {
     try {
       const response = await fetch('/api/submit-portal', {
@@ -42,6 +46,25 @@ async function persistStudentSubmission(payload) {
     } catch (err) {
       console.info('Local server offline; proceeding with cloud webhook:', err);
     }
+  } else {
+    try {
+      const cfgRes = await fetch('portal_config.json', { cache: 'no-store' });
+      if (cfgRes.ok) {
+        const cfg = await cfgRes.json();
+        if (cfg.accepting_submissions === false) {
+          return { closed: true, message: cfg.closed_message || 'Admissions are currently closed for new submissions.' };
+        }
+      }
+    } catch {}
+  }
+
+  // Client-side LocalStorage cache (saved only when open for submissions)
+  try {
+    const existing = JSON.parse(localStorage.getItem('tiu_portal_submissions') || '[]');
+    existing.push(payload);
+    localStorage.setItem('tiu_portal_submissions', JSON.stringify(existing));
+  } catch (err) {
+    console.warn('LocalStorage error:', err);
   }
 
   // 3. Google Apps Script Web App & Public Cloud Dispatch (skip duplicate Google Sheet post when server already forwarded)
@@ -93,59 +116,95 @@ async function persistStudentSubmission(payload) {
   }
 }
 
-// Export stored submissions as downloadable Excel spreadsheet (.xlsx or .csv)
+// Export stored submissions as downloadable Excel spreadsheet (.xlsx locally, .csv fallback on static hosts)
 function downloadSubmissionsAsExcel() {
-  try {
-    // Try server native XLSX endpoint first
+  const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  if (isLocal) {
     window.location.href = '/api/export-submissions-xlsx';
-  } catch {
-    // Fallback to client-side CSV download
-    const existing = JSON.parse(localStorage.getItem('tiu_portal_submissions') || '[]');
-    if (!existing.length) {
-      alert('No student submissions recorded yet.');
-      return;
-    }
-    const headers = ['Timestamp', 'Type', 'Reference ID', 'Name', 'Email', 'Phone', 'Program', 'City', 'Message'];
-    const rows = existing.map(e => [
-      `"${e.timestamp || ''}"`,
-      `"${e.type || ''}"`,
-      `"${e.refId || ''}"`,
-      `"${e.name || ''}"`,
-      `"${e.email || ''}"`,
-      `"${e.phone || ''}"`,
-      `"${e.program || ''}"`,
-      `"${e.city || ''}"`,
-      `"${(e.message || '').replace(/"/g, '""')}"`
-    ]);
-    const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.setAttribute('href', url);
-    link.setAttribute('download', 'student_portal_submissions.csv');
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    return;
   }
+
+  const existing = JSON.parse(localStorage.getItem('tiu_portal_submissions') || '[]');
+  if (!existing.length) {
+    alert('No student submissions recorded in this browser yet.');
+    return;
+  }
+  const sanitizeCsv = (val) => {
+    let s = String(val ?? '');
+    if (s && (/^[=@\t\r]/.test(s) || (/^[+-]/.test(s) && !/^\+\d[\d\s-]*$/.test(s)))) {
+      s = "'" + s;
+    }
+    return `"${s.replace(/"/g, '""')}"`;
+  };
+  const headers = ['Timestamp', 'Type', 'Reference ID', 'Name', 'Email', 'Phone', 'Program', 'City', 'Message'];
+  const rows = existing.map(e => [
+    sanitizeCsv(e.timestamp),
+    sanitizeCsv(e.type),
+    sanitizeCsv(e.refId),
+    sanitizeCsv(e.name),
+    sanitizeCsv(e.email),
+    sanitizeCsv(e.phone),
+    sanitizeCsv(e.program),
+    sanitizeCsv(e.city),
+    sanitizeCsv(e.message)
+  ]);
+  const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.setAttribute('href', url);
+  link.setAttribute('download', 'student_portal_submissions.csv');
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function initAdmissionForm() {
   const form = document.getElementById('admission-inquiry-form');
   if (!form) return;
 
-  // Auto-populate program if query param present
+  // Auto-populate program if query param present (token-scored so "in/of/hons" variants match cleanly)
   const urlParams = new URLSearchParams(window.location.search);
   const progParam = urlParams.get('program');
   const courseSelect = document.getElementById('inquiry-course');
   if (progParam && courseSelect) {
-    const cleanParam = progParam.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const tokenize = (s) => {
+      const stop = new Set(['in', 'of', 'and', 'for', 'the', 'with', 'hons', 'year', 'integrated', 'bachelor', 'master', 'doctor', 'philosophy', 'diploma']);
+      return s.toLowerCase()
+        .replace(/b\.?tech/g, 'btech')
+        .replace(/m\.?tech/g, 'mtech')
+        .replace(/ph\.?d/g, 'phd')
+        .replace(/b\.?pharm/g, 'bpharm')
+        .replace(/m\.?pharm/g, 'mpharm')
+        .replace(/d\.?pharm/g, 'dpharm')
+        .replace(/b\.?arch/g, 'barch')
+        .replace(/b\.?des/g, 'bdes')
+        .replace(/b\.?com/g, 'bcom')
+        .replace(/m\.?com/g, 'mcom')
+        .replace(/ll\.?m/g, 'llm')
+        .replace(/b\.?a\.?\s*ll\.?b/g, 'ballb')
+        .replace(/b\.?b\.?a\.?\s*ll\.?b/g, 'bballb')
+        .replace(/\bml\b/g, 'machine learning')
+        .replace(/\bai\b/g, 'artificial intelligence')
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim().split(/\s+/)
+        .filter(w => w && !stop.has(w));
+    };
+    const qTokens = tokenize(progParam);
+    let bestOpt = null;
+    let bestScore = 0;
     for (let opt of courseSelect.options) {
-      const cleanOpt = (opt.value + ' ' + opt.text).toLowerCase().replace(/[^a-z0-9]/g, '');
-      if (cleanOpt.includes(cleanParam) || cleanParam.includes(cleanOpt.slice(0, 10))) {
-        opt.selected = true;
-        break;
+      if (!opt.value) continue;
+      const oSet = new Set(tokenize(opt.value + ' ' + opt.text));
+      const overlap = qTokens.filter(t => oSet.has(t)).length;
+      const score = qTokens.length ? (overlap / qTokens.length) + (overlap / oSet.size) * 0.5 : 0;
+      if (overlap >= 1 && score > bestScore) {
+        bestScore = score;
+        bestOpt = opt;
       }
     }
+    if (bestOpt) bestOpt.selected = true;
   }
 
   form.addEventListener('submit', async (e) => {

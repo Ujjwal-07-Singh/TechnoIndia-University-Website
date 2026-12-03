@@ -5,7 +5,7 @@
 
 const DEFAULT_GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzMbK0q5saMPhAwL79A216jVCk0FRy_8xU8uo0F51wH5qsr-bpWTttOhn4ylmpYB9Mf/exec';
 
-// Shared helper for floating widget leads (respects 403 closed lock, avoids duplicate local/cloud writes)
+// Shared helper for floating widget leads (respects closed lock on local & static hosts, avoids duplicates)
 async function submitWidgetLead(payload, emailSubject) {
   const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
   let localSaved = false;
@@ -23,7 +23,24 @@ async function submitWidgetLead(payload, emailSubject) {
       }
       if (res.ok) localSaved = true;
     } catch {}
+  } else {
+    try {
+      const cfgRes = await fetch('portal_config.json', { cache: 'no-store' });
+      if (cfgRes.ok) {
+        const cfg = await cfgRes.json();
+        if (cfg.accepting_submissions === false) {
+          return { closed: true, message: cfg.closed_message || 'Admissions and inquiries are currently closed.' };
+        }
+      }
+    } catch {}
   }
+
+  // Persist to localStorage cache so client CSV export & static admin ledger can display widget leads
+  try {
+    const existing = JSON.parse(localStorage.getItem('tiu_portal_submissions') || '[]');
+    existing.push(payload);
+    localStorage.setItem('tiu_portal_submissions', JSON.stringify(existing));
+  } catch {}
 
   if (!localSaved) {
     const googleScript = localStorage.getItem('tiu_google_webhook_url') || DEFAULT_GOOGLE_SCRIPT_URL;
