@@ -540,8 +540,9 @@ function init3DEffects() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   if (window.matchMedia('(hover: hover)').matches) {
-    const selector = '.tiu-card, article, .bg-white.rounded-2xl:not(#helpline-modal):not(#whatsapp-popup), .bg-white.rounded-3xl';
+    const selector = '.tiu-card, article, .bg-white.rounded-2xl:not(#helpline-modal):not(#whatsapp-popup):not(.tiu-3d-face), .bg-white.rounded-3xl:not(.tiu-3d-face)';
     document.addEventListener('mousemove', (e) => {
+      if (e.target.closest('.tiu-3d-flip-scene')) return;
       const card = e.target.closest(selector);
       if (!card) return;
       const rect = card.getBoundingClientRect();

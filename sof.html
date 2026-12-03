@@ -73,13 +73,13 @@
 
   <!-- Main Sticky Header -->
   <header id="main-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md transition-all duration-300 border-b border-slate-200 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6">
       <div class="flex items-center justify-between h-20">
-        <a href="index.html" class="flex items-center gap-3 group shrink-0">
-          <img src="assets/logos/tiu-logo-4k.png" alt="Techno India University Logo" class="h-10 sm:h-12 w-auto max-w-[220px] sm:max-w-xs md:max-w-none group-hover:scale-105 transition-transform duration-200">
+        <a href="index.html" class="flex items-center gap-2 group shrink-0 -ml-1 xl:-ml-2">
+          <img src="assets/logos/tiu-logo-4k.png" alt="Techno India University Logo" class="h-9 sm:h-10 w-auto max-w-[180px] sm:max-w-[205px] group-hover:scale-105 transition-transform duration-200">
         </a>
 
-        <nav class="hidden xl:flex items-center gap-5 text-[13px] font-semibold text-slate-700">
+        <nav class="hidden xl:flex items-center gap-3.5 2xl:gap-5 text-[13px] font-semibold text-slate-700 whitespace-nowrap -ml-2">
           <a href="index.html" class="tiu-nav-link">Home</a>
           <a href="about.html" class="tiu-nav-link">Explore Us</a>
           <a href="academics.html" class="tiu-nav-link">Academics</a>
@@ -94,12 +94,12 @@
           <a href="contact.html" class="tiu-nav-link">Contact</a>
         </nav>
 
-        <div class="flex items-center gap-3">
-          <a href="index.html#semester-results-section" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-[#002147] bg-[#EBF3FA] border border-[#98CAEB]/60 hover:bg-[#98CAEB]/30 transition-colors">
+        <div class="flex items-center gap-2.5 shrink-0 whitespace-nowrap">
+          <a href="index.html#semester-results-section" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-[#002147] bg-[#EBF3FA] border border-[#98CAEB]/60 hover:bg-[#98CAEB]/30 transition-colors whitespace-nowrap shrink-0">
             <i class="fa-solid fa-graduation-cap text-[#ED2327]"></i>
             <span>Results</span>
           </a>
-          <a href="admissions.html#inquiry-section" class="btn-tiu-red hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white shadow-md hover:shadow-lg transition-all">
+          <a href="admissions.html#inquiry-section" class="btn-tiu-red hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white shadow-md hover:shadow-lg transition-all whitespace-nowrap shrink-0">
             <span>Apply SOF</span>
             <i class="fa-solid fa-arrow-right text-[10px]"></i>
           </a>
@@ -304,6 +304,8 @@
           title: "B.Tech CSE (AI & Machine Learning)",
           partner: "Powered by Google Cloud",
           duration: "4 Years • UG",
+          fee: "₹1,65,000 / year",
+          eligibility: "10+2 (PCM) min 60% • WBJEE / JEE Main / TNJEE",
           icon: "fa-brain",
           stack: "Vertex AI, PyTorch, TensorFlow, MLOps & GenAI Pipelines",
           careers: "AI Engineer, ML Systems Architect, Applied Research Engineer",
@@ -313,6 +315,8 @@
           title: "B.Tech CSE (Core Innovation Track)",
           partner: "Powered by Google",
           duration: "4 Years • UG",
+          fee: "₹1,60,000 / year",
+          eligibility: "10+2 (PCM) min 60% • WBJEE / JEE Main / TNJEE",
           icon: "fa-code",
           stack: "Algorithms, Distributed Systems, Go / TypeScript, GCP Cloud",
           careers: "Software Development Engineer, Platform Engineer",
@@ -322,6 +326,8 @@
           title: "B.Tech Cloud Computing & Data Science",
           partner: "IBM Co-Designed Track",
           duration: "4 Years • UG",
+          fee: "₹1,60,000 / year",
+          eligibility: "10+2 (PCM) min 60% • WBJEE / JEE Main / TNJEE",
           icon: "fa-server",
           stack: "Kubernetes, Docker, Terraform, Apache Spark & Data Engineering",
           careers: "Cloud Architect, DevOps / SRE Lead, Data Engineer",
@@ -331,6 +337,8 @@
           title: "B.Des Product & Interaction Design",
           partner: "Future Design Studio",
           duration: "4 Years • UG",
+          fee: "₹1,35,000 / year",
+          eligibility: "10+2 in any stream min 50% • Design Portfolio / Test",
           icon: "fa-pen-nib",
           stack: "Design Systems, Spatial 3D Prototyping, Figma, Motion UI",
           careers: "Product Designer, Design Technologist, UX Lead",
@@ -340,6 +348,8 @@
           title: "M.Tech Emerging Tech & AI Systems",
           partner: "Postgraduate Research",
           duration: "2 Years • PG",
+          fee: "₹1,25,000 / year",
+          eligibility: "B.Tech / B.E. / MCA with min 55% • GATE / TIU Test",
           icon: "fa-microchip",
           stack: "Foundation Models, Edge AI, Distributed Cloud & Quantum Labs",
           careers: "Principal AI Researcher, R&D Lead",
@@ -349,6 +359,8 @@
           title: "Ph.D. Interdisciplinary AI & Systems",
           partner: "SOF Doctoral Wing",
           duration: "3-5 Years • Ph.D.",
+          fee: "₹75,000 / year",
+          eligibility: "Master's Degree min 55% • UGC-NET / GATE / TIU-RET",
           icon: "fa-atom",
           stack: "Sponsored R&D, Scopus Publications, Defense & Industry Labs",
           careers: "Research Scientist, Deep-Tech Founder, Academic Faculty",
@@ -361,32 +373,37 @@
         grid.innerHTML = SOF_PROGRAMS.map((p) => `
           <div class="tiu-3d-flip-scene">
             <div class="tiu-3d-flip-card">
-              <div class="tiu-3d-face bg-[#05050A] text-white rounded-2xl p-6 border border-white/15 shadow-xl flex flex-col justify-between">
-                <div class="tiu-3d-depth flex items-center justify-between">
+              <div class="tiu-3d-face tiu-3d-front bg-[#05050A] text-white rounded-2xl p-6 border border-white/15 shadow-xl flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-2">
                   <span class="text-[11px] font-bold uppercase tracking-wider text-[#ED2327] bg-[#ED2327]/15 px-3 py-1 rounded-full border border-[#ED2327]/30">${p.partner}</span>
-                  <span class="text-xs text-slate-400 font-semibold">${p.duration}</span>
+                  <span class="text-xs text-slate-300 font-semibold">${p.duration}</span>
                 </div>
-                <div class="tiu-3d-depth my-4">
+                <div class="my-4">
                   <div class="w-12 h-12 rounded-xl bg-[#ED2327]/20 border border-[#ED2327]/40 text-[#ED2327] flex items-center justify-center text-xl mb-4">
                     <i class="fa-solid ${p.icon}"></i>
                   </div>
                   <h3 class="text-xl font-black leading-snug">${p.title}</h3>
+                  <p class="text-sm font-extrabold text-amber-400 mt-2">${p.fee}</p>
                 </div>
-                <div class="tiu-3d-depth text-xs text-slate-400 flex items-center justify-between pt-3 border-t border-white/10">
-                  <span>Hover or Tap to Flip 3D</span>
+                <div class="text-xs text-slate-400 flex items-center justify-between pt-3 border-t border-white/10">
+                  <span>Hover or Click once to view full fee &amp; syllabus</span>
                   <i class="fa-solid fa-rotate text-[#ED2327]"></i>
                 </div>
               </div>
 
               <div class="tiu-3d-face tiu-3d-back bg-white text-slate-900 rounded-2xl p-6 border-2 border-[#ED2327] shadow-2xl flex flex-col justify-between">
-                <div class="tiu-3d-depth">
-                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#ED2327]">SOF Curriculum Highlights</span>
-                  <h4 class="font-black text-lg mt-1">${p.title}</h4>
-                  <p class="text-xs text-slate-600 mt-3"><strong class="text-slate-900">Tech Stack:</strong> ${p.stack}</p>
-                  <p class="text-xs text-slate-600 mt-2"><strong class="text-slate-900">Roles:</strong> ${p.careers}</p>
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#ED2327]">${p.duration}</span>
+                    <span class="text-xs font-black text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">${p.fee}</span>
+                  </div>
+                  <h4 class="font-black text-base text-slate-900 mt-2">${p.title}</h4>
+                  <p class="text-xs text-slate-600 mt-2.5 leading-relaxed"><strong class="text-slate-900">Eligibility:</strong> ${p.eligibility}</p>
+                  <p class="text-xs text-slate-600 mt-1.5 leading-relaxed"><strong class="text-slate-900">Tech Stack:</strong> ${p.stack}</p>
+                  <p class="text-xs text-slate-600 mt-1.5 leading-relaxed"><strong class="text-slate-900">Careers:</strong> ${p.careers}</p>
                 </div>
-                <a href="admissions.html?program=${encodeURIComponent(p.query)}#inquiry-section" class="btn-tiu-red tiu-3d-depth block w-full py-2.5 text-center rounded-xl text-xs font-bold text-white">
-                  Apply for This SOF Track <i class="fa-solid fa-arrow-right ml-1"></i>
+                <a href="admissions.html?program=${encodeURIComponent(p.query)}#inquiry-section" class="btn-tiu-red block w-full py-2.5 text-center rounded-xl text-xs font-bold text-white mt-3">
+                  Apply Now (${p.fee}) <i class="fa-solid fa-arrow-right ml-1"></i>
                 </a>
               </div>
             </div>

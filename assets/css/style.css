@@ -228,8 +228,8 @@
 }
 
 .tiu-card:hover,
-.bg-white.rounded-2xl:not(#helpline-modal):not(#whatsapp-popup):hover,
-.bg-white.rounded-3xl:hover {
+.bg-white.rounded-2xl:not(#helpline-modal):not(#whatsapp-popup):not(.tiu-3d-face):hover,
+.bg-white.rounded-3xl:not(.tiu-3d-face):hover {
   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px) scale3d(1.01, 1.01, 1.01) !important;
   box-shadow: 0 22px 44px -10px rgba(0, 33, 71, 0.2), 0 8px 20px -4px rgba(237, 35, 39, 0.12) !important;
   border-color: #CBD5E1 !important;
@@ -395,9 +395,9 @@ textarea:focus {
 .tiu-3d-flip-card {
   position: relative;
   width: 100%;
-  min-height: 290px;
+  min-height: 360px;
   transform-style: preserve-3d;
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   cursor: pointer;
 }
 
@@ -411,15 +411,25 @@ textarea:focus {
   inset: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  transform-style: preserve-3d;
+}
+
+.tiu-3d-front {
+  pointer-events: auto;
 }
 
 .tiu-3d-back {
   transform: rotateY(180deg);
+  pointer-events: none;
 }
 
-.tiu-3d-depth {
-  transform: translateZ(28px);
+.tiu-3d-flip-scene:hover .tiu-3d-front,
+.tiu-3d-flip-card.is-flipped .tiu-3d-front {
+  pointer-events: none;
+}
+
+.tiu-3d-flip-scene:hover .tiu-3d-back,
+.tiu-3d-flip-card.is-flipped .tiu-3d-back {
+  pointer-events: auto;
 }
 
 /* Interactive 3D Rotating Tech Cube */
