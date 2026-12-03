@@ -283,8 +283,8 @@ def send_desktop_notification(title, message):
 
     def _notify():
         try:
-            clean_title = str(title).replace('"', '\\"')
-            clean_msg = str(message).replace('"', '\\"')
+            clean_title = " ".join(str(title).splitlines()).replace("\\", "\\\\").replace('"', '\\"')
+            clean_msg = " ".join(str(message).splitlines()).replace("\\", "\\\\").replace('"', '\\"')
             script = f'display notification "{clean_msg}" with title "{clean_title}" sound name "Glass"'
             subprocess.run(["osascript", "-e", script], capture_output=True, timeout=5)
         except Exception as e:

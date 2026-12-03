@@ -1,8 +1,8 @@
 [
   {
     "id": "not-01",
-    "title": "Admissions Open for Academic Session 2025-26 (UG, PG & Ph.D.)",
-    "date": "2025-05-15",
+    "title": "Admissions Open for Academic Session 2026-27 (UG, PG & Ph.D.)",
+    "date": "2026-05-15",
     "category": "Admission",
     "isUrgent": true,
     "summary": "Online applications are now invited for B.Tech, BCA, BBA, MBA, MCA, B.Pharm, Law and Doctoral programs for the upcoming academic session. Merit scholarships available.",
@@ -15,7 +15,7 @@
     "category": "Examination",
     "isUrgent": true,
     "summary": "The comprehensive schedule for Even Semester Theory and Practical Examinations has been published by the Controller of Examinations. Students must download their admit cards by May 20.",
-    "link": "#"
+    "link": "index.html#semester-results-section"
   },
   {
     "id": "not-03",
@@ -60,6 +60,6 @@
     "category": "Academic",
     "isUrgent": false,
     "summary": "All newly admitted students are requested to report for the physical induction ceremony and campus walkthrough as per department-wise schedules.",
-    "link": "#"
+    "link": "academics.html"
   }
 ]

@@ -91,6 +91,14 @@ function doPost(e) {
       sanitizeCell(message)
     ]);
     
+    function escHtml(v) {
+      return String(v == null ? "" : v)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     // 4. Send email alert to ujjwal316198@gmail.com
     try {
       MailApp.sendEmail({
@@ -101,13 +109,13 @@ function doPost(e) {
             <h2 style="color: #0A2540; margin-top: 0;">Techno India University</h2>
             <p style="font-size: 14px; color: #475569;">A new student inquiry has arrived and been logged in your Google Sheet in real time.</p>
             <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
-              <tr><td style="padding: 6px 0; font-weight: bold; width: 140px;">Reference ID:</td><td style="color: #2563eb; font-weight: bold;">${refId}</td></tr>
-              <tr><td style="padding: 6px 0; font-weight: bold;">Full Name:</td><td>${name}</td></tr>
-              <tr><td style="padding: 6px 0; font-weight: bold;">Phone:</td><td><a href="tel:${phone}">${phone}</a></td></tr>
-              <tr><td style="padding: 6px 0; font-weight: bold;">Email:</td><td><a href="mailto:${email}">${email}</a></td></tr>
-              <tr><td style="padding: 6px 0; font-weight: bold;">Program:</td><td>${program}</td></tr>
-              <tr><td style="padding: 6px 0; font-weight: bold;">City / State:</td><td>${city}</td></tr>
-              <tr><td style="padding: 6px 0; font-weight: bold;">Inquiry Note:</td><td>${message}</td></tr>
+              <tr><td style="padding: 6px 0; font-weight: bold; width: 140px;">Reference ID:</td><td style="color: #2563eb; font-weight: bold;">${escHtml(refId)}</td></tr>
+              <tr><td style="padding: 6px 0; font-weight: bold;">Full Name:</td><td>${escHtml(name)}</td></tr>
+              <tr><td style="padding: 6px 0; font-weight: bold;">Phone:</td><td><a href="tel:${escHtml(phone)}">${escHtml(phone)}</a></td></tr>
+              <tr><td style="padding: 6px 0; font-weight: bold;">Email:</td><td><a href="mailto:${escHtml(email)}">${escHtml(email)}</a></td></tr>
+              <tr><td style="padding: 6px 0; font-weight: bold;">Program:</td><td>${escHtml(program)}</td></tr>
+              <tr><td style="padding: 6px 0; font-weight: bold;">City / State:</td><td>${escHtml(city)}</td></tr>
+              <tr><td style="padding: 6px 0; font-weight: bold;">Inquiry Note:</td><td>${escHtml(message)}</td></tr>
             </table>
             <p style="font-size: 11px; color: #94a3b8; margin-top: 20px;">Logged at ${timestamp} • Directly saved to your Google Sheet.</p>
           </div>

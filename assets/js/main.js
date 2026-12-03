@@ -187,7 +187,7 @@ function initWhatsAppWidget() {
 
   container.innerHTML = `
     <!-- WhatsApp Pop-up Chat Window -->
-    <div id="whatsapp-popup" class="hidden mb-4 w-80 sm:w-88 max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden transform transition-all duration-300 ease-out origin-bottom-right scale-95 opacity-0">
+    <div id="whatsapp-popup" class="hidden mb-4 w-80 sm:w-96 max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden transform transition-all duration-300 ease-out origin-bottom-right scale-95 opacity-0">
       
       <!-- Chat Header -->
       <div class="bg-[#075E54] text-white p-4 flex items-center justify-between">
@@ -213,7 +213,7 @@ function initWhatsAppWidget() {
         <div class="bg-white p-3.5 rounded-2xl rounded-tl-sm shadow-sm text-slate-800 max-w-[90%] relative">
           <p class="font-bold text-[#075E54] text-[11px] mb-1">Techno India University Counselor</p>
           <p>👋 Hello! Welcome to Techno India University.</p>
-          <p class="mt-1.5">Are you looking for admissions guidance for <strong>2025-26</strong>, course eligibility, or fee details?</p>
+          <p class="mt-1.5">Are you looking for admissions guidance for <strong>2026-27</strong>, course eligibility, or fee details?</p>
           <p class="mt-1.5 font-medium text-slate-600">Chat with our counseling officer directly on WhatsApp!</p>
           <span class="block text-[10px] text-slate-400 text-right mt-1.5">Just now <i class="fa-solid fa-check-double text-blue-500 text-[9px] ml-0.5"></i></span>
         </div>
@@ -317,7 +317,7 @@ function initWhatsAppWidget() {
     }
 
     const encoded = encodeURIComponent(text);
-    window.open(`https://wa.me/919876543210?text=${encoded}`, '_blank');
+    window.open(`https://wa.me/919876543210?text=${encoded}`, '_blank', 'noopener,noreferrer');
     inputMsg.value = '';
     closePopup();
   });
@@ -477,7 +477,7 @@ function initCallWidget() {
 
   callbackForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const phone = (callbackPhone.value || '').trim().replace(/^(\+91|0)/, '').replace(/[\s-]/g, '');
+    const phone = (callbackPhone.value || '').trim().replace(/[\s()-]/g, '').replace(/^(?:\+?91(?=\d{10}$)|0)/, '');
     const phoneRegex = /^[6-9]\d{9}$/;
     if (!phoneRegex.test(phone)) {
       callbackPhone.classList.add('border-rose-500');

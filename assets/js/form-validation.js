@@ -235,7 +235,7 @@ function initAdmissionForm() {
 
     // Validate Phone (10 digits Indian format)
     const phoneRegex = /^[6-9]\d{9}$/;
-    const cleanPhone = phoneInput.value.trim().replace(/^(\+91|0)/, '').replace(/[\s-]/g, '');
+    const cleanPhone = phoneInput.value.trim().replace(/[\s()-]/g, '').replace(/^(?:\+?91(?=\d{10}$)|0)/, '');
     if (!cleanPhone || !phoneRegex.test(cleanPhone)) {
       showError(phoneInput, 'Please enter a valid 10-digit mobile number');
       isValid = false;
@@ -248,38 +248,44 @@ function initAdmissionForm() {
     }
 
     if (isValid) {
-      const refId = 'TIU-' + Math.floor(100000 + Math.random() * 900000);
-      const submissionData = {
-        type: 'Admission Inquiry',
-        refId: refId,
-        name: nameInput.value.trim(),
-        email: emailInput.value.trim(),
-        phone: cleanPhone,
-        program: courseInput ? courseInput.options[courseInput.selectedIndex].text : '',
-        scholarship: scholarshipInput && scholarshipInput.value ? scholarshipInput.value : 'General Admission',
-        city: cityInput ? cityInput.value.trim() : '',
-        message: scholarshipInput && scholarshipInput.value
-          ? `Applicant requested counseling for ${courseInput ? courseInput.options[courseInput.selectedIndex].text : 'selected program'}. Scholarship Track: ${scholarshipInput.value}.`
-          : 'Applicant requested admissions counseling and program curriculum details.',
-        timestamp: new Date().toISOString()
-      };
+      const submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+      try {
+        const refId = 'TIU-' + Math.floor(100000 + Math.random() * 900000);
+        const submissionData = {
+          type: 'Admission Inquiry',
+          refId: refId,
+          name: nameInput.value.trim(),
+          email: emailInput.value.trim(),
+          phone: cleanPhone,
+          program: courseInput ? courseInput.options[courseInput.selectedIndex].text : '',
+          scholarship: scholarshipInput && scholarshipInput.value ? scholarshipInput.value : 'General Admission',
+          city: cityInput ? cityInput.value.trim() : '',
+          message: scholarshipInput && scholarshipInput.value
+            ? `Applicant requested counseling for ${courseInput ? courseInput.options[courseInput.selectedIndex].text : 'selected program'}. Scholarship Track: ${scholarshipInput.value}.`
+            : 'Applicant requested admissions counseling and program curriculum details.',
+          timestamp: new Date().toISOString()
+        };
 
-      // Store in device Excel file & LocalStorage
-      const res = await persistStudentSubmission(submissionData);
-      if (res && res.closed) {
+        // Store in device Excel file & LocalStorage
+        const res = await persistStudentSubmission(submissionData);
+        if (res && res.closed) {
+          showSuccessModal({
+            title: 'Admissions Currently Closed',
+            message: `<div class="text-amber-800 font-semibold mb-2">${escapeHtml(res.message)}</div><p class="text-xs text-slate-500">For urgent inquiries, please contact our admissions office directly at <strong>+91 98300 12345</strong>.</p>`
+          });
+          return;
+        }
+
         showSuccessModal({
-          title: 'Admissions Currently Closed',
-          message: `<div class="text-amber-800 font-semibold mb-2">${escapeHtml(res.message)}</div><p class="text-xs text-slate-500">For urgent inquiries, please contact our admissions office directly at <strong>+91 98300 12345</strong>.</p>`
+          title: 'Application Inquiry Received!',
+          message: `Thank you, <strong>${escapeHtml(nameInput.value.trim())}</strong>. Your reference ID is <strong class="text-blue-700 font-mono">${refId}</strong>. Details have been recorded in the admissions ledger. An admission counselor will contact you within 24 hours at <strong>${escapeHtml(emailInput.value.trim())}</strong>.`
         });
-        return;
+
+        form.reset();
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
       }
-
-      showSuccessModal({
-        title: 'Application Inquiry Received!',
-        message: `Thank you, <strong>${escapeHtml(nameInput.value.trim())}</strong>. Your reference ID is <strong class="text-blue-700 font-mono">${refId}</strong>. Details have been recorded in the admissions ledger. An admission counselor will contact you within 24 hours at <strong>${escapeHtml(emailInput.value.trim())}</strong>.`
-      });
-
-      form.reset();
     }
   });
 }
@@ -321,35 +327,41 @@ function initContactForm() {
     }
 
     if (isValid) {
-      const refId = 'TIU-CNT-' + Math.floor(100000 + Math.random() * 900000);
-      const submissionData = {
-        type: 'General Contact / Inquiry',
-        refId: refId,
-        name: nameInput.value.trim(),
-        email: emailInput.value.trim(),
-        phone: '',
-        program: '',
-        city: '',
-        message: `[Subject: ${subjectInput.value.trim()}] ${messageInput.value.trim()}`,
-        timestamp: new Date().toISOString()
-      };
+      const submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+      try {
+        const refId = 'TIU-CNT-' + Math.floor(100000 + Math.random() * 900000);
+        const submissionData = {
+          type: 'General Contact / Inquiry',
+          refId: refId,
+          name: nameInput.value.trim(),
+          email: emailInput.value.trim(),
+          phone: '',
+          program: '',
+          city: '',
+          message: `[Subject: ${subjectInput.value.trim()}] ${messageInput.value.trim()}`,
+          timestamp: new Date().toISOString()
+        };
 
-      // Store in device Excel file & LocalStorage
-      const res = await persistStudentSubmission(submissionData);
-      if (res && res.closed) {
+        // Store in device Excel file & LocalStorage
+        const res = await persistStudentSubmission(submissionData);
+        if (res && res.closed) {
+          showSuccessModal({
+            title: 'Admissions Currently Closed',
+            message: `<div class="text-amber-800 font-semibold mb-2">${escapeHtml(res.message)}</div><p class="text-xs text-slate-500">For urgent inquiries, please contact our admissions office directly at <strong>+91 98300 12345</strong>.</p>`
+          });
+          return;
+        }
+
         showSuccessModal({
-          title: 'Admissions Currently Closed',
-          message: `<div class="text-amber-800 font-semibold mb-2">${escapeHtml(res.message)}</div><p class="text-xs text-slate-500">For urgent inquiries, please contact our admissions office directly at <strong>+91 98300 12345</strong>.</p>`
+          title: 'Message Sent Successfully!',
+          message: `Thank you, <strong>${escapeHtml(nameInput.value.trim())}</strong>. Your message reference is <strong class="text-blue-700 font-mono">${refId}</strong>. Our university representative will get back to you shortly at <strong>${escapeHtml(emailInput.value.trim())}</strong>.`
         });
-        return;
+
+        form.reset();
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
       }
-
-      showSuccessModal({
-        title: 'Message Sent Successfully!',
-        message: `Thank you, <strong>${escapeHtml(nameInput.value.trim())}</strong>. Your message reference is <strong class="text-blue-700 font-mono">${refId}</strong>. Our university representative will get back to you shortly at <strong>${escapeHtml(emailInput.value.trim())}</strong>.`
-      });
-
-      form.reset();
     }
   });
 }

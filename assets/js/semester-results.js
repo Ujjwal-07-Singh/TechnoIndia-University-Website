@@ -179,6 +179,14 @@
       e.preventDefault();
 
       const rollVal = (document.getElementById('student-roll-no')?.value || '').trim();
+      if (!rollVal || rollVal.length < 4) {
+        if (errorMsg) {
+          errorMsg.className = 'p-3 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-semibold';
+          errorMsg.innerHTML = '<i class="fa-solid fa-triangle-exclamation mr-1.5"></i> Please enter a valid Student Roll No. or Enrollment ID.';
+          errorMsg.classList.remove('hidden');
+        }
+        return;
+      }
       const sessionVal = document.getElementById('exam-session')?.value || '2024 - 2025 (Odd Semester)';
       const programVal = document.getElementById('results-program')?.value || 'B.Tech in Computer Science & Engineering';
       const semesterVal = document.getElementById('results-semester')?.value || 'Semester 5 (Fifth Semester)';
