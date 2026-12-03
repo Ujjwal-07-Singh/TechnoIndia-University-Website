@@ -39,13 +39,6 @@
         }
       }
     }
-          },
-          fontFamily: {
-            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-          }
-        }
-      }
-    }
   </script>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -331,11 +324,20 @@
     </div>
   </div>
 
-<section class="bg-gradient-to-r from-slate-900 via-tiu-navy to-slate-900 text-white py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <span class="text-xs font-bold uppercase tracking-wider text-amber-400 bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/20">Corporate Relations</span>
-      <h1 class="text-3xl sm:text-5xl font-extrabold mt-3">Placements & Career Opportunities</h1>
-      <p class="text-slate-300 text-base max-w-2xl mt-3">With 500+ recruitment partners and dedicated pre-placement soft skill training, our graduates consistently launch rewarding global careers.</p>
+<section class="relative bg-[#020205] tiu-hero-grid text-white py-20 overflow-hidden border-b border-white/10">
+    <div class="pointer-events-none absolute -top-24 left-1/4 w-[420px] h-[420px] rounded-full bg-[#ED2327]/15 blur-3xl"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+      <div>
+        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#ED2327] bg-[#ED2327]/10 px-3.5 py-1.5 rounded-full border border-[#ED2327]/30">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#ED2327]"></span> Corporate Relations &amp; Career Services
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight mt-4">Placements &amp; Career Outcomes</h1>
+        <p class="text-slate-300 text-base max-w-2xl mt-3 leading-relaxed">Techno India University graduates launch careers across leading global technology, consulting, design, and analytics enterprises.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="#placed-students" class="btn-tiu-red px-5 py-3 rounded-lg text-sm font-bold inline-flex items-center gap-2">Explore Placed Students <i class="fa-solid fa-arrow-down text-xs"></i></a>
+        <a href="admissions.html#apply" class="bg-white/10 hover:bg-white/15 border border-white/20 text-white px-5 py-3 rounded-lg text-sm font-bold transition-colors">Apply Now</a>
+      </div>
     </div>
   </section>
 
@@ -367,239 +369,43 @@
     </div>
   </section>
 
-  <!-- Placement Hall of Fame / Star Achievers -->
-  <section class="py-16 bg-white border-b border-slate-200">
+  <!-- Placed TIU Students & Alumni Directory -->
+  <section id="placed-students" class="py-16 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-14">
-        <span class="text-xs font-bold uppercase tracking-wider text-amber-500 bg-amber-50 px-3 py-1 rounded-full border border-amber-200">
-          <i class="fa-solid fa-trophy mr-1"></i> Wall of Fame
-        </span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3">
-          Extraordinary Placement Achievers
-        </h2>
-        <p class="text-slate-600 text-sm sm:text-base mt-2">
-          Celebrating our passout graduates who secured exceptional high-bracket compensation packages in prestigious multinational tech and finance giants.
-        </p>
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#ED2327] bg-red-50 px-3 py-1 rounded-full border border-red-200">
+            <i class="fa-solid fa-user-graduate"></i> Verified TIU Alumni &amp; Student Placements
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-3 tracking-tight">
+            Placed Students &amp; Career Tracks
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl">
+            Celebrating verified Techno India University &amp; ASMi Business School graduates placed across consulting, software engineering, analytics, and product design.
+          </p>
+        </div>
+        <div id="placement-filter-bar" class="flex flex-wrap gap-2">
+          <button type="button" data-filter="all" class="placement-filter-btn active px-4 py-2 rounded-lg text-xs font-bold bg-[#05050A] text-white border border-[#05050A] transition-colors">All (12)</button>
+          <button type="button" data-filter="tech" class="placement-filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition-colors">Engineering &amp; Tech</button>
+          <button type="button" data-filter="mba" class="placement-filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition-colors">MBA &amp; Management</button>
+          <button type="button" data-filter="design" class="placement-filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition-colors">Design &amp; Analytics</button>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <!-- Achiever Card 1: Debarghya Mukherjee -->
-        <div class="tiu-card tiu-card-accent-red rounded-2xl p-6 border border-slate-200 flex flex-col justify-between relative overflow-hidden group">
-          <div class="absolute top-0 right-0 bg-gradient-to-l from-amber-400 to-amber-500 text-slate-950 font-extrabold text-xs px-4 py-1.5 rounded-bl-xl shadow-md">
-            ₹32.00 LPA
-          </div>
-          <div>
-            <div class="flex items-center gap-4 mb-4">
-              <img src="assets/images/achievers/achiever-1.jpg" alt="Debarghya Mukherjee" class="w-16 h-16 rounded-full object-cover border-2 border-amber-400 p-0.5 shadow">
-              <div>
-                <h3 class="font-extrabold text-lg text-slate-900 group-hover:text-[#ED2327] transition-colors">Debarghya Mukherjee</h3>
-                <p class="text-xs text-[#ED2327] font-bold">B.Tech CSE • Class of 2024</p>
-                <div class="flex items-center gap-1.5 text-xs text-slate-600 mt-1">
-                  <i class="fa-brands fa-google text-slate-800 text-sm"></i>
-                  <span class="font-semibold">Google (SDE Cloud)</span>
-                </div>
-              </div>
-            </div>
-            <p class="text-xs text-slate-600 italic bg-slate-50 p-3.5 rounded-xl border border-slate-100 leading-relaxed">
-              "The advanced computing laboratories and competitive coding culture at Techno India University laid the foundation for clearing Google's algorithmic rounds."
-            </p>
-          </div>
-          <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-            <span class="font-bold text-slate-500"><i class="fa-solid fa-building-circle-check text-emerald-600 mr-1"></i> Global Tech</span>
-            <span class="font-extrabold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-md">Top Package</span>
-          </div>
-        </div>
-
-        <!-- Achiever Card 2: Sneha Chatterjee -->
-        <div class="tiu-card tiu-card-accent-red rounded-2xl p-6 border border-slate-200 flex flex-col justify-between relative overflow-hidden group">
-          <div class="absolute top-0 right-0 bg-gradient-to-l from-amber-400 to-amber-500 text-slate-950 font-extrabold text-xs px-4 py-1.5 rounded-bl-xl shadow-md">
-            ₹28.50 LPA
-          </div>
-          <div>
-            <div class="flex items-center gap-4 mb-4">
-              <img src="assets/images/achievers/achiever-2.jpg" alt="Sneha Chatterjee" class="w-16 h-16 rounded-full object-cover border-2 border-amber-400 p-0.5 shadow">
-              <div>
-                <h3 class="font-extrabold text-lg text-slate-900 group-hover:text-[#ED2327] transition-colors">Sneha Chatterjee</h3>
-                <p class="text-xs text-[#ED2327] font-bold">B.Tech AI & ML • Class of 2024</p>
-                <div class="flex items-center gap-1.5 text-xs text-slate-600 mt-1">
-                  <i class="fa-brands fa-microsoft text-blue-600 text-sm"></i>
-                  <span class="font-semibold">Microsoft (AI Solutions)</span>
-                </div>
-              </div>
-            </div>
-            <p class="text-xs text-slate-600 italic bg-slate-50 p-3.5 rounded-xl border border-slate-100 leading-relaxed">
-              "Hands-on projects with deep neural networks and guidance from our AI research faculty gave me a distinct edge during Microsoft campus evaluations."
-            </p>
-          </div>
-          <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-            <span class="font-bold text-slate-500"><i class="fa-solid fa-robot text-blue-600 mr-1"></i> AI & Machine Learning</span>
-            <span class="font-extrabold text-[#ED2327] bg-red-50 border border-red-200 px-2.5 py-1 rounded-md">Super Dream</span>
-          </div>
-        </div>
-
-        <!-- Achiever Card 3: Anirban Sengupta -->
-        <div class="tiu-card tiu-card-accent-red rounded-2xl p-6 border border-slate-200 flex flex-col justify-between relative overflow-hidden group">
-          <div class="absolute top-0 right-0 bg-gradient-to-l from-amber-400 to-amber-500 text-slate-950 font-extrabold text-xs px-4 py-1.5 rounded-bl-xl shadow-md">
-            ₹25.00 LPA
-          </div>
-          <div>
-            <div class="flex items-center gap-4 mb-4">
-              <img src="assets/images/achievers/achiever-3.jpg" alt="Anirban Sengupta" class="w-16 h-16 rounded-full object-cover border-2 border-amber-400 p-0.5 shadow">
-              <div>
-                <h3 class="font-extrabold text-lg text-slate-900 group-hover:text-[#ED2327] transition-colors">Anirban Sengupta</h3>
-                <p class="text-xs text-[#ED2327] font-bold">B.Tech CSE • Class of 2023</p>
-                <div class="flex items-center gap-1.5 text-xs text-slate-600 mt-1">
-                  <i class="fa-brands fa-amazon text-amber-500 text-sm"></i>
-                  <span class="font-semibold">Amazon (AWS Specialist)</span>
-                </div>
-              </div>
-            </div>
-            <p class="text-xs text-slate-600 italic bg-slate-50 p-3.5 rounded-xl border border-slate-100 leading-relaxed">
-              "TIU's pre-placement mock interviews and technical bootcamps directly mirrored the real hiring bars of top tech giants."
-            </p>
-          </div>
-          <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-            <span class="font-bold text-slate-500"><i class="fa-solid fa-cloud text-amber-500 mr-1"></i> Cloud Architecture</span>
-            <span class="font-extrabold text-[#ED2327] bg-red-50 border border-red-200 px-2.5 py-1 rounded-md">Super Dream</span>
-          </div>
-        </div>
-
-        <!-- Achiever Card 4: Priyanka Roy -->
-        <div class="tiu-card tiu-card-accent-red rounded-2xl p-6 border border-slate-200 flex flex-col justify-between relative overflow-hidden group">
-          <div class="absolute top-0 right-0 bg-gradient-to-l from-amber-400 to-amber-500 text-slate-950 font-extrabold text-xs px-4 py-1.5 rounded-bl-xl shadow-md">
-            ₹21.00 LPA
-          </div>
-          <div>
-            <div class="flex items-center gap-4 mb-4">
-              <img src="assets/images/achievers/achiever-4.jpg" alt="Priyanka Roy" class="w-16 h-16 rounded-full object-cover border-2 border-amber-400 p-0.5 shadow">
-              <div>
-                <h3 class="font-extrabold text-lg text-slate-900 group-hover:text-[#ED2327] transition-colors">Priyanka Roy</h3>
-                <p class="text-xs text-[#ED2327] font-bold">MCA • Class of 2024</p>
-                <div class="flex items-center gap-1.5 text-xs text-slate-600 mt-1">
-                  <i class="fa-solid fa-cube text-red-600 text-sm"></i>
-                  <span class="font-semibold">Adobe (MTS Software)</span>
-                </div>
-              </div>
-            </div>
-            <p class="text-xs text-slate-600 italic bg-slate-50 p-3.5 rounded-xl border border-slate-100 leading-relaxed">
-              "From live industry capstone projects to corporate hackathons, TIU ensured our full-stack proficiency was production-ready."
-            </p>
-          </div>
-          <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-            <span class="font-bold text-slate-500"><i class="fa-solid fa-code text-red-600 mr-1"></i> Enterprise Dev</span>
-            <span class="font-extrabold text-[#ED2327] bg-red-50 border border-red-200 px-2.5 py-1 rounded-md">Super Dream</span>
-          </div>
-        </div>
-
-        <!-- Achiever Card 5: Rohan Banerjee -->
-        <div class="tiu-card tiu-card-accent-red rounded-2xl p-6 border border-slate-200 flex flex-col justify-between relative overflow-hidden group">
-          <div class="absolute top-0 right-0 bg-gradient-to-l from-amber-400 to-amber-500 text-slate-950 font-extrabold text-xs px-4 py-1.5 rounded-bl-xl shadow-md">
-            ₹18.50 LPA
-          </div>
-          <div>
-            <div class="flex items-center gap-4 mb-4">
-              <img src="assets/images/achievers/achiever-5.jpg" alt="Rohan Banerjee" class="w-16 h-16 rounded-full object-cover border-2 border-amber-400 p-0.5 shadow">
-              <div>
-                <h3 class="font-extrabold text-lg text-slate-900 group-hover:text-[#ED2327] transition-colors">Rohan Banerjee</h3>
-                <p class="text-xs text-[#ED2327] font-bold">MBA (Finance) • Class of 2023</p>
-                <div class="flex items-center gap-1.5 text-xs text-slate-600 mt-1">
-                  <i class="fa-solid fa-building-columns text-blue-800 text-sm"></i>
-                  <span class="font-semibold">Goldman Sachs (Risk Analyst)</span>
-                </div>
-              </div>
-            </div>
-            <p class="text-xs text-slate-600 italic bg-slate-50 p-3.5 rounded-xl border border-slate-100 leading-relaxed">
-              "The financial analytics case studies and Bloomberg terminal access at the School of Management shaped my strategic analytical thinking."
-            </p>
-          </div>
-          <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-            <span class="font-bold text-slate-500"><i class="fa-solid fa-chart-line text-emerald-600 mr-1"></i> Investment & Risk</span>
-            <span class="font-extrabold text-[#002147] bg-[#EBF3FA] border border-[#98CAEB]/40 px-2.5 py-1 rounded-md">Dream Offer</span>
-          </div>
-        </div>
-
-        <!-- Achiever Card 6: Sohini Chakraborty -->
-        <div class="tiu-card tiu-card-accent-red rounded-2xl p-6 border border-slate-200 flex flex-col justify-between relative overflow-hidden group">
-          <div class="absolute top-0 right-0 bg-gradient-to-l from-amber-400 to-amber-500 text-slate-950 font-extrabold text-xs px-4 py-1.5 rounded-bl-xl shadow-md">
-            ₹16.80 LPA
-          </div>
-          <div>
-            <div class="flex items-center gap-4 mb-4">
-              <img src="assets/images/achievers/achiever-6.jpg" alt="Sohini Chakraborty" class="w-16 h-16 rounded-full object-cover border-2 border-amber-400 p-0.5 shadow">
-              <div>
-                <h3 class="font-extrabold text-lg text-slate-900 group-hover:text-[#ED2327] transition-colors">Sohini Chakraborty</h3>
-                <p class="text-xs text-[#ED2327] font-bold">B.Tech ECE • Class of 2024</p>
-                <div class="flex items-center gap-1.5 text-xs text-slate-600 mt-1">
-                  <i class="fa-solid fa-microchip text-indigo-600 text-sm"></i>
-                  <span class="font-semibold">Qualcomm (Firmware Eng.)</span>
-                </div>
-              </div>
-            </div>
-            <p class="text-xs text-slate-600 italic bg-slate-50 p-3.5 rounded-xl border border-slate-100 leading-relaxed">
-              "Our IoT and VLSI design labs provided immense practical exposure that paved my way into semiconductor engineering."
-            </p>
-          </div>
-          <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-            <span class="font-bold text-slate-500"><i class="fa-solid fa-microchip text-indigo-600 mr-1"></i> Semiconductor</span>
-            <span class="font-extrabold text-[#002147] bg-[#EBF3FA] border border-[#98CAEB]/40 px-2.5 py-1 rounded-md">Dream Offer</span>
-          </div>
-        </div>
-
-      </div>
+      <div id="placed-students-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </div>
   </section>
 
   <!-- Corporate Partners Showcase -->
-  <section class="py-16 bg-slate-50">
+  <section class="py-16 bg-[#05050A] text-white border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="text-xs font-bold uppercase tracking-wider text-[#ED2327] bg-red-50 border border-red-200 px-3 py-1 rounded-full">Recruitment Partners</span>
-        <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Industry Giants Who Trust TIU</h2>
-        <p class="text-slate-600 text-sm mt-2">Our corporate network spans multinational software leaders, top-tier consulting firms, FMCG conglomerates, and pharmaceuticals.</p>
+        <span class="text-xs font-bold uppercase tracking-wider text-[#ED2327] bg-[#ED2327]/10 border border-[#ED2327]/30 px-3 py-1 rounded-full">Recruitment Partners</span>
+        <h2 class="text-3xl font-black text-white mt-3 tracking-tight">Industry Leaders Who Recruit at TIU</h2>
+        <p class="text-slate-400 text-sm mt-2">Our corporate network spans global technology giants, consulting firms, digital platforms, and core engineering enterprises.</p>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm hover:shadow-md transition-all">
-          <i class="fa-brands fa-google text-4xl text-slate-700 mb-3"></i>
-          <h4 class="font-bold text-slate-900">Google</h4>
-          <p class="text-xs text-slate-500">Tech & Cloud</p>
-        </div>
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm hover:shadow-md transition-all">
-          <i class="fa-brands fa-microsoft text-4xl text-blue-600 mb-3"></i>
-          <h4 class="font-bold text-slate-900">Microsoft</h4>
-          <p class="text-xs text-slate-500">Software & Enterprise</p>
-        </div>
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm hover:shadow-md transition-all">
-          <i class="fa-brands fa-amazon text-4xl text-amber-500 mb-3"></i>
-          <h4 class="font-bold text-slate-900">Amazon</h4>
-          <p class="text-xs text-slate-500">E-Commerce & AWS</p>
-        </div>
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm hover:shadow-md transition-all">
-          <i class="fa-solid fa-laptop-code text-4xl text-blue-700 mb-3"></i>
-          <h4 class="font-bold text-slate-900">TCS Digital</h4>
-          <p class="text-xs text-slate-500">IT Solutions</p>
-        </div>
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm hover:shadow-md transition-all">
-          <i class="fa-solid fa-code text-4xl text-cyan-600 mb-3"></i>
-          <h4 class="font-bold text-slate-900">Cognizant</h4>
-          <p class="text-xs text-slate-500">Enterprise Services</p>
-        </div>
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm hover:shadow-md transition-all">
-          <i class="fa-solid fa-network-wired text-4xl text-indigo-600 mb-3"></i>
-          <h4 class="font-bold text-slate-900">Wipro</h4>
-          <p class="text-xs text-slate-500">Global IT</p>
-        </div>
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm hover:shadow-md transition-all">
-          <i class="fa-solid fa-briefcase text-4xl text-blue-800 mb-3"></i>
-          <h4 class="font-bold text-slate-900">Capgemini</h4>
-          <p class="text-xs text-slate-500">Consulting & Digital</p>
-        </div>
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm hover:shadow-md transition-all">
-          <i class="fa-solid fa-chart-line text-4xl text-emerald-600 mb-3"></i>
-          <h4 class="font-bold text-slate-900">Deloitte</h4>
-          <p class="text-xs text-slate-500">Risk & Advisory</p>
-        </div>
-      </div>
+      <div id="corporate-partners-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4"></div>
     </div>
   </section>
 
@@ -627,13 +433,13 @@
   </section>
 
   <!-- Global Footer -->
-  <footer class="bg-slate-950 text-slate-400 text-sm py-12 border-t border-slate-900">
+  <footer class="bg-black text-slate-400 text-sm py-12 border-t-2 border-[#ED2327]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-6 border-b border-slate-900">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-6 border-b border-white/10">
         <div class="flex items-center gap-3">
           <img src="assets/logos/tiu-logo-white-4k.png" alt="Techno India University" class="h-9 w-auto">
           <span class="text-slate-600 hidden sm:inline">|</span>
-          <span class="text-xs text-slate-400 hidden sm:inline"><i class="fa-solid fa-location-dot text-amber-400 mr-1"></i> EM-4, Sector-V, Salt Lake, Kolkata, WB, India - 700091</span>
+          <span class="text-xs text-slate-400 hidden sm:inline"><i class="fa-solid fa-location-dot text-[#ED2327] mr-1"></i> EM-4, Sector-V, Salt Lake, Kolkata, WB, India - 700091</span>
         </div>
         <div class="flex flex-wrap items-center gap-5 text-xs text-slate-400">
           <a href="index.html" class="hover:text-white transition-colors">Home</a>
@@ -652,5 +458,205 @@
   </footer>
 
   <script src="assets/js/main.js"></script>
+  <script>
+    (function () {
+      const PLACED_STUDENTS = [
+        {
+          name: "Anubhav Ghosh",
+          initials: "AG",
+          program: "B.Tech Computer Science Engineering",
+          company: "Accenture Innovation Labs • ITC Infotech • CGI",
+          role: "Software & Innovation Track (IIT Kharagpur Intern)",
+          cat: "tech",
+          badge: "Tech & Innovation",
+          logo: "assets/images/recruiters/accenture.png",
+          quote: "Building my career at Techno India University enriched my technological skills. I am grateful to the faculty and placement cell for the support that helped me earn corporate offers and an IIT Kharagpur internship."
+        },
+        {
+          name: "Ishika Podder",
+          initials: "IP",
+          program: "B.Tech / Undergraduate Cohort",
+          company: "Wipro",
+          role: "Wipro Associate",
+          cat: "tech",
+          badge: "Corporate Placement",
+          quote: "Selected in Techno India University corporate campus recruitment as a Wipro Associate."
+        },
+        {
+          name: "Priyanjali Chattopadhyay",
+          initials: "PC",
+          program: "B.Tech / Undergraduate Cohort",
+          company: "Wipro",
+          role: "Wipro Associate",
+          cat: "tech",
+          badge: "Corporate Placement",
+          quote: "Selected in Techno India University corporate campus recruitment alongside fellow TIU graduates."
+        },
+        {
+          name: "Arjun R.",
+          initials: "AR",
+          program: "B.Tech CSE (AI & ML), School of the Future",
+          company: "Stealth AI Startup",
+          role: "AI Engineer",
+          cat: "tech",
+          badge: "AI & ML",
+          quote: "I build AI models at a startup I interned with."
+        },
+        {
+          name: "Priya M.",
+          initials: "PM",
+          program: "B.Des / UI & Product Design",
+          company: "Swiggy",
+          role: "Product Designer",
+          cat: "design",
+          badge: "Product Design",
+          quote: "My design portfolio landed me a role before graduation."
+        },
+        {
+          name: "Rahul S.",
+          initials: "RS",
+          program: "MBA (Business Analytics)",
+          company: "Accenture",
+          role: "Data Lead",
+          cat: "design",
+          badge: "Analytics",
+          logo: "assets/images/recruiters/accenture.png",
+          quote: "The MBA analytics track gave me confidence to lead teams."
+        },
+        {
+          name: "Oindrila Chakraborty",
+          initials: "OC",
+          program: "MBA (ASMi Business School, TIU)",
+          company: "EY (Ernst & Young) • E-Intellisense",
+          role: "Marketing Executive",
+          cat: "mba",
+          badge: "Consulting & Marketing",
+          quote: "Placed through ASMi Business School, TIU across consulting marketing and digital strategy."
+        },
+        {
+          name: "Sayandeep Chakraborty",
+          initials: "SC",
+          program: "MBA (ASMi Business School, TIU)",
+          company: "eDominer Technologies Pvt. Ltd.",
+          role: "Business Development Trainee",
+          cat: "mba",
+          badge: "Enterprise Growth",
+          quote: "Recruited to build enterprise partnerships and client growth strategies."
+        },
+        {
+          name: "Debarpita Ghosh",
+          initials: "DG",
+          program: "MBA (ASMi Business School, TIU)",
+          company: "Dhanvesttor",
+          role: "HR Associate",
+          cat: "mba",
+          badge: "People & Fintech",
+          quote: "Selected for fintech talent acquisition, workforce planning, and organizational operations."
+        },
+        {
+          name: "Kaustav Paul",
+          initials: "KP",
+          program: "MBA (ASMi Business School, TIU)",
+          company: "ALP & Associates",
+          role: "Executive — Business Process Review",
+          cat: "mba",
+          badge: "Advisory",
+          quote: "Recruited in advisory and enterprise business process evaluation."
+        },
+        {
+          name: "Aradhya Bhattacharjee",
+          initials: "AB",
+          program: "MBA (ASMi Business School, TIU)",
+          company: "ALP & Associates",
+          role: "Executive — Business Process Review",
+          cat: "mba",
+          badge: "Process Consulting",
+          quote: "Selected for corporate process consulting and risk assessment."
+        },
+        {
+          name: "Ishika Nath",
+          initials: "IN",
+          program: "MBA (ASMi Business School, TIU)",
+          company: "E-Intellisense",
+          role: "Management Placement Track",
+          cat: "mba",
+          badge: "ASMi Alumni",
+          quote: "Featured in TechnoTimes ASMi Business School corporate placement highlights."
+        }
+      ];
+
+      const PARTNER_LOGOS = [
+        ["Google", "assets/images/recruiters/google.png"],
+        ["Amazon", "assets/images/recruiters/amazon.png"],
+        ["Accenture", "assets/images/recruiters/accenture.png"],
+        ["IBM", "assets/images/recruiters/ibm.png"],
+        ["Deloitte", "assets/images/recruiters/deloitte.png"],
+        ["Cognizant", "assets/images/recruiters/cognizant.png"],
+        ["Infosys", "assets/images/recruiters/infosys.png"],
+        ["Capgemini", "assets/images/recruiters/capgemini.png"],
+        ["Adobe", "assets/images/recruiters/adobe.png"],
+        ["Flipkart", "assets/images/recruiters/flipkart.png"],
+        ["HCLTech", "assets/images/recruiters/hcl-technologies.png"],
+        ["KPMG", "assets/images/recruiters/kpmg.png"],
+        ["JPMorgan Chase", "assets/images/recruiters/jpmorgan-chase.png"],
+        ["Intel", "assets/images/recruiters/intel.png"],
+        ["Apple", "assets/images/recruiters/apple.png"],
+        ["Cisco", "assets/images/recruiters/cisco.png"]
+      ];
+
+      const grid = document.getElementById("placed-students-grid");
+      const partnerGrid = document.getElementById("corporate-partners-grid");
+
+      function renderStudents(filter) {
+        if (!grid) return;
+        const rows = filter === "all" ? PLACED_STUDENTS : PLACED_STUDENTS.filter((s) => s.cat === filter);
+        grid.innerHTML = rows.map((s) => `
+          <article class="bg-white rounded-2xl p-6 border border-slate-200 border-t-4 border-t-[#ED2327] shadow-sm hover:shadow-xl transition-all flex flex-col justify-between group">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-full bg-[#05050A] text-white font-black text-sm flex items-center justify-center border-2 border-[#ED2327] shrink-0">${s.initials}</div>
+                  <div>
+                    <h3 class="font-extrabold text-base text-slate-900 group-hover:text-[#ED2327] transition-colors">${s.name}</h3>
+                    <p class="text-[11px] font-bold text-[#ED2327]">${s.program}</p>
+                  </div>
+                </div>
+                ${s.logo ? `<img src="${s.logo}" alt="${s.company}" class="h-5 w-auto object-contain shrink-0">` : ""}
+              </div>
+              <div class="bg-[#05050A] text-white rounded-xl px-3.5 py-2.5 mb-3">
+                <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">${s.role}</p>
+                <p class="text-xs font-bold text-white mt-0.5">${s.company}</p>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">"${s.quote}"</p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-[11px]">
+              <span class="font-bold text-slate-500"><i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> Verified TIU Alumni</span>
+              <span class="font-bold text-[#ED2327] bg-red-50 border border-red-200 px-2.5 py-0.5 rounded-full">${s.badge}</span>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      if (partnerGrid) {
+        partnerGrid.innerHTML = PARTNER_LOGOS.map(([name, src]) => `
+          <div class="bg-white rounded-xl p-4 h-20 flex items-center justify-center shadow-sm hover:scale-105 transition-transform" title="${name}">
+            <img src="${src}" alt="${name}" class="max-h-10 max-w-full object-contain">
+          </div>
+        `).join("");
+      }
+
+      document.querySelectorAll(".placement-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".placement-filter-btn").forEach((b) => {
+            b.className = "placement-filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition-colors";
+          });
+          btn.className = "placement-filter-btn active px-4 py-2 rounded-lg text-xs font-bold bg-[#05050A] text-white border border-[#05050A] transition-colors";
+          renderStudents(btn.dataset.filter);
+        });
+      });
+
+      renderStudents("all");
+    })();
+  </script>
 </body>
 </html>

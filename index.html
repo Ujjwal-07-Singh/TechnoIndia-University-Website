@@ -330,211 +330,206 @@
     </div>
   </div>
 
-  <!-- Hero Section with Real Photo Slideshow & Pop-up Effect (Broadened Canvas) -->
-  <section class="relative bg-tiu-navy text-white min-h-[720px] md:min-h-[780px] lg:min-h-[840px] flex flex-col justify-between overflow-hidden">
+  <!-- Hero Section with Official TIU Obsidian Grid, Red Accent & Campus Photos -->
+  <section class="relative bg-[#020205] text-white min-h-[720px] md:min-h-[780px] lg:min-h-[840px] flex flex-col justify-between overflow-hidden">
+    <div class="absolute inset-0 tiu-hero-grid pointer-events-none z-10 opacity-60"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_75%_30%,rgba(237,35,39,0.18)_0%,rgba(2,2,5,0)_55%)] pointer-events-none z-10"></div>
     
-    <!-- Slide 1: University Building Structure -->
+    <!-- Slide 1: Official University Campus Building -->
     <div class="hero-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-100 z-10 flex items-center">
-      <div class="absolute inset-0 bg-gradient-to-l from-slate-950/95 via-slate-950/80 to-transparent z-10"></div>
-      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-slate-950/40 z-10"></div>
-      <img src="assets/images/hero/tiu-campus-building.jpg" alt="Techno India University Main Campus Building" class="hero-bg-img absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-out transform scale-105">
+      <div class="absolute inset-0 bg-gradient-to-l from-[#020205]/95 via-[#020205]/80 to-[#020205]/30 z-10"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#020205]/95 via-transparent to-[#020205]/45 z-10"></div>
+      <img src="assets/images/campus/c3.webp" alt="Techno India University Main Campus Building, Kolkata" class="hero-bg-img absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-out transform scale-105">
       <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-40 w-full flex flex-col lg:flex-row items-center justify-between gap-10">
         
         <!-- Left Side: Campus Photo Preview Pill / Card -->
-        <div class="hidden lg:flex flex-col gap-3 p-5 rounded-2xl bg-slate-900/70 backdrop-blur-xl border border-white/20 shadow-2xl text-white max-w-xs hero-popup-card transform transition-all duration-700 ease-out scale-100 opacity-100">
+        <div class="hidden lg:flex flex-col gap-3 p-5 rounded-2xl bg-black/75 backdrop-blur-xl border border-white/15 shadow-2xl text-white max-w-xs hero-popup-card transform transition-all duration-700 ease-out scale-100 opacity-100">
           <div class="flex items-center gap-3">
-            <span class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-400 border border-amber-400/40 flex items-center justify-center text-lg">
+            <span class="w-10 h-10 rounded-xl bg-[#ED2327]/20 text-[#ED2327] border border-[#ED2327]/40 flex items-center justify-center text-lg">
               <i class="fa-solid fa-landmark"></i>
             </span>
             <div>
-              <p class="text-xs uppercase font-bold text-amber-300 tracking-wider">Campus Structure</p>
-              <h4 class="text-sm font-bold">EM-4, Salt Lake Sector V</h4>
+              <p class="text-xs uppercase font-bold text-red-400 tracking-wider">Salt Lake, Sector V</p>
+              <h4 class="text-sm font-bold">Official TIU Campus</h4>
             </div>
           </div>
           <p class="text-xs text-slate-300 leading-relaxed">
-            The landmark multi-story glass-facade tower of Techno India University hosting 10+ accredited schools and research centers.
+            The flagship glass-facade academic tower in Kolkata hosting UGC, AICTE, BCI, PCI & COA accredited schools.
           </p>
-          <button class="hero-photo-preview-btn inline-flex items-center gap-2 text-xs font-bold text-amber-400 hover:text-amber-300 pt-1 transition-colors" data-photo="assets/images/hero/tiu-campus-building.jpg" data-title="Techno India University - Sector V Campus Structure" data-desc="The main university building structure in Salt Lake City, Sector V, Kolkata.">
-            <i class="fa-solid fa-expand"></i> <span>View Full Campus Photo</span>
+          <button class="hero-photo-preview-btn inline-flex items-center gap-2 text-xs font-bold text-amber-400 hover:text-amber-300 pt-1 transition-colors" data-photo="assets/images/campus/c3.webp" data-title="Techno India University - Sector V Campus, Kolkata" data-desc="Official campus building of Techno India University at EM-4, Salt Lake City, Sector V, Kolkata.">
+            <i class="fa-solid fa-expand"></i> <span>View Official Campus Photo</span>
           </button>
         </div>
 
         <!-- Right Side: Sliding Text Aligned from Left to Right Side with Quote -->
         <div class="max-w-3xl lg:text-right flex flex-col lg:items-end ml-auto">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/40 mb-3 shadow-sm">
-            <i class="fa-solid fa-building-columns"></i> University Campus Structure • Salt Lake, Sector V
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#ED2327]/20 text-red-300 border border-[#ED2327]/40 mb-3 shadow-sm">
+            <i class="fa-solid fa-building-columns"></i> Techno India University • West Bengal Act XI
           </div>
-          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white lg:text-right">
-            Iconic Campus Tower, <br>
-            <span class="text-amber-400">Salt Lake City, Kolkata</span>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white lg:text-right border-r-4 border-[#ED2327] pr-4">
+            Future-Ready Education at <br>
+            <span class="text-[#ED2327]">Salt Lake City, Kolkata</span>
           </h1>
           
           <!-- Inspiring Quote About The Picture -->
-          <div class="mt-4 p-4 rounded-xl bg-slate-900/75 backdrop-blur-md border border-white/15 text-amber-200 text-sm sm:text-base italic font-serif leading-relaxed lg:text-right border-r-4 border-r-amber-400 max-w-2xl shadow-xl">
+          <div class="mt-4 p-4 rounded-xl bg-black/75 backdrop-blur-md border border-white/15 text-slate-200 text-sm sm:text-base italic font-serif leading-relaxed lg:text-right border-r-4 border-r-amber-400 max-w-2xl shadow-xl">
             <p class="text-[11px] uppercase font-sans font-bold text-amber-400 not-italic tracking-wider mb-1">
-              <i class="fa-solid fa-quote-right mr-1"></i> Inspiring Thought
+              <i class="fa-solid fa-quote-right mr-1"></i> Official Campus Heritage
             </p>
-            "Architecture is the learned game, correct and magnificent, of forms assembled in the light — shaping brilliant minds that engineer tomorrow."
+            "Building careers built for the long game — combining industry-aligned computing, global collaborations, and holistic human excellence."
           </div>
 
-          <p class="mt-3 text-sm sm:text-base text-slate-200 leading-relaxed lg:text-right max-w-2xl">
-            State-of-the-art multi-acre university structure in Eastern India's IT capital. Modern computing clusters, high-tech research labs, and expansive student hubs.
+          <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed lg:text-right max-w-2xl">
+            UGC recognized and AICTE approved multi-disciplinary university at EM-4, Sector V, Kolkata — featuring Google Cloud, IBM & IIT KGP academic tracks.
           </p>
         </div>
 
       </div>
     </div>
 
-    <!-- Slide 2: Graduation Night & Annual Convocation -->
+    <!-- Slide 2: Google for Education & School of the Future -->
     <div class="hero-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0 z-0 flex items-center">
-      <div class="absolute inset-0 bg-gradient-to-l from-slate-950/95 via-slate-950/80 to-transparent z-10"></div>
-      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-slate-950/40 z-10"></div>
-      <img src="assets/images/hero/tiu-graduation-night.jpg" alt="Techno India University Convocation & Graduation Ceremony" class="hero-bg-img absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-out transform scale-100">
+      <div class="absolute inset-0 bg-gradient-to-l from-[#020205]/95 via-[#020205]/80 to-[#020205]/30 z-10"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#020205]/95 via-transparent to-[#020205]/45 z-10"></div>
+      <img src="assets/images/campus/c2.webp" alt="Techno India University Students at Google for Education Summit" class="hero-bg-img absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-out transform scale-100">
       <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-40 w-full flex flex-col lg:flex-row items-center justify-between gap-10">
         
-        <!-- Left Side: Convocation Photo Preview Pill / Card -->
-        <div class="hidden lg:flex flex-col gap-3 p-5 rounded-2xl bg-slate-900/70 backdrop-blur-xl border border-white/20 shadow-2xl text-white max-w-xs hero-popup-card transform transition-all duration-700 ease-out translate-y-6 opacity-0 scale-90">
+        <!-- Left Side: Preview Card -->
+        <div class="hidden lg:flex flex-col gap-3 p-5 rounded-2xl bg-black/75 backdrop-blur-xl border border-white/15 shadow-2xl text-white max-w-xs hero-popup-card transform transition-all duration-700 ease-out translate-y-6 opacity-0 scale-90">
           <div class="flex items-center gap-3">
             <span class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-300 border border-blue-400/40 flex items-center justify-center text-lg">
-              <i class="fa-solid fa-award"></i>
+              <i class="fa-solid fa-cloud"></i>
             </span>
             <div>
-              <p class="text-xs uppercase font-bold text-blue-300 tracking-wider">Annual Convocation Gala</p>
-              <h4 class="text-sm font-bold">Graduation Ceremony</h4>
+              <p class="text-xs uppercase font-bold text-blue-300 tracking-wider">School of the Future</p>
+              <h4 class="text-sm font-bold">Google & IBM Tracks</h4>
             </div>
           </div>
           <p class="text-xs text-slate-300 leading-relaxed">
-            Over 2,500 graduating scholars conferred degrees and gold medals with prominent guest speakers and dignitaries.
+            TIU students collaborating on Google Cloud, AI/ML & enterprise software tracks co-designed with global industry leaders.
           </p>
-          <button class="hero-photo-preview-btn inline-flex items-center gap-2 text-xs font-bold text-amber-400 hover:text-amber-300 pt-1 transition-colors" data-photo="assets/images/hero/tiu-graduation-night.jpg" data-title="Techno India University - Annual Convocation Gala" data-desc="Official graduation night ceremony celebration with degrees conferred, dignitaries, and students tossing caps.">
-            <i class="fa-solid fa-expand"></i> <span>View Full Convocation Photo</span>
+          <button class="hero-photo-preview-btn inline-flex items-center gap-2 text-xs font-bold text-amber-400 hover:text-amber-300 pt-1 transition-colors" data-photo="assets/images/campus/c2.webp" data-title="TIU Students at Google for Education Leadership Summit" data-desc="School of the Future students participating in Google for Education and Google Cloud innovation sessions.">
+            <i class="fa-solid fa-expand"></i> <span>View Summit Photo</span>
           </button>
         </div>
 
-        <!-- Right Side: Sliding Text Aligned from Left to Right Side with Quote -->
+        <!-- Right Side -->
         <div class="max-w-3xl lg:text-right flex flex-col lg:items-end ml-auto">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-500/20 text-blue-300 border border-blue-400/40 mb-3 shadow-sm">
-            <i class="fa-solid fa-graduation-cap"></i> Annual Convocation & Graduation Night
+            <i class="fa-brands fa-google"></i> Digital Campus on Google Cloud & IBM
           </div>
-          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white lg:text-right">
-            Grand Graduation Night, <br>
-            <span class="text-amber-400">Celebrating 2,500+ Degrees</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white lg:text-right border-r-4 border-[#ED2327] pr-4">
+            Outcomes First, <br>
+            <span class="text-amber-400">Industry-Co-Designed Degrees</span>
           </h2>
           
-          <!-- Inspiring Quote About The Picture -->
-          <div class="mt-4 p-4 rounded-xl bg-slate-900/75 backdrop-blur-md border border-white/15 text-amber-200 text-sm sm:text-base italic font-serif leading-relaxed lg:text-right border-r-4 border-r-blue-400 max-w-2xl shadow-xl">
+          <div class="mt-4 p-4 rounded-xl bg-black/75 backdrop-blur-md border border-white/15 text-slate-200 text-sm sm:text-base italic font-serif leading-relaxed lg:text-right border-r-4 border-r-blue-400 max-w-2xl shadow-xl">
             <p class="text-[11px] uppercase font-sans font-bold text-blue-400 not-italic tracking-wider mb-1">
-              <i class="fa-solid fa-quote-right mr-1"></i> Inspiring Thought
+              <i class="fa-solid fa-quote-right mr-1"></i> Industry Integration
             </p>
-            "Graduation is not the end of a journey, but the grand ignition of destiny — with flying caps marking minds unbound to lead the nations."
+            "Live coding studios, national hackathons, and cloud certifications embedded directly inside undergraduate and postgraduate engineering tracks."
           </div>
 
-          <p class="mt-3 text-sm sm:text-base text-slate-200 leading-relaxed lg:text-right max-w-2xl">
-            Moments of pride, flying caps, and academic glory as graduating scholars receive degrees and Chancellor's gold medals in the presence of national dignitaries and industry leaders.
+          <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed lg:text-right max-w-2xl">
+            Over 200+ industry partners and 500+ global recruiters including Google, Microsoft, Amazon, Accenture, Cognizant, TCS, and Deloitte.
           </p>
         </div>
 
       </div>
     </div>
 
-    <!-- Slide 3: Alumni Meet & Global Network -->
+    <!-- Slide 3: Campus Lobby & Convocation Seminars -->
     <div class="hero-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0 z-0 flex items-center">
-      <div class="absolute inset-0 bg-gradient-to-l from-slate-950/95 via-slate-950/80 to-transparent z-10"></div>
-      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-slate-950/40 z-10"></div>
-      <img src="assets/images/hero/tiu-alumni-meet.png" alt="Techno India University Grand Alumni Meet" class="hero-bg-img absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-out transform scale-100">
+      <div class="absolute inset-0 bg-gradient-to-l from-[#020205]/95 via-[#020205]/80 to-[#020205]/30 z-10"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#020205]/95 via-transparent to-[#020205]/45 z-10"></div>
+      <img src="assets/images/campus/c5.webp" alt="Techno India University Auditorium Seminar & Convocation" class="hero-bg-img absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-out transform scale-100">
       <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-40 w-full flex flex-col lg:flex-row items-center justify-between gap-10">
         
-        <!-- Left Side: Alumni Photo Preview Pill / Card -->
-        <div class="hidden lg:flex flex-col gap-3 p-5 rounded-2xl bg-slate-900/70 backdrop-blur-xl border border-white/20 shadow-2xl text-white max-w-xs hero-popup-card transform transition-all duration-700 ease-out translate-y-6 opacity-0 scale-90">
+        <div class="hidden lg:flex flex-col gap-3 p-5 rounded-2xl bg-black/75 backdrop-blur-xl border border-white/15 shadow-2xl text-white max-w-xs hero-popup-card transform transition-all duration-700 ease-out translate-y-6 opacity-0 scale-90">
           <div class="flex items-center gap-3">
             <span class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 flex items-center justify-center text-lg">
               <i class="fa-solid fa-users"></i>
             </span>
             <div>
-              <p class="text-xs uppercase font-bold text-emerald-300 tracking-wider">Global Alumni Gathering</p>
-              <h4 class="text-sm font-bold">Leadership Reunion</h4>
+              <p class="text-xs uppercase font-bold text-emerald-300 tracking-wider">40+ Years TIG Legacy</p>
+              <h4 class="text-sm font-bold">5,00,000+ Global Alumni</h4>
             </div>
           </div>
           <p class="text-xs text-slate-300 leading-relaxed">
-            Chancellor Satyam Roychowdhury with distinguished TIU alumni celebrating global leadership chapters across 40+ countries.
+            Smart auditoriums, global speaker series, and leadership mentoring powered by the Techno India Group network.
           </p>
-          <button class="hero-photo-preview-btn inline-flex items-center gap-2 text-xs font-bold text-amber-400 hover:text-amber-300 pt-1 transition-colors" data-photo="assets/images/hero/tiu-alumni-meet.png" data-title="Techno India University - Grand Alumni Meet" data-desc="Official reunion of Techno India University alumni and university leadership celebrating global milestones.">
-            <i class="fa-solid fa-expand"></i> <span>View Full Alumni Photo</span>
+          <button class="hero-photo-preview-btn inline-flex items-center gap-2 text-xs font-bold text-amber-400 hover:text-amber-300 pt-1 transition-colors" data-photo="assets/images/campus/c5.webp" data-title="Techno India University Auditorium Seminar" data-desc="Students attending an academic seminar and placement orientation in the main campus auditorium.">
+            <i class="fa-solid fa-expand"></i> <span>View Auditorium Photo</span>
           </button>
         </div>
 
-        <!-- Right Side: Sliding Text Aligned from Left to Right Side with Quote -->
         <div class="max-w-3xl lg:text-right flex flex-col lg:items-end ml-auto">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 mb-3 shadow-sm">
-            <i class="fa-solid fa-handshake"></i> Grand Alumni Reunion & Global Chapters
+            <i class="fa-solid fa-handshake"></i> Global Alumni Network & Mentorship
           </div>
-          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white lg:text-right">
-            Global Alumni Meet, <br>
-            <span class="text-amber-400">50,000+ Alumni Worldwide</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white lg:text-right border-r-4 border-[#ED2327] pr-4">
+            40+ Years of Legacy, <br>
+            <span class="text-amber-400">Shaping Global Leaders</span>
           </h2>
           
-          <!-- Inspiring Quote About The Picture -->
-          <div class="mt-4 p-4 rounded-xl bg-slate-900/75 backdrop-blur-md border border-white/15 text-amber-200 text-sm sm:text-base italic font-serif leading-relaxed lg:text-right border-r-4 border-r-emerald-400 max-w-2xl shadow-xl">
+          <div class="mt-4 p-4 rounded-xl bg-black/75 backdrop-blur-md border border-white/15 text-slate-200 text-sm sm:text-base italic font-serif leading-relaxed lg:text-right border-r-4 border-r-emerald-400 max-w-2xl shadow-xl">
             <p class="text-[11px] uppercase font-sans font-bold text-emerald-400 not-italic tracking-wider mb-1">
-              <i class="fa-solid fa-quote-right mr-1"></i> Inspiring Thought
+              <i class="fa-solid fa-quote-right mr-1"></i> Alumni Strength
             </p>
-            "A university's true stature is mirrored in its alumni — spanning continents, transforming industries, and illuminating the world with innovation."
+            "Over 5 lakh engineers and professionals nurtured across the Techno India Group ecosystem leading teams worldwide."
           </div>
 
-          <p class="mt-3 text-sm sm:text-base text-slate-200 leading-relaxed lg:text-right max-w-2xl">
-            Celebrating the extraordinary global footprint of Techno India alumni. Reconnecting corporate leaders, innovators, and entrepreneurs from Silicon Valley to Singapore.
+          <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed lg:text-right max-w-2xl">
+            Dedicated Central Grooming & Placement Cell preparing students from semester one for top-tier corporate and startup roles.
           </p>
         </div>
 
       </div>
     </div>
 
-    <!-- Slide 4: Advanced Research Centers & Autonomous Innovation -->
+    <!-- Slide 4: Main Campus Atrium & Research Hubs -->
     <div class="hero-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0 z-0 flex items-center">
-      <div class="absolute inset-0 bg-gradient-to-l from-slate-950/95 via-slate-950/80 to-transparent z-10"></div>
-      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-slate-950/40 z-10"></div>
-      <img src="assets/images/research/tiu-drone-robotics-lab.jpg" alt="Techno India University Autonomous Drone and Robotics Bay" class="hero-bg-img absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-out transform scale-100">
+      <div class="absolute inset-0 bg-gradient-to-l from-[#020205]/95 via-[#020205]/80 to-[#020205]/30 z-10"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#020205]/95 via-transparent to-[#020205]/45 z-10"></div>
+      <img src="assets/images/campus/c1.webp" alt="Techno India University Main Entrance Atrium" class="hero-bg-img absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-out transform scale-100">
       <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-40 w-full flex flex-col lg:flex-row items-center justify-between gap-10">
         
-        <!-- Left Side: Research Lab Photo Preview Pill / Card -->
-        <div class="hidden lg:flex flex-col gap-3 p-5 rounded-2xl bg-slate-900/70 backdrop-blur-xl border border-white/20 shadow-2xl text-white max-w-xs hero-popup-card transform transition-all duration-700 ease-out translate-y-6 opacity-0 scale-90">
+        <div class="hidden lg:flex flex-col gap-3 p-5 rounded-2xl bg-black/75 backdrop-blur-xl border border-white/15 shadow-2xl text-white max-w-xs hero-popup-card transform transition-all duration-700 ease-out translate-y-6 opacity-0 scale-90">
           <div class="flex items-center gap-3">
             <span class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-400/40 flex items-center justify-center text-lg">
-              <i class="fa-solid fa-robot"></i>
+              <i class="fa-solid fa-flask-vial"></i>
             </span>
             <div>
-              <p class="text-xs uppercase font-bold text-rose-300 tracking-wider">Research Center</p>
-              <h4 class="text-sm font-bold">MeitY NIDAR Drone Bay</h4>
+              <p class="text-xs uppercase font-bold text-rose-300 tracking-wider">Salt Lake Hub</p>
+              <h4 class="text-sm font-bold">50+ Tech & Research Labs</h4>
             </div>
           </div>
           <p class="text-xs text-slate-300 leading-relaxed">
-            Autonomous UAV prototyping, AI flight controllers, and multi-sensor navigation testbeds operating on campus.
+            VR Lab, IoT Research Cell, Robotics Prototyping Bay, and DST-SERB science laboratories operating on campus.
           </p>
-          <button class="hero-photo-preview-btn inline-flex items-center gap-2 text-xs font-bold text-amber-400 hover:text-amber-300 pt-1 transition-colors" data-photo="assets/images/research/tiu-drone-robotics-lab.jpg" data-title="Techno India University - Autonomous Drone & Robotics Bay" data-desc="Real research lab floor at Techno India University featuring autonomous UAV prototyping, electronics benches, and telemetry analysis.">
-            <i class="fa-solid fa-expand"></i> <span>View Full Research Photo</span>
+          <button class="hero-photo-preview-btn inline-flex items-center gap-2 text-xs font-bold text-amber-400 hover:text-amber-300 pt-1 transition-colors" data-photo="assets/images/campus/c1.webp" data-title="Techno India University Main Campus Lobby & Welcome Desk" data-desc="Main entrance lobby at Techno India University campus in Sector V, Salt Lake, Kolkata.">
+            <i class="fa-solid fa-expand"></i> <span>View Campus Atrium</span>
           </button>
         </div>
 
-        <!-- Right Side: Sliding Text Aligned from Left to Right Side with Quote -->
         <div class="max-w-3xl lg:text-right flex flex-col lg:items-end ml-auto">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-400/40 mb-3 shadow-sm">
             <i class="fa-solid fa-flask-vial"></i> Centers of Excellence & Sponsored Research
           </div>
-          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white lg:text-right">
-            Pioneering Research Centers, <br>
-            <span class="text-amber-400">Autonomous Robotics & Satellite Tech</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white lg:text-right border-r-4 border-[#ED2327] pr-4">
+            50+ Research Labs, <br>
+            <span class="text-amber-400">Innovation & Incubation Cells</span>
           </h2>
           
-          <!-- Inspiring Quote About The Picture -->
-          <div class="mt-4 p-4 rounded-xl bg-slate-900/75 backdrop-blur-md border border-white/15 text-amber-200 text-sm sm:text-base italic font-serif leading-relaxed lg:text-right border-r-4 border-r-rose-400 max-w-2xl shadow-xl">
+          <div class="mt-4 p-4 rounded-xl bg-black/75 backdrop-blur-md border border-white/15 text-slate-200 text-sm sm:text-base italic font-serif leading-relaxed lg:text-right border-r-4 border-r-rose-400 max-w-2xl shadow-xl">
             <p class="text-[11px] uppercase font-sans font-bold text-rose-400 not-italic tracking-wider mb-1">
-              <i class="fa-solid fa-quote-right mr-1"></i> Inspiring Thought
+              <i class="fa-solid fa-quote-right mr-1"></i> Campus Ecosystem
             </p>
-            "Research is seeing what everybody else has seen, and thinking what nobody else has thought — translating curiosity into national breakthroughs."
+            "150+ active student startups, 50+ specialized laboratories, and research collaborations across IIT Kharagpur, ISRO & DRDO projects."
           </div>
 
-          <p class="mt-3 text-sm sm:text-base text-slate-200 leading-relaxed lg:text-right max-w-2xl">
-            MeitY NIDAR Drone Prototyping Bay, ISRO Satellite Earth Receiving Station, and Central Instrumentation Facilities engineering real-world solutions.
+          <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed lg:text-right max-w-2xl">
+            Explore our on-campus Microbiology, Pharmaceutical, Biotechnology, AI & VLSI research laboratories in Sector V.
           </p>
         </div>
 
@@ -1060,137 +1055,209 @@
     </div>
   </section>
 
-  <!-- Recruiters Marquee & Placement Highlights -->
-  <section class="py-16 bg-slate-900 text-white overflow-hidden">
+  <!-- Official Industry & Placement Partners Marquee -->
+  <section class="py-16 bg-[#05050A] text-white overflow-hidden border-y border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 text-center">
-      <span class="text-xs font-bold uppercase tracking-wider text-amber-400 bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/20">Corporate Partners</span>
-      <h2 class="text-2xl sm:text-3xl font-extrabold mt-3">Where Our Graduates Work</h2>
-      <p class="text-slate-400 text-sm mt-1">Over 500+ global brands recruit talent directly from Techno India University campus drives.</p>
+      <span class="inline-flex items-center gap-2 text-red-400 text-[10px] font-bold tracking-[0.2em] uppercase px-3 py-1 bg-red-500/10 rounded-full border border-red-500/25">
+        <i class="fa-solid fa-briefcase"></i> Outcomes First
+      </span>
+      <h2 class="text-2xl sm:text-4xl font-black mt-3">Our Industry & Placement Partners</h2>
+      <p class="text-slate-400 text-sm mt-1">Careers built for the long game with 200+ industry partners and 500+ global corporate recruiters.</p>
     </div>
 
-    <!-- Animated Recruiter Logos -->
+    <!-- Animated Official Corporate Recruiter Logos -->
     <div class="relative w-full overflow-hidden flex items-center">
-      <div class="animate-marquee flex items-center gap-12 text-slate-400 text-xl font-bold whitespace-nowrap">
-        <span class="flex items-center gap-2"><i class="fa-brands fa-google text-white text-2xl"></i> Google</span>
-        <span class="flex items-center gap-2"><i class="fa-brands fa-microsoft text-white text-2xl"></i> Microsoft</span>
-        <span class="flex items-center gap-2"><i class="fa-brands fa-amazon text-white text-2xl"></i> Amazon</span>
-        <span class="flex items-center gap-2"><i class="fa-solid fa-laptop-code text-amber-400 text-2xl"></i> TCS Digital</span>
-        <span class="flex items-center gap-2"><i class="fa-solid fa-code text-blue-400 text-2xl"></i> Cognizant</span>
-        <span class="flex items-center gap-2"><i class="fa-solid fa-network-wired text-cyan-400 text-2xl"></i> Wipro</span>
-        <span class="flex items-center gap-2"><i class="fa-solid fa-briefcase text-emerald-400 text-2xl"></i> Capgemini</span>
-        <span class="flex items-center gap-2"><i class="fa-solid fa-chart-line text-rose-400 text-2xl"></i> Deloitte</span>
-        <span class="flex items-center gap-2"><i class="fa-solid fa-microchip text-indigo-400 text-2xl"></i> Infosys</span>
-        <span class="flex items-center gap-2"><i class="fa-solid fa-server text-purple-400 text-2xl"></i> IBM</span>
-        <!-- Duplicated for seamless loop -->
-        <span class="flex items-center gap-2"><i class="fa-brands fa-google text-white text-2xl"></i> Google</span>
-        <span class="flex items-center gap-2"><i class="fa-brands fa-microsoft text-white text-2xl"></i> Microsoft</span>
-        <span class="flex items-center gap-2"><i class="fa-brands fa-amazon text-white text-2xl"></i> Amazon</span>
-        <span class="flex items-center gap-2"><i class="fa-solid fa-laptop-code text-amber-400 text-2xl"></i> TCS Digital</span>
-        <span class="flex items-center gap-2"><i class="fa-solid fa-code text-blue-400 text-2xl"></i> Cognizant</span>
-        <span class="flex items-center gap-2"><i class="fa-solid fa-network-wired text-cyan-400 text-2xl"></i> Wipro</span>
-        <span class="flex items-center gap-2"><i class="fa-solid fa-briefcase text-emerald-400 text-2xl"></i> Capgemini</span>
-        <span class="flex items-center gap-2"><i class="fa-solid fa-chart-line text-rose-400 text-2xl"></i> Deloitte</span>
-        <span class="flex items-center gap-2"><i class="fa-solid fa-microchip text-indigo-400 text-2xl"></i> Infosys</span>
-        <span class="flex items-center gap-2"><i class="fa-solid fa-server text-purple-400 text-2xl"></i> IBM</span>
+      <div class="animate-marquee flex items-center gap-6 whitespace-nowrap">
+        <div class="flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm shadow"><img src="assets/images/recruiters/google.png" alt="Google" class="h-6 w-6 object-contain"><span>Google</span></div>
+        <div class="flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm shadow"><img src="assets/images/recruiters/amazon.png" alt="Amazon" class="h-6 w-6 object-contain"><span>Amazon</span></div>
+        <div class="flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm shadow"><img src="assets/images/recruiters/accenture.png" alt="Accenture" class="h-6 w-6 object-contain"><span>Accenture</span></div>
+        <div class="flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm shadow"><img src="assets/images/recruiters/ibm.png" alt="IBM" class="h-6 w-6 object-contain"><span>IBM</span></div>
+        <div class="flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm shadow"><img src="assets/images/recruiters/deloitte.png" alt="Deloitte" class="h-6 w-6 object-contain"><span>Deloitte</span></div>
+        <div class="flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm shadow"><img src="assets/images/recruiters/cognizant.png" alt="Cognizant" class="h-6 w-6 object-contain"><span>Cognizant</span></div>
+        <div class="flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm shadow"><img src="assets/images/recruiters/infosys.png" alt="Infosys" class="h-6 w-6 object-contain"><span>Infosys</span></div>
+        <div class="flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm shadow"><img src="assets/images/recruiters/capgemini.png" alt="Capgemini" class="h-6 w-6 object-contain"><span>Capgemini</span></div>
+        <div class="flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm shadow"><img src="assets/images/recruiters/adobe.png" alt="Adobe" class="h-6 w-6 object-contain"><span>Adobe</span></div>
+        <div class="flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm shadow"><img src="assets/images/recruiters/flipkart.png" alt="Flipkart" class="h-6 w-6 object-contain"><span>Flipkart</span></div>
+        <div class="flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm shadow"><img src="assets/images/recruiters/intel.png" alt="Intel" class="h-6 w-6 object-contain"><span>Intel</span></div>
+        <div class="flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm shadow"><img src="assets/images/recruiters/jpmorgan-chase.png" alt="JPMorgan Chase" class="h-6 w-6 object-contain"><span>JPMorgan Chase</span></div>
+        <!-- Seamless loop copy -->
+        <div class="flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm shadow"><img src="assets/images/recruiters/google.png" alt="Google" class="h-6 w-6 object-contain"><span>Google</span></div>
+        <div class="flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm shadow"><img src="assets/images/recruiters/amazon.png" alt="Amazon" class="h-6 w-6 object-contain"><span>Amazon</span></div>
+        <div class="flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm shadow"><img src="assets/images/recruiters/accenture.png" alt="Accenture" class="h-6 w-6 object-contain"><span>Accenture</span></div>
+        <div class="flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm shadow"><img src="assets/images/recruiters/ibm.png" alt="IBM" class="h-6 w-6 object-contain"><span>IBM</span></div>
+        <div class="flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm shadow"><img src="assets/images/recruiters/deloitte.png" alt="Deloitte" class="h-6 w-6 object-contain"><span>Deloitte</span></div>
+        <div class="flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm shadow"><img src="assets/images/recruiters/cognizant.png" alt="Cognizant" class="h-6 w-6 object-contain"><span>Cognizant</span></div>
+        <div class="flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm shadow"><img src="assets/images/recruiters/infosys.png" alt="Infosys" class="h-6 w-6 object-contain"><span>Infosys</span></div>
+        <div class="flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm shadow"><img src="assets/images/recruiters/capgemini.png" alt="Capgemini" class="h-6 w-6 object-contain"><span>Capgemini</span></div>
+        <div class="flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm shadow"><img src="assets/images/recruiters/adobe.png" alt="Adobe" class="h-6 w-6 object-contain"><span>Adobe</span></div>
+        <div class="flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm shadow"><img src="assets/images/recruiters/flipkart.png" alt="Flipkart" class="h-6 w-6 object-contain"><span>Flipkart</span></div>
+        <div class="flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm shadow"><img src="assets/images/recruiters/intel.png" alt="Intel" class="h-6 w-6 object-contain"><span>Intel</span></div>
+        <div class="flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm shadow"><img src="assets/images/recruiters/jpmorgan-chase.png" alt="JPMorgan Chase" class="h-6 w-6 object-contain"><span>JPMorgan Chase</span></div>
       </div>
     </div>
   </section>
 
-  <!-- Star Achievers / High Packages Showcase -->
+  <!-- Official TIU Placed Students & Alumni Outcomes Showcase -->
   <section class="py-16 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-amber-500 bg-amber-50 px-3 py-1 rounded-full border border-amber-200">
-            <i class="fa-solid fa-star text-amber-500 mr-1"></i> Star Placement Achievers
+          <span class="text-xs font-bold uppercase tracking-wider text-[#ED2327] bg-red-50 px-3 py-1 rounded-full border border-red-200">
+            <i class="fa-solid fa-award mr-1"></i> Real Placed TIU Students & Alumni
           </span>
-          <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Extraordinary Campus Placement Packages</h2>
-          <p class="text-slate-500 text-sm mt-1">Meet our passout graduates hired by the world's most innovative technology and consulting firms.</p>
+          <h2 class="text-3xl font-extrabold text-slate-900 mt-2 flex items-center gap-3">
+            <span class="w-1.5 h-8 bg-[#ED2327] rounded-full"></span>
+            <span>TIU Student Placement Voices & Outcomes</span>
+          </h2>
+          <p class="text-slate-500 text-sm mt-1">Featured graduates and placement stories published by Techno India University, School of the Future, and ASMi Business School.</p>
         </div>
-        <a href="placements.html" class="text-sm font-bold text-blue-700 hover:text-blue-800 flex items-center gap-1.5 self-start md:self-auto">
-          <span>View All Achievers (Hall of Fame)</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+        <a href="placements.html" class="text-sm font-bold text-[#ED2327] hover:underline flex items-center gap-1.5 self-start md:self-auto">
+          <span>View All 12+ Placed Students</span> <i class="fa-solid fa-arrow-right text-xs"></i>
         </a>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <!-- Achiever 1 -->
-        <div class="tiu-card tiu-card-accent-red rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group">
-          <div class="absolute top-0 right-0 bg-gradient-to-l from-amber-400 to-amber-500 text-slate-950 font-extrabold text-xs px-4 py-1.5 rounded-bl-xl shadow-md">
-            ₹32.00 LPA
-          </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Student 1: Anubhav Ghosh -->
+        <div class="tiu-card tiu-card-accent-red rounded-2xl p-6 flex flex-col justify-between group">
           <div>
-            <div class="flex items-center gap-4 mb-4">
-              <img src="assets/images/achievers/achiever-1.jpg" alt="Debarghya Mukherjee" class="w-16 h-16 rounded-full object-cover border-2 border-amber-400 p-0.5 shadow">
-              <div>
-                <h3 class="font-extrabold text-lg text-slate-900 group-hover:text-[#ED2327] transition-colors">Debarghya Mukherjee</h3>
-                <p class="text-xs text-[#ED2327] font-bold">B.Tech CSE • Class of 2024</p>
-                <div class="flex items-center gap-1.5 text-xs text-slate-600 mt-1">
-                  <i class="fa-brands fa-google text-slate-800 text-sm"></i>
-                  <span class="font-semibold">Google (SDE Cloud)</span>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#ED2327] to-[#B11310] text-white font-extrabold flex items-center justify-center text-sm shadow">AG</div>
+                <div>
+                  <h3 class="font-extrabold text-base text-slate-900 group-hover:text-[#ED2327] transition-colors">Anubhav Ghosh</h3>
+                  <p class="text-xs text-slate-500 font-semibold">B.Tech CSE • TIU Kolkata</p>
                 </div>
               </div>
+              <img src="assets/images/recruiters/accenture.png" alt="Accenture" class="w-8 h-8 object-contain rounded-lg border border-slate-100 p-1 bg-white">
             </div>
+            <p class="text-xs font-bold text-blue-700 mb-2">Accenture Innovation Labs • ITC Infotech • CGI</p>
             <p class="text-xs text-slate-600 italic bg-slate-50 p-3.5 rounded-xl border border-slate-100 leading-relaxed">
-              "The advanced computing laboratories and competitive coding culture at Techno India University laid the foundation for clearing Google's algorithmic rounds."
+              "Building my career at Techno India University enriched my technological skills. With faculty guidance and placement cell support, I secured corporate offers and an internship at IIT Kharagpur."
             </p>
           </div>
-          <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-            <span class="font-bold text-slate-500"><i class="fa-solid fa-building-circle-check text-emerald-600 mr-1"></i> Global Tech</span>
-            <span class="font-extrabold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-md">Top Package</span>
+          <div class="pt-3 mt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+            <span class="font-semibold">Multiple Offers + IIT KGP Intern</span>
+            <span class="font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Verified Alumni</span>
           </div>
         </div>
 
-        <!-- Achiever 2 -->
-        <div class="tiu-card tiu-card-accent-red rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group">
-          <div class="absolute top-0 right-0 bg-gradient-to-l from-amber-400 to-amber-500 text-slate-950 font-extrabold text-xs px-4 py-1.5 rounded-bl-xl shadow-md">
-            ₹28.50 LPA
-          </div>
+        <!-- Student 2: Priya M. -->
+        <div class="tiu-card tiu-card-accent-red rounded-2xl p-6 flex flex-col justify-between group">
           <div>
-            <div class="flex items-center gap-4 mb-4">
-              <img src="assets/images/achievers/achiever-2.jpg" alt="Sneha Chatterjee" class="w-16 h-16 rounded-full object-cover border-2 border-amber-400 p-0.5 shadow">
-              <div>
-                <h3 class="font-extrabold text-lg text-slate-900 group-hover:text-[#ED2327] transition-colors">Sneha Chatterjee</h3>
-                <p class="text-xs text-[#ED2327] font-bold">B.Tech AI & ML • Class of 2024</p>
-                <div class="flex items-center gap-1.5 text-xs text-slate-600 mt-1">
-                  <i class="fa-brands fa-microsoft text-blue-600 text-sm"></i>
-                  <span class="font-semibold">Microsoft (AI Solutions)</span>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 text-white font-extrabold flex items-center justify-center text-sm shadow">PM</div>
+                <div>
+                  <h3 class="font-extrabold text-base text-slate-900 group-hover:text-[#ED2327] transition-colors">Priya M.</h3>
+                  <p class="text-xs text-slate-500 font-semibold">B.Des • School of the Future</p>
                 </div>
               </div>
+              <span class="px-2.5 py-1 rounded-lg bg-orange-50 text-orange-700 text-[11px] font-extrabold border border-orange-200">Swiggy</span>
             </div>
+            <p class="text-xs font-bold text-blue-700 mb-2">Product Designer @ Swiggy</p>
             <p class="text-xs text-slate-600 italic bg-slate-50 p-3.5 rounded-xl border border-slate-100 leading-relaxed">
-              "Hands-on projects with deep neural networks and guidance from our AI research faculty gave me a distinct edge during Microsoft campus evaluations."
+              "My design portfolio built at Techno India University landed me a full-time Product Designer role at Swiggy even before graduation."
             </p>
           </div>
-          <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-            <span class="font-bold text-slate-500"><i class="fa-solid fa-robot text-blue-600 mr-1"></i> AI & Machine Learning</span>
-            <span class="font-extrabold text-[#ED2327] bg-red-50 border border-red-200 px-2.5 py-1 rounded-md">Super Dream</span>
+          <div class="pt-3 mt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+            <span class="font-semibold">Pre-Graduation Offer</span>
+            <span class="font-bold text-[#ED2327] bg-red-50 px-2 py-0.5 rounded">Official TIU Spotlight</span>
           </div>
         </div>
 
-        <!-- Achiever 3 -->
-        <div class="tiu-card tiu-card-accent-red rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group">
-          <div class="absolute top-0 right-0 bg-gradient-to-l from-amber-400 to-amber-500 text-slate-950 font-extrabold text-xs px-4 py-1.5 rounded-bl-xl shadow-md">
-            ₹25.00 LPA
-          </div>
+        <!-- Student 3: Rahul S. -->
+        <div class="tiu-card tiu-card-accent-red rounded-2xl p-6 flex flex-col justify-between group">
           <div>
-            <div class="flex items-center gap-4 mb-4">
-              <img src="assets/images/achievers/achiever-3.jpg" alt="Anirban Sengupta" class="w-16 h-16 rounded-full object-cover border-2 border-amber-400 p-0.5 shadow">
-              <div>
-                <h3 class="font-extrabold text-lg text-slate-900 group-hover:text-[#ED2327] transition-colors">Anirban Sengupta</h3>
-                <p class="text-xs text-[#ED2327] font-bold">B.Tech CSE • Class of 2023</p>
-                <div class="flex items-center gap-1.5 text-xs text-slate-600 mt-1">
-                  <i class="fa-brands fa-amazon text-amber-500 text-sm"></i>
-                  <span class="font-semibold">Amazon (AWS Specialist)</span>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-slate-800 to-slate-950 text-white font-extrabold flex items-center justify-center text-sm shadow">RS</div>
+                <div>
+                  <h3 class="font-extrabold text-base text-slate-900 group-hover:text-[#ED2327] transition-colors">Rahul S.</h3>
+                  <p class="text-xs text-slate-500 font-semibold">MBA Analytics • TIU Kolkata</p>
                 </div>
               </div>
+              <img src="assets/images/recruiters/accenture.png" alt="Accenture" class="w-8 h-8 object-contain rounded-lg border border-slate-100 p-1 bg-white">
             </div>
+            <p class="text-xs font-bold text-blue-700 mb-2">Data Lead @ Accenture</p>
             <p class="text-xs text-slate-600 italic bg-slate-50 p-3.5 rounded-xl border border-slate-100 leading-relaxed">
-              "TIU's pre-placement mock interviews and technical bootcamps directly mirrored the real hiring bars of top tech giants."
+              "The MBA analytics track gave me the analytical grounding and real-world confidence to lead enterprise data teams."
             </p>
           </div>
-          <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-            <span class="font-bold text-slate-500"><i class="fa-solid fa-cloud text-amber-500 mr-1"></i> Cloud Architecture</span>
-            <span class="font-extrabold text-[#ED2327] bg-red-50 border border-red-200 px-2.5 py-1 rounded-md">Super Dream</span>
+          <div class="pt-3 mt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+            <span class="font-semibold">Analytics & Leadership</span>
+            <span class="font-bold text-[#ED2327] bg-red-50 px-2 py-0.5 rounded">Official TIU Spotlight</span>
+          </div>
+        </div>
+
+        <!-- Student 4: Oindrila Chakraborty -->
+        <div class="tiu-card tiu-card-accent-red rounded-2xl p-6 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-600 to-indigo-800 text-white font-extrabold flex items-center justify-center text-sm shadow">OC</div>
+                <div>
+                  <h3 class="font-extrabold text-base text-slate-900 group-hover:text-[#ED2327] transition-colors">Oindrila Chakraborty</h3>
+                  <p class="text-xs text-slate-500 font-semibold">MBA • ASMi Business School, TIU</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-amber-400 text-[11px] font-extrabold">EY</span>
+            </div>
+            <p class="text-xs font-bold text-blue-700 mb-2">Marketing Executive @ EY (Ernst & Young) & E-Intellisense</p>
+            <p class="text-xs text-slate-600 bg-slate-50 p-3.5 rounded-xl border border-slate-100 leading-relaxed">
+              Selected through ASMi Business School at Techno India University across global consulting marketing and digital strategy tracks.
+            </p>
+          </div>
+          <div class="pt-3 mt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+            <span class="font-semibold">Consulting & Marketing</span>
+            <span class="font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Verified TIU Alumni</span>
+          </div>
+        </div>
+
+        <!-- Student 5: Ishika Podder -->
+        <div class="tiu-card tiu-card-accent-red rounded-2xl p-6 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-600 to-teal-800 text-white font-extrabold flex items-center justify-center text-sm shadow">IP</div>
+                <div>
+                  <h3 class="font-extrabold text-base text-slate-900 group-hover:text-[#ED2327] transition-colors">Ishika Podder</h3>
+                  <p class="text-xs text-slate-500 font-semibold">Undergraduate Cohort • TIU Kolkata</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 text-[11px] font-extrabold border border-blue-200">Wipro</span>
+            </div>
+            <p class="text-xs font-bold text-blue-700 mb-2">Associate @ Wipro Limited</p>
+            <p class="text-xs text-slate-600 bg-slate-50 p-3.5 rounded-xl border border-slate-100 leading-relaxed">
+              Selected in Techno India University's centralized corporate drive as a Wipro Associate alongside peer graduate Priyanjali Chattopadhyay.
+            </p>
+          </div>
+          <div class="pt-3 mt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+            <span class="font-semibold">Enterprise Software Delivery</span>
+            <span class="font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Verified TIU Alumni</span>
+          </div>
+        </div>
+
+        <!-- Student 6: Arjun R. -->
+        <div class="tiu-card tiu-card-accent-red rounded-2xl p-6 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-600 to-indigo-900 text-white font-extrabold flex items-center justify-center text-sm shadow">AR</div>
+                <div>
+                  <h3 class="font-extrabold text-base text-slate-900 group-hover:text-[#ED2327] transition-colors">Arjun R.</h3>
+                  <p class="text-xs text-slate-500 font-semibold">B.Tech AI & ML • School of the Future</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-purple-50 text-purple-800 text-[11px] font-extrabold border border-purple-200">AI Startup</span>
+            </div>
+            <p class="text-xs font-bold text-blue-700 mb-2">AI Engineer @ Stealth</p>
+            <p class="text-xs text-slate-600 italic bg-slate-50 p-3.5 rounded-xl border border-slate-100 leading-relaxed">
+              "I build AI models at a startup I interned with during my engineering studies at Techno India University."
+            </p>
+          </div>
+          <div class="pt-3 mt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+            <span class="font-semibold">Internship-to-PPO Track</span>
+            <span class="font-bold text-[#ED2327] bg-red-50 px-2 py-0.5 rounded">Official TIU Spotlight</span>
           </div>
         </div>
       </div>
@@ -1214,27 +1281,27 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         <!-- Event Card 1 -->
         <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all border border-slate-100">
-          <img src="assets/images/hero/tiu-alumni-meet.png" alt="Anakhronos Cultural Fest & Alumni Celebration" class="w-full h-48 object-cover">
+          <img src="assets/images/campus/Student.webp" alt="Techno India University Campus Student Life" class="w-full h-48 object-cover">
           <div class="p-6">
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 px-2.5 py-1 rounded-md">Cultural Extravaganza</span>
-            <h3 class="text-xl font-bold text-slate-900 mt-2">Anakhronos: Grand Cultural Fest</h3>
-            <p class="text-sm text-slate-600 mt-2">Eastern India's most celebrated university fest featuring musical concerts, competitive dance, and literary games.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 px-2.5 py-1 rounded-md">Student Community</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-2">Anakhronos & Technical Fests</h3>
+            <p class="text-sm text-slate-600 mt-2">Eastern India's celebrated cultural & technical campus fests featuring hackathons, coding clubs, and live showcases.</p>
           </div>
         </div>
 
         <!-- Event Card 2 -->
         <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all border border-slate-100">
-          <img src="assets/images/hero/tiu-graduation-night.jpg" alt="Convocation & Annual Graduation Ceremony" class="w-full h-48 object-cover">
+          <img src="assets/images/campus/c2.webp" alt="TIU Students at Google for Education Summit" class="w-full h-48 object-cover">
           <div class="p-6">
-            <span class="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md">Tech & Innovation</span>
-            <h3 class="text-xl font-bold text-slate-900 mt-2">Convocation & Academic Excellence</h3>
-            <p class="text-sm text-slate-600 mt-2">Graduating cohorts conferred degrees by national academic dignitaries, distinguished scholars, and industry mentors.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md">Google & IBM Collaboration</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-2">Global Leadership & Tech Summits</h3>
+            <p class="text-sm text-slate-600 mt-2">Students engaging directly with Google for Education, IBM cloud workshops, and global academic dignitaries.</p>
           </div>
         </div>
 
         <!-- Event Card 3 -->
         <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all border border-slate-100">
-          <img src="assets/images/hero/tiu-campus-building.jpg" alt="Techno India University Main Campus Building" class="w-full h-48 object-cover">
+          <img src="assets/images/campus/c3.webp" alt="Techno India University Main Campus Building" class="w-full h-48 object-cover">
           <div class="p-6">
             <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md">Infrastructure</span>
             <h3 class="text-xl font-bold text-slate-900 mt-2">Iconic Salt Lake Campus Infrastructure</h3>
@@ -1696,8 +1763,8 @@
     </div>
   </section>
 
-  <!-- Global Footer -->
-  <footer class="bg-slate-950 text-slate-400 text-sm">
+  <!-- Global Footer (Official TIU Black & Red Style) -->
+  <footer class="bg-black text-slate-400 text-sm border-t-2 border-[#ED2327]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
         

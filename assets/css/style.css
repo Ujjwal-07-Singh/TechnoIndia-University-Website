@@ -30,10 +30,18 @@
   border-bottom: 2px solid rgba(226, 232, 240, 0.8) !important;
 }
 
-/* Top Announcement Utility Bar */
+/* Top Announcement Utility Bar (Official TIU Black/Red Identity) */
 #top-announcement-bar {
-  background: linear-gradient(90deg, #07162C 0%, #002147 50%, #07162C 100%) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(90deg, #05050A 0%, #111827 50%, #05050A 100%) !important;
+  border-bottom: 2px solid rgba(237, 35, 39, 0.75);
+}
+
+/* Official TIU Hero Architectural Grid Overlay */
+.tiu-hero-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 72px 72px;
 }
 
 /* Nav Item Hover & Active States */
