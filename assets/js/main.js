@@ -73,6 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initWhatsAppWidget();
   initCallWidget();
   initHomeHeroButtonReveal();
+  init3DEffects();
 });
 
 // Mobile Navigation Drawer
@@ -532,4 +533,49 @@ function initHomeHeroButtonReveal() {
       }
     });
   }, 7000);
+}
+
+// Interactive 3D Cursor Tilt & 3D Scroll Entrance
+function init3DEffects() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  if (window.matchMedia('(hover: hover)').matches) {
+    const selector = '.tiu-card, article, .bg-white.rounded-2xl:not(#helpline-modal):not(#whatsapp-popup), .bg-white.rounded-3xl';
+    document.addEventListener('mousemove', (e) => {
+      const card = e.target.closest(selector);
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const rx = ((rect.top + rect.height / 2 - e.clientY) / (rect.height / 2)) * 5;
+      const ry = ((e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2)) * 5;
+      card.classList.add('tiu-3d-tilt');
+      card.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+      card.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+    });
+    document.addEventListener('mouseout', (e) => {
+      const card = e.target.closest(selector);
+      if (card && !card.contains(e.relatedTarget)) {
+        card.style.removeProperty('--rx');
+        card.style.removeProperty('--ry');
+      }
+    });
+  }
+
+  const targets = document.querySelectorAll('main section, body > section:not(:first-of-type)');
+  if (!('IntersectionObserver' in window) || !targets.length) return;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('tiu-3d-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  targets.forEach((el) => {
+    if (el.getBoundingClientRect().top > window.innerHeight * 0.9) {
+      el.classList.add('tiu-3d-reveal');
+      observer.observe(el);
+    }
+  });
 }

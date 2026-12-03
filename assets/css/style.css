@@ -230,8 +230,8 @@
 .tiu-card:hover,
 .bg-white.rounded-2xl:not(#helpline-modal):not(#whatsapp-popup):hover,
 .bg-white.rounded-3xl:hover {
-  transform: translateY(-4px) !important;
-  box-shadow: 0 16px 36px -6px rgba(0, 33, 71, 0.14), 0 6px 16px -2px rgba(0, 0, 0, 0.06) !important;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px) scale3d(1.01, 1.01, 1.01) !important;
+  box-shadow: 0 22px 44px -10px rgba(0, 33, 71, 0.2), 0 8px 20px -4px rgba(237, 35, 39, 0.12) !important;
   border-color: #CBD5E1 !important;
 }
 
@@ -341,4 +341,47 @@ textarea:focus {
 
 .animate-marquee:hover {
   animation-play-state: paused;
+}
+
+/* 3D Perspective Float, Scroll Depth & Card Tilt Animations */
+@keyframes tiuFloat3D {
+  0%, 100% {
+    transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px);
+  }
+  50% {
+    transform: perspective(1000px) rotateX(2deg) rotateY(-2deg) translateY(-6px);
+  }
+}
+
+.hero-popup-card,
+.tiu-3d-float {
+  transform-style: preserve-3d;
+  animation: tiuFloat3D 6s ease-in-out infinite;
+}
+
+.tiu-3d-tilt:hover {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px) scale3d(1.015, 1.015, 1.015);
+  transition: transform 0.12s ease-out, box-shadow 0.25s ease;
+}
+
+.tiu-3d-reveal {
+  opacity: 0;
+  transform: perspective(900px) rotateX(10deg) translateY(22px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tiu-3d-reveal.tiu-3d-visible {
+  opacity: 1;
+  transform: perspective(900px) rotateX(0deg) translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-popup-card,
+  .tiu-3d-float {
+    animation: none;
+  }
+  .tiu-3d-reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
