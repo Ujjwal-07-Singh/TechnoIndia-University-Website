@@ -377,11 +377,88 @@ textarea:focus {
 
 @media (prefers-reduced-motion: reduce) {
   .hero-popup-card,
-  .tiu-3d-float {
-    animation: none;
+  .tiu-3d-float,
+  .tiu-cube {
+    animation: none !important;
   }
   .tiu-3d-reveal {
     opacity: 1;
     transform: none;
   }
+}
+
+/* Interactive 3D Flip Cards & Layered Z Depth */
+.tiu-3d-flip-scene {
+  perspective: 1200px;
+}
+
+.tiu-3d-flip-card {
+  position: relative;
+  width: 100%;
+  min-height: 290px;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.tiu-3d-flip-scene:hover .tiu-3d-flip-card,
+.tiu-3d-flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.tiu-3d-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.tiu-3d-back {
+  transform: rotateY(180deg);
+}
+
+.tiu-3d-depth {
+  transform: translateZ(28px);
+}
+
+/* Interactive 3D Rotating Tech Cube */
+@keyframes tiuCubeSpin {
+  0% { transform: rotateX(-16deg) rotateY(0deg); }
+  100% { transform: rotateX(-16deg) rotateY(360deg); }
+}
+
+.tiu-cube-scene {
+  perspective: 1000px;
+  width: 220px;
+  height: 220px;
+}
+
+.tiu-cube {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: tiuCubeSpin 14s linear infinite;
+}
+
+.tiu-cube.is-paused {
+  animation: none;
+}
+
+.tiu-cube-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: visible;
+  border: 1px solid rgba(237, 35, 39, 0.55);
+  background: radial-gradient(circle at top left, rgba(237, 35, 39, 0.25), rgba(5, 5, 12, 0.92));
+  box-shadow: inset 0 0 28px rgba(237, 35, 39, 0.22), 0 12px 32px rgba(0, 0, 0, 0.45);
+  border-radius: 1rem;
+  text-align: center;
+  padding: 1rem;
 }

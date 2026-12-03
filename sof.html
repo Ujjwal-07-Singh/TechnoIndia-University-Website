@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School of the Future (SOF) | Techno India University</title>
+  <meta name="description" content="Explore School of the Future (SOF) at Techno India University — industry co-designed B.Tech AI & ML, Google Cloud, IBM Data Science & B.Des programs with project-first learning.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            tiu: {
+              red: '#ED2327',
+              redDark: '#B11310',
+              redLight: '#FDE8E8',
+              navy: '#002147',
+              darkNavy: '#07162C',
+              navyLight: '#EBF3FA',
+              blue: '#0052CC',
+              sky: '#98CAEB',
+              accent: '#F59E0B',
+              amberDark: '#D97706',
+              slate: '#1E293B',
+              grayBg: '#F8FAFC',
+              border: '#E2E8F0'
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden">
+
+  <!-- Top Announcement Utility Bar -->
+  <div id="top-announcement-bar" class="bg-[#07162C] text-white text-xs py-2 px-4 border-b border-white/10 hidden sm:block">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-6 text-xs text-slate-300">
+        <span class="flex items-center gap-1.5">
+          <i class="fa-solid fa-location-dot text-[#ED2327]"></i>
+          <span>EM-4, Sector-V, Salt Lake, Kolkata, WB, India - 700091</span>
+        </span>
+        <span class="hidden md:inline-flex items-center gap-1.5">
+          <i class="fa-solid fa-phone text-[#98CAEB]"></i>
+          <a href="tel:1800102030" class="hover:text-white transition-colors">Toll Free: 1800-102-030</a>
+        </span>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="flex items-center gap-2">
+          <span class="bg-[#ED2327] text-white font-extrabold px-2.5 py-0.5 rounded text-[10px] uppercase tracking-wider animate-pulse">SOF 2026-27</span>
+          <span class="text-slate-200 font-semibold hidden md:inline">Powered by Google Cloud &amp; IBM</span>
+        </div>
+        <span class="text-white/20">|</span>
+        <a href="submissions-admin.html" class="text-amber-400 hover:text-amber-300 font-bold flex items-center gap-1.5 bg-amber-400/10 px-2.5 py-0.5 rounded-full border border-amber-400/30 transition-colors">
+          <i class="fa-solid fa-table-list"></i>
+          <span>Live Leads Ledger</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header id="main-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md transition-all duration-300 border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="flex items-center gap-3 group shrink-0">
+          <img src="assets/logos/tiu-logo-4k.png" alt="Techno India University Logo" class="h-10 sm:h-12 w-auto max-w-[220px] sm:max-w-xs md:max-w-none group-hover:scale-105 transition-transform duration-200">
+        </a>
+
+        <nav class="hidden xl:flex items-center gap-5 text-[13px] font-semibold text-slate-700">
+          <a href="index.html" class="tiu-nav-link">Home</a>
+          <a href="about.html" class="tiu-nav-link">Explore Us</a>
+          <a href="academics.html" class="tiu-nav-link">Academics</a>
+          <a href="sof.html" class="tiu-nav-link active inline-flex items-center gap-1.5 text-[#ED2327] font-extrabold">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#ED2327] animate-pulse"></span> SOF
+          </a>
+          <a href="admissions.html" class="tiu-nav-link">Admissions</a>
+          <a href="placements.html" class="tiu-nav-link">Placements</a>
+          <a href="research.html" class="tiu-nav-link">Research</a>
+          <a href="campus-life.html" class="tiu-nav-link">Campus Life</a>
+          <a href="notices.html" class="tiu-nav-link">Notices</a>
+          <a href="contact.html" class="tiu-nav-link">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="index.html#semester-results-section" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-[#002147] bg-[#EBF3FA] border border-[#98CAEB]/60 hover:bg-[#98CAEB]/30 transition-colors">
+            <i class="fa-solid fa-graduation-cap text-[#ED2327]"></i>
+            <span>Results</span>
+          </a>
+          <a href="admissions.html#inquiry-section" class="btn-tiu-red hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white shadow-md hover:shadow-lg transition-all">
+            <span>Apply SOF</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </a>
+          <button id="mobile-menu-btn" class="xl:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none" aria-label="Toggle navigation menu">
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Off-Canvas Drawer -->
+  <div id="mobile-drawer-backdrop" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden transition-opacity"></div>
+  <div id="mobile-drawer" class="fixed top-0 right-0 z-50 w-80 max-w-full h-full bg-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between">
+    <div class="overflow-y-auto max-h-[calc(100vh-100px)]">
+      <div class="p-5 flex items-center justify-between border-b border-slate-100 bg-[#07162C] text-white">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#ED2327]"></span>
+          <span class="font-extrabold text-white text-base">TIU Navigation</span>
+        </div>
+        <button id="mobile-menu-close" class="p-2 text-slate-300 hover:text-white" aria-label="Close menu">
+          <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+      </div>
+      <nav class="p-4 flex flex-col gap-1.5 font-semibold text-slate-700 text-sm">
+        <a href="index.html" class="p-2.5 rounded-xl hover:bg-slate-50 flex items-center justify-between"><span>Home</span> <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i></a>
+        <a href="about.html" class="p-2.5 rounded-xl hover:bg-slate-50 flex items-center justify-between"><span>Explore Us / About TIU</span> <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i></a>
+        <a href="academics.html" class="p-2.5 rounded-xl hover:bg-slate-50 flex items-center justify-between"><span>Academics</span> <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i></a>
+        <a href="sof.html" class="p-2.5 rounded-xl bg-red-50 text-[#ED2327] font-bold flex items-center justify-between"><span>School of the Future (SOF)</span> <i class="fa-solid fa-chevron-right text-xs text-[#ED2327]"></i></a>
+        <a href="admissions.html" class="p-2.5 rounded-xl hover:bg-slate-50 flex items-center justify-between"><span>Admissions 2026</span> <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i></a>
+        <a href="placements.html" class="p-2.5 rounded-xl hover:bg-slate-50 flex items-center justify-between"><span>Placements</span> <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i></a>
+        <a href="research.html" class="p-2.5 rounded-xl hover:bg-slate-50 flex items-center justify-between"><span>Research</span> <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i></a>
+        <a href="campus-life.html" class="p-2.5 rounded-xl hover:bg-slate-50 flex items-center justify-between"><span>Campus Life</span> <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i></a>
+        <a href="notices.html" class="p-2.5 rounded-xl hover:bg-slate-50 flex items-center justify-between"><span>Notice Board</span> <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i></a>
+        <a href="contact.html" class="p-2.5 rounded-xl hover:bg-slate-50 flex items-center justify-between"><span>Contact</span> <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i></a>
+      </nav>
+    </div>
+    <div class="p-4 border-t border-slate-100 bg-slate-50">
+      <a href="admissions.html#inquiry-section" class="btn-tiu-red block w-full py-3 text-center rounded-xl font-bold text-white shadow-md">
+        Apply for SOF 2026-27 <i class="fa-solid fa-arrow-right text-xs ml-1"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- SOF Interactive 3D Hero -->
+  <section class="relative bg-[#020205] tiu-hero-grid text-white py-20 overflow-hidden border-b border-white/10">
+    <div class="pointer-events-none absolute -top-24 left-1/4 w-[460px] h-[460px] rounded-full bg-[#ED2327]/20 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 right-1/4 w-[380px] h-[380px] rounded-full bg-blue-600/15 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#ED2327] bg-[#ED2327]/10 px-3.5 py-1.5 rounded-full border border-[#ED2327]/30">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#ED2327] animate-ping"></span> Future Innovation Wing
+        </span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+          School of the Future <span class="text-[#ED2327]">(SOF)</span>
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+          Industry co-designed engineering, AI, cloud-native systems, and design degrees built with <strong>Google Cloud</strong> and <strong>IBM</strong> — project-first from Semester 1.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="#sof-programs" class="btn-tiu-red px-6 py-3.5 rounded-xl text-sm font-bold inline-flex items-center gap-2">
+            Explore 3D Track Cards <i class="fa-solid fa-cube"></i>
+          </a>
+          <a href="admissions.html?program=B.Tech+CSE+AI#inquiry-section" class="bg-white/10 hover:bg-white/15 border border-white/20 text-white px-6 py-3.5 rounded-xl text-sm font-bold transition-colors">
+            Apply for SOF 2026-27
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 pt-4">
+          <div class="bg-white rounded-xl px-4 py-2 flex items-center gap-2">
+            <img src="assets/images/recruiters/google.png" alt="Google Cloud Partner" class="h-5 w-auto object-contain">
+            <span class="text-[11px] font-bold text-slate-700">Cloud Partner</span>
+          </div>
+          <div class="bg-white rounded-xl px-4 py-2 flex items-center gap-2">
+            <img src="assets/images/recruiters/ibm.png" alt="IBM Partner" class="h-5 w-auto object-contain">
+            <span class="text-[11px] font-bold text-slate-700">Co-Designed Labs</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 3D Rotating Tech Cube -->
+      <div class="lg:col-span-5 flex flex-col items-center justify-center gap-6">
+        <div id="sof-cube-stage" class="tiu-cube-scene select-none cursor-grab active:cursor-grabbing py-6 flex items-center justify-center">
+          <div id="sof-3d-cube" class="tiu-cube">
+            <div class="tiu-cube-face" style="transform: rotateY(0deg) translateZ(110px);">
+              <i class="fa-solid fa-brain text-3xl text-[#ED2327] mb-2"></i>
+              <span class="text-sm font-black">AI &amp; ML</span>
+              <span class="text-[11px] text-slate-300 mt-1">Vertex AI • LLMs</span>
+            </div>
+            <div class="tiu-cube-face" style="transform: rotateY(90deg) translateZ(110px);">
+              <i class="fa-brands fa-google text-3xl text-sky-400 mb-2"></i>
+              <span class="text-sm font-black">Google Cloud</span>
+              <span class="text-[11px] text-slate-300 mt-1">GCP Architect Track</span>
+            </div>
+            <div class="tiu-cube-face" style="transform: rotateY(180deg) translateZ(110px);">
+              <i class="fa-solid fa-database text-3xl text-emerald-400 mb-2"></i>
+              <span class="text-sm font-black">IBM Data Core</span>
+              <span class="text-[11px] text-slate-300 mt-1">Big Data • Analytics</span>
+            </div>
+            <div class="tiu-cube-face" style="transform: rotateY(-90deg) translateZ(110px);">
+              <i class="fa-solid fa-cubes text-3xl text-amber-400 mb-2"></i>
+              <span class="text-sm font-black">Cloud Native</span>
+              <span class="text-[11px] text-slate-300 mt-1">Kubernetes • DevOps</span>
+            </div>
+            <div class="tiu-cube-face" style="transform: rotateX(90deg) translateZ(110px);">
+              <i class="fa-solid fa-compass-drafting text-3xl text-pink-400 mb-2"></i>
+              <span class="text-sm font-black">B.Des Studio</span>
+              <span class="text-[11px] text-slate-300 mt-1">Product &amp; UI/UX</span>
+            </div>
+            <div class="tiu-cube-face" style="transform: rotateX(-90deg) translateZ(110px);">
+              <i class="fa-solid fa-rocket text-3xl text-[#ED2327] mb-2"></i>
+              <span class="text-sm font-black">SOF @ TIU</span>
+              <span class="text-[11px] text-slate-300 mt-1">Project-First Day 1</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Cube Face Controls -->
+        <div class="flex flex-wrap justify-center gap-2">
+          <button type="button" data-rot="0,0" class="cube-preset-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white/10 hover:bg-[#ED2327] border border-white/15 transition-colors">AI &amp; ML</button>
+          <button type="button" data-rot="0,-90" class="cube-preset-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white/10 hover:bg-[#ED2327] border border-white/15 transition-colors">Google Cloud</button>
+          <button type="button" data-rot="0,-180" class="cube-preset-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white/10 hover:bg-[#ED2327] border border-white/15 transition-colors">IBM Data</button>
+          <button type="button" data-rot="0,90" class="cube-preset-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white/10 hover:bg-[#ED2327] border border-white/15 transition-colors">DevOps</button>
+          <button type="button" id="cube-spin-btn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#ED2327] text-white transition-colors">Auto Spin</button>
+        </div>
+        <p class="text-[11px] text-slate-400"><i class="fa-solid fa-hand-pointer mr-1 text-[#ED2327]"></i> Drag the 3D cube or click presets to inspect tracks</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive 3D Flip-Card SOF Programs -->
+  <section id="sof-programs" class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#ED2327] bg-red-50 border border-red-200 px-3 py-1 rounded-full">
+          <i class="fa-solid fa-layer-group mr-1"></i> Interactive 3D Program Flip Cards
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-3 tracking-tight">SOF Specialized Degree Branches</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2">Hover or tap any card to flip in 3D and view live tech stacks, industry certifications, and career paths.</p>
+      </div>
+
+      <div id="sof-flip-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    </div>
+  </section>
+
+  <!-- SOF Project-First Experience Strip -->
+  <section class="py-16 bg-[#05050A] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+      <div class="tiu-media-frame rounded-3xl overflow-hidden border border-white/15 shadow-2xl">
+        <img src="assets/images/campus/google.webp" alt="School of the Future Google Cloud Collaboration at TIU" class="w-full h-80 object-cover">
+      </div>
+      <div class="space-y-5">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#ED2327]">Why School of the Future?</span>
+        <h2 class="text-3xl font-black tracking-tight">Zero Rote Memorization. Build Production Software from Semester 1.</h2>
+        <p class="text-slate-300 text-sm leading-relaxed">SOF blends core Computer Science with cloud sandboxes, open-source sprints, startup product studios, and verified developer certifications so students graduate with live deployed portfolios.</p>
+        <div class="grid grid-cols-2 gap-4 pt-2">
+          <div class="tiu-3d-float bg-white/5 border border-white/10 rounded-2xl p-4">
+            <h4 class="font-extrabold text-white text-sm">Day-1 Live Repos</h4>
+            <p class="text-xs text-slate-400 mt-1">Build, deploy &amp; ship real apps from your very first semester.</p>
+          </div>
+          <div class="tiu-3d-float bg-white/5 border border-white/10 rounded-2xl p-4">
+            <h4 class="font-extrabold text-white text-sm">Global Cert Tracks</h4>
+            <p class="text-xs text-slate-400 mt-1">Embedded Google Cloud &amp; IBM industry skill badges.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Global Footer -->
+  <footer class="bg-black text-slate-400 text-sm py-12 border-t-2 border-[#ED2327]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-6 border-b border-white/10">
+        <div class="flex items-center gap-3">
+          <img src="assets/logos/tiu-logo-white-4k.png" alt="Techno India University" class="h-9 w-auto">
+          <span class="text-slate-600 hidden sm:inline">|</span>
+          <span class="text-xs text-slate-400 hidden sm:inline"><i class="fa-solid fa-location-dot text-[#ED2327] mr-1"></i> EM-4, Sector-V, Salt Lake, Kolkata, WB, India - 700091</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-5 text-xs text-slate-400">
+          <a href="index.html" class="hover:text-white transition-colors">Home</a>
+          <a href="sof.html" class="hover:text-white transition-colors">SOF</a>
+          <a href="academics.html" class="hover:text-white transition-colors">Academics</a>
+          <a href="admissions.html" class="hover:text-white transition-colors">Admissions</a>
+          <a href="placements.html" class="hover:text-white transition-colors">Placements</a>
+          <a href="contact.html" class="hover:text-white transition-colors">Contact</a>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© 2026 Techno India University, Kolkata. All rights reserved.</p>
+        <p class="text-[11px]">School of the Future (SOF) • EM-4, Sector-V, Salt Lake, Kolkata.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    (function () {
+      const SOF_PROGRAMS = [
+        {
+          title: "B.Tech CSE (AI & Machine Learning)",
+          partner: "Powered by Google Cloud",
+          duration: "4 Years • UG",
+          icon: "fa-brain",
+          stack: "Vertex AI, PyTorch, TensorFlow, MLOps & GenAI Pipelines",
+          careers: "AI Engineer, ML Systems Architect, Applied Research Engineer",
+          query: "B.Tech CSE AI & ML (SOF Powered by Google Cloud)"
+        },
+        {
+          title: "B.Tech CSE (Core Innovation Track)",
+          partner: "Powered by Google",
+          duration: "4 Years • UG",
+          icon: "fa-code",
+          stack: "Algorithms, Distributed Systems, Go / TypeScript, GCP Cloud",
+          careers: "Software Development Engineer, Platform Engineer",
+          query: "B.Tech CSE Core (SOF Powered by Google)"
+        },
+        {
+          title: "B.Tech Cloud Computing & Data Science",
+          partner: "IBM Co-Designed Track",
+          duration: "4 Years • UG",
+          icon: "fa-server",
+          stack: "Kubernetes, Docker, Terraform, Apache Spark & Data Engineering",
+          careers: "Cloud Architect, DevOps / SRE Lead, Data Engineer",
+          query: "B.Tech Cloud Computing & Data Science (SOF IBM)"
+        },
+        {
+          title: "B.Des Product & Interaction Design",
+          partner: "Future Design Studio",
+          duration: "4 Years • UG",
+          icon: "fa-pen-nib",
+          stack: "Design Systems, Spatial 3D Prototyping, Figma, Motion UI",
+          careers: "Product Designer, Design Technologist, UX Lead",
+          query: "B.Des Product & Interaction Design (SOF)"
+        },
+        {
+          title: "M.Tech Emerging Tech & AI Systems",
+          partner: "Postgraduate Research",
+          duration: "2 Years • PG",
+          icon: "fa-microchip",
+          stack: "Foundation Models, Edge AI, Distributed Cloud & Quantum Labs",
+          careers: "Principal AI Researcher, R&D Lead",
+          query: "M.Tech Computer Science"
+        },
+        {
+          title: "Ph.D. Interdisciplinary AI & Systems",
+          partner: "SOF Doctoral Wing",
+          duration: "3-5 Years • Ph.D.",
+          icon: "fa-atom",
+          stack: "Sponsored R&D, Scopus Publications, Defense & Industry Labs",
+          careers: "Research Scientist, Deep-Tech Founder, Academic Faculty",
+          query: "PhD"
+        }
+      ];
+
+      const grid = document.getElementById("sof-flip-grid");
+      if (grid) {
+        grid.innerHTML = SOF_PROGRAMS.map((p) => `
+          <div class="tiu-3d-flip-scene">
+            <div class="tiu-3d-flip-card">
+              <div class="tiu-3d-face bg-[#05050A] text-white rounded-2xl p-6 border border-white/15 shadow-xl flex flex-col justify-between">
+                <div class="tiu-3d-depth flex items-center justify-between">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-[#ED2327] bg-[#ED2327]/15 px-3 py-1 rounded-full border border-[#ED2327]/30">${p.partner}</span>
+                  <span class="text-xs text-slate-400 font-semibold">${p.duration}</span>
+                </div>
+                <div class="tiu-3d-depth my-4">
+                  <div class="w-12 h-12 rounded-xl bg-[#ED2327]/20 border border-[#ED2327]/40 text-[#ED2327] flex items-center justify-center text-xl mb-4">
+                    <i class="fa-solid ${p.icon}"></i>
+                  </div>
+                  <h3 class="text-xl font-black leading-snug">${p.title}</h3>
+                </div>
+                <div class="tiu-3d-depth text-xs text-slate-400 flex items-center justify-between pt-3 border-t border-white/10">
+                  <span>Hover or Tap to Flip 3D</span>
+                  <i class="fa-solid fa-rotate text-[#ED2327]"></i>
+                </div>
+              </div>
+
+              <div class="tiu-3d-face tiu-3d-back bg-white text-slate-900 rounded-2xl p-6 border-2 border-[#ED2327] shadow-2xl flex flex-col justify-between">
+                <div class="tiu-3d-depth">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#ED2327]">SOF Curriculum Highlights</span>
+                  <h4 class="font-black text-lg mt-1">${p.title}</h4>
+                  <p class="text-xs text-slate-600 mt-3"><strong class="text-slate-900">Tech Stack:</strong> ${p.stack}</p>
+                  <p class="text-xs text-slate-600 mt-2"><strong class="text-slate-900">Roles:</strong> ${p.careers}</p>
+                </div>
+                <a href="admissions.html?program=${encodeURIComponent(p.query)}#inquiry-section" class="btn-tiu-red tiu-3d-depth block w-full py-2.5 text-center rounded-xl text-xs font-bold text-white">
+                  Apply for This SOF Track <i class="fa-solid fa-arrow-right ml-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const cube = document.getElementById("sof-3d-cube");
+      const stage = document.getElementById("sof-cube-stage");
+      let rx = -16;
+      let ry = 0;
+      let dragging = false;
+      let lastX = 0;
+      let lastY = 0;
+
+      document.querySelectorAll(".cube-preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (!cube) return;
+          const [x, y] = btn.dataset.rot.split(",").map(Number);
+          rx = x;
+          ry = y;
+          cube.classList.add("is-paused");
+          cube.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+        });
+      });
+
+      const spinBtn = document.getElementById("cube-spin-btn");
+      if (spinBtn && cube) {
+        spinBtn.addEventListener("click", () => {
+          cube.style.transform = "";
+          cube.classList.remove("is-paused");
+        });
+      }
+
+      if (stage && cube) {
+        stage.addEventListener("pointerdown", (e) => {
+          dragging = true;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          cube.classList.add("is-paused");
+          stage.setPointerCapture(e.pointerId);
+        });
+        stage.addEventListener("pointermove", (e) => {
+          if (!dragging) return;
+          ry += (e.clientX - lastX) * 0.6;
+          rx -= (e.clientY - lastY) * 0.6;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          cube.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+        });
+        stage.addEventListener("pointerup", () => { dragging = false; });
+        stage.addEventListener("pointercancel", () => { dragging = false; });
+      }
+    })();
+  </script>
+</body>
+</html>

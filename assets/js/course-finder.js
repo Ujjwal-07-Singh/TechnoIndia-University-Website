@@ -118,6 +118,7 @@ const FALLBACK_PROGRAMS = [
 
 const HASH_TO_SCHOOL = {
   engineering: 'engineering',
+  sof: 'sof',
   cs: 'computer-applications',
   management: 'management',
   pharmacy: 'pharmacy',

@@ -578,4 +578,11 @@ function init3DEffects() {
       observer.observe(el);
     }
   });
+
+  document.querySelectorAll('.tiu-3d-flip-card').forEach((card) => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a, button')) return;
+      card.classList.toggle('is-flipped');
+    });
+  });
 }
