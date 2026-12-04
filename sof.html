@@ -244,6 +244,7 @@
       </div>
 
       <div id="sof-flip-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+      <p class="text-center text-xs text-slate-500 mt-8">*Tuition structure aligns with published Techno India University School of the Future cohorts; semester exam (~₹2,000/sem), uniform/kit &amp; registration fees apply separately.</p>
     </div>
   </section>
 
@@ -303,8 +304,9 @@
         {
           title: "B.Tech CSE (AI & Machine Learning)",
           partner: "Powered by Google Cloud",
-          duration: "4 Years • UG",
-          fee: "₹1,65,000 / year",
+          duration: "4 Years • 8 Sems",
+          fee: "₹1,30,000 / sem",
+          totalFee: "₹10,40,000 Total (₹2.60L/yr)",
           eligibility: "10+2 (PCM) min 60% • WBJEE / JEE Main / TNJEE",
           icon: "fa-brain",
           stack: "Vertex AI, PyTorch, TensorFlow, MLOps & GenAI Pipelines",
@@ -314,8 +316,9 @@
         {
           title: "B.Tech CSE (Core Innovation Track)",
           partner: "Powered by Google",
-          duration: "4 Years • UG",
-          fee: "₹1,60,000 / year",
+          duration: "4 Years • 8 Sems",
+          fee: "₹1,20,000 / sem",
+          totalFee: "₹9,60,000 Total (₹2.40L/yr)",
           eligibility: "10+2 (PCM) min 60% • WBJEE / JEE Main / TNJEE",
           icon: "fa-code",
           stack: "Algorithms, Distributed Systems, Go / TypeScript, GCP Cloud",
@@ -325,8 +328,9 @@
         {
           title: "B.Tech Cloud Computing & Data Science",
           partner: "IBM Co-Designed Track",
-          duration: "4 Years • UG",
-          fee: "₹1,60,000 / year",
+          duration: "4 Years • 8 Sems",
+          fee: "₹1,30,000 / sem",
+          totalFee: "₹10,40,000 Total (₹2.60L/yr)",
           eligibility: "10+2 (PCM) min 60% • WBJEE / JEE Main / TNJEE",
           icon: "fa-server",
           stack: "Kubernetes, Docker, Terraform, Apache Spark & Data Engineering",
@@ -336,8 +340,9 @@
         {
           title: "B.Des Product & Interaction Design",
           partner: "Future Design Studio",
-          duration: "4 Years • UG",
-          fee: "₹1,35,000 / year",
+          duration: "4 Years • 8 Sems",
+          fee: "₹1,50,000 / sem",
+          totalFee: "₹12,00,000 Total (₹3.00L/yr)",
           eligibility: "10+2 in any stream min 50% • Design Portfolio / Test",
           icon: "fa-pen-nib",
           stack: "Design Systems, Spatial 3D Prototyping, Figma, Motion UI",
@@ -347,8 +352,9 @@
         {
           title: "M.Tech Emerging Tech & AI Systems",
           partner: "Postgraduate Research",
-          duration: "2 Years • PG",
-          fee: "₹1,25,000 / year",
+          duration: "2 Years • 4 Sems",
+          fee: "₹1,00,000 / sem",
+          totalFee: "₹4,00,000 Total (₹2.00L/yr)",
           eligibility: "B.Tech / B.E. / MCA with min 55% • GATE / TIU Test",
           icon: "fa-microchip",
           stack: "Foundation Models, Edge AI, Distributed Cloud & Quantum Labs",
@@ -359,7 +365,8 @@
           title: "Ph.D. Interdisciplinary AI & Systems",
           partner: "SOF Doctoral Wing",
           duration: "3-5 Years • Ph.D.",
-          fee: "₹75,000 / year",
+          fee: "₹50,000 / sem",
+          totalFee: "₹3,00,000 – ₹5,00,000 Est. Total",
           eligibility: "Master's Degree min 55% • UGC-NET / GATE / TIU-RET",
           icon: "fa-atom",
           stack: "Sponsored R&D, Scopus Publications, Defense & Industry Labs",
@@ -383,7 +390,7 @@
                     <i class="fa-solid ${p.icon}"></i>
                   </div>
                   <h3 class="text-xl font-black leading-snug">${p.title}</h3>
-                  <p class="text-sm font-extrabold text-amber-400 mt-2">${p.fee}</p>
+                  <p class="text-sm font-extrabold text-amber-400 mt-2">${p.fee} <span class="text-xs font-semibold text-slate-400">• ${p.totalFee}</span></p>
                 </div>
                 <div class="text-xs text-slate-400 flex items-center justify-between pt-3 border-t border-white/10">
                   <span>Hover or Click once to view full fee &amp; syllabus</span>
@@ -398,12 +405,13 @@
                     <span class="text-xs font-black text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">${p.fee}</span>
                   </div>
                   <h4 class="font-black text-base text-slate-900 mt-2">${p.title}</h4>
-                  <p class="text-xs text-slate-600 mt-2.5 leading-relaxed"><strong class="text-slate-900">Eligibility:</strong> ${p.eligibility}</p>
-                  <p class="text-xs text-slate-600 mt-1.5 leading-relaxed"><strong class="text-slate-900">Tech Stack:</strong> ${p.stack}</p>
-                  <p class="text-xs text-slate-600 mt-1.5 leading-relaxed"><strong class="text-slate-900">Careers:</strong> ${p.careers}</p>
+                  <p class="text-xs font-bold text-slate-800 mt-1.5">Total Program Tuition: <span class="text-[#ED2327]">${p.totalFee}</span></p>
+                  <p class="text-xs text-slate-600 mt-1.5 leading-relaxed"><strong class="text-slate-900">Eligibility:</strong> ${p.eligibility}</p>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed"><strong class="text-slate-900">Tech Stack:</strong> ${p.stack}</p>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed"><strong class="text-slate-900">Careers:</strong> ${p.careers}</p>
                 </div>
                 <a href="admissions.html?program=${encodeURIComponent(p.query)}#inquiry-section" class="btn-tiu-red block w-full py-2.5 text-center rounded-xl text-xs font-bold text-white mt-3">
-                  Apply Now (${p.fee}) <i class="fa-solid fa-arrow-right ml-1"></i>
+                  Apply Now • ${p.fee} <i class="fa-solid fa-arrow-right ml-1"></i>
                 </a>
               </div>
             </div>
